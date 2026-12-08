@@ -177,7 +177,7 @@ func (c cover) hint() string {
 }
 
 // atMenuItems says why Pinky keeps out of AssistiveTouch's menu.
-const atMenuItems = "whose items Pinky neither lists nor taps: some of them lock or restart the phone"
+const atMenuItems = "whose items AutoQVT neither lists nor taps: some of them lock or restart the phone"
 
 // atMenuClose says how to close AssistiveTouch's menu, whose panel is r
 // (empty when not known), without a tap in it. On the iOS Simulator a tap

@@ -46,7 +46,7 @@ func TestHelperBundleID(t *testing.T) {
 	}
 	// Pinky's own id is the one it prefers among several runners.
 	if !strings.Contains(strings.ToLower(helperBundleID("", "ABCDE12345", wdaRunner{})), "pinky") {
-		t.Error("Pinky's bundle id does not say pinky")
+		t.Error("AutoQVT's bundle id does not say pinky")
 	}
 	for in, want := range map[string]string{
 		"ABCDE12345.com.me.x": "ABCDE12345",

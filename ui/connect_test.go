@@ -69,7 +69,7 @@ func TestConnectAgents(t *testing.T) {
 	claude := "claude mcp add --scope user pinky -- " + agentCommand()
 	// Without a way to change agents' settings, the commands show under
 	// their labels; copying them gives their text.
-	for _, want := range []string{"Connect an agent", "Command to add Pinky to Claude Code", "Command that starts Pinky for an agent"} {
+	for _, want := range []string{"Connect an agent", "Command to add AutoQVT to Claude Code", "Command that starts AutoQVT for an agent"} {
 		if !hasText(tt, want) {
 			t.Fatalf("Settings › Agents lacks %q: %q", want, tt.Texts())
 		}
@@ -178,13 +178,13 @@ func TestConnectAgentsFound(t *testing.T) {
 	tt := mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "the agents", func() bool { tt.Frame(); return ta.setup.loaded && ta.agents.loaded })
 	tt.Frame()
-	for _, want := range []string{"Claude Code", "Not connected", "Codex", "Starts a Pinky that is no longer there", "Cursor", "Connected",
+	for _, want := range []string{"Claude Code", "Not connected", "Codex", "Starts a AutoQVT that is no longer there", "Cursor", "Connected",
 		"Not on this computer: VS Code and Gemini CLI.", "Add an agent by hand"} {
 		if !hasText(tt, want) {
 			t.Fatalf("lacks %q: %q", want, tt.Texts())
 		}
 	}
-	if hasText(tt, "Command that starts Pinky for an agent") {
+	if hasText(tt, "Command that starts AutoQVT for an agent") {
 		t.Error("the commands show before Add an agent by hand")
 	}
 	// Connect: the setup connects it, and the row says what to do next.
@@ -195,7 +195,7 @@ func TestConnectAgentsFound(t *testing.T) {
 	if got := f.called(); len(got) != 1 || got[0] != "connect claude-code" {
 		t.Errorf("calls %q", got)
 	}
-	if !hasText(tt, "Pinky kept a copy of the settings as they were.") {
+	if !hasText(tt, "AutoQVT kept a copy of the settings as they were.") {
 		t.Errorf("no word of the copy: %q", tt.Texts())
 	}
 	var revealed string
@@ -207,11 +207,11 @@ func TestConnectAgentsFound(t *testing.T) {
 		t.Errorf("showed %q", revealed)
 	}
 	// Update sets an outdated entry right; Remove takes Pinky out.
-	if err := tt.Click("Update Pinky in Codex"); err != nil {
+	if err := tt.Click("Update AutoQVT in Codex"); err != nil {
 		t.Fatal(err)
 	}
 	ta.waitFor(t, "the update", func() bool { tt.Frame(); return len(f.called()) == 2 })
-	if err := tt.Click("Remove Pinky from Cursor"); err != nil {
+	if err := tt.Click("Remove AutoQVT from Cursor"); err != nil {
 		t.Fatal(err)
 	}
 	ta.waitFor(t, "the removal", func() bool { tt.Frame(); return hasText(tt, "Removed.") })
@@ -234,7 +234,7 @@ func TestConnectAgentsFound(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !hasText(tt, "Command that starts Pinky for an agent") {
+	if !hasText(tt, "Command that starts AutoQVT for an agent") {
 		t.Error("no commands")
 	}
 }
@@ -247,7 +247,7 @@ func TestConnectAgentsNoneFound(t *testing.T) {
 	tt := mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "the agents", func() bool { tt.Frame(); return ta.setup.loaded && ta.agents.loaded })
 	tt.Frame()
-	for _, want := range []string{"Pinky found no agent on this computer.", "Get Claude Code", "Get Claude Desktop", "Pinky also works with Codex."} {
+	for _, want := range []string{"AutoQVT found no agent on this computer.", "Get Claude Code", "Get Claude Desktop", "AutoQVT also works with Codex."} {
 		if !hasText(tt, want) {
 			t.Fatalf("lacks %q: %q", want, tt.Texts())
 		}
@@ -266,10 +266,9 @@ func TestConnectAgentsNoneFound(t *testing.T) {
 
 // TestConnectAgentsInView: while no agent has connected, Settings › Agents
 // says to connect one below, and Connect an agent comes right under that,
-// before Ask Pinky, so that the way to connect one shows without scrolling
-// in the default window and the smallest, in each language, whether Pinky
-// found agents on this computer or not. Once one has connected, Ask Pinky
-// comes first again.
+// so that the way to connect one shows without scrolling in the default
+// window and the smallest, in each language, whether Pinky found agents
+// on this computer or not.
 func TestConnectAgentsInView(t *testing.T) {
 	sizes := [][2]int{{1280, 820}, {960, 620}}
 	for _, f := range []struct {
@@ -305,24 +304,8 @@ func TestConnectAgentsInView(t *testing.T) {
 						t.Errorf("%s: %q %v does not show whole without scrolling", what, s, box)
 					}
 				}
-				connect, _ := tall.Find(locales.ConnectIntro())
-				if ask, ok := tall.Find(locales.SettingsAskIntro()); !ok || ask.Y < connect.Y {
-					t.Errorf("%s: Connect an agent %v comes after Ask Pinky %v (%v)", what, connect, ask, ok)
-				}
 			}
 		}
-	}
-
-	ta, _ := setupApp(t, fakeapi.OnePhone, someAgents())
-	ta.app.opt.Pilot = newFakePilot()
-	ta.page, ta.set.sec = pageSettings, secAgents
-	tall := mg.NewTester(ta.view, 1280, 4000)
-	ta.waitFor(t, "the agents", func() bool { tall.Frame(); return ta.setup.loaded && ta.agents.loaded && len(ta.agents.list) > 0 })
-	tall.Frame()
-	connect, okConnect := tall.Find(locales.ConnectIntro())
-	ask, okAsk := tall.Find(locales.SettingsAskIntro())
-	if !okConnect || !okAsk || connect.Y < ask.Y {
-		t.Errorf("with an agent connected, Connect an agent %v (%v) comes before Ask Pinky %v (%v)", connect, okConnect, ask, okAsk)
 	}
 }
 
@@ -343,14 +326,14 @@ func TestAgentCard(t *testing.T) {
 	tt := mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "the agents", func() bool { tt.Frame(); return ta.setup.loaded && ta.agents.loaded })
 	tt.Frame()
-	if !hasText(tt, "Pinky found Claude Code on this computer.") {
+	if !hasText(tt, "AutoQVT found Claude Code on this computer.") {
 		t.Fatalf("no card: %q", tt.Texts())
 	}
 	// One found: the card connects it.
 	if err := tt.Click("Connect Claude Code"); err != nil {
 		t.Fatal(err)
 	}
-	ta.waitFor(t, "the connection", func() bool { tt.Frame(); return !hasText(tt, "Pinky found Claude Code") })
+	ta.waitFor(t, "the connection", func() bool { tt.Frame(); return !hasText(tt, "AutoQVT found Claude Code") })
 	if got := f.called(); len(got) != 1 || got[0] != "connect claude-code" {
 		t.Errorf("calls %q", got)
 	}
@@ -362,14 +345,14 @@ func TestAgentCard(t *testing.T) {
 	tt = mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "the agents", func() bool { tt.Frame(); return ta.setup.loaded && ta.agents.loaded })
 	tt.Frame()
-	if !hasText(tt, "Pinky found Claude Code, Codex and Cursor on this computer.") {
+	if !hasText(tt, "AutoQVT found Claude Code, Codex and Cursor on this computer.") {
 		t.Fatalf("no card: %q", tt.Texts())
 	}
 	if err := tt.Click("Choose…"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if ta.page != pageSettings || ta.set.sec != secAgents || hasText(tt, "Pinky found Claude Code, Codex") {
+	if ta.page != pageSettings || ta.set.sec != secAgents || hasText(tt, "AutoQVT found Claude Code, Codex") {
 		t.Errorf("Choose… went to page %v, section %v", ta.page, ta.set.sec)
 	}
 
@@ -378,14 +361,14 @@ func TestAgentCard(t *testing.T) {
 	tt = mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "the agents", func() bool { tt.Frame(); return ta.setup.loaded && ta.agents.loaded })
 	tt.Frame()
-	if !hasText(tt, "Pinky lets an AI agent use your phone.") {
+	if !hasText(tt, "AutoQVT lets an AI agent use your phone.") {
 		t.Fatalf("no card: %q", tt.Texts())
 	}
 	if err := tt.Click("Not now"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if hasText(tt, "Pinky lets an AI agent use your phone.") {
+	if hasText(tt, "AutoQVT lets an AI agent use your phone.") {
 		t.Error("Not now kept the card")
 	}
 
@@ -396,13 +379,13 @@ func TestAgentCard(t *testing.T) {
 	tt = mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "the agents", func() bool { tt.Frame(); return ta.setup.loaded && ta.agents.loaded })
 	tt.Frame()
-	if !hasText(tt, "Claude Code can't start Pinky") {
+	if !hasText(tt, "Claude Code can't start AutoQVT") {
 		t.Fatalf("no card: %q", tt.Texts())
 	}
-	if err := tt.Click("Fix Pinky in Claude Code"); err != nil {
+	if err := tt.Click("Fix AutoQVT in Claude Code"); err != nil {
 		t.Fatal(err)
 	}
-	ta.waitFor(t, "the fix", func() bool { tt.Frame(); return !hasText(tt, "can't start Pinky") })
+	ta.waitFor(t, "the fix", func() bool { tt.Frame(); return !hasText(tt, "can't start AutoQVT") })
 	if got := f.called(); len(got) != 1 || got[0] != "connect claude-code" {
 		t.Errorf("calls %q", got)
 	}
@@ -414,7 +397,7 @@ func TestAgentCardWaitsForAnAgent(t *testing.T) {
 	tt := mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "a task", func() bool { tt.Frame(); return ta.setup.loaded && len(ta.tasks) > 0 })
 	tt.Frame()
-	if hasText(tt, "Pinky found Claude Code") {
+	if hasText(tt, "AutoQVT found Claude Code") {
 		t.Error("a card while an agent works")
 	}
 }
@@ -427,7 +410,7 @@ func TestTasksSayNoAgent(t *testing.T) {
 	if len(ta.tasks) > 0 {
 		t.Skip("the scenario runs a task")
 	}
-	if !hasText(tt, "No agent is connected to Pinky yet.") {
+	if !hasText(tt, "No agent is connected to AutoQVT yet.") {
 		t.Fatalf("lacks the hint: %q", tt.Texts())
 	}
 }
@@ -530,7 +513,7 @@ func TestConnectClaudeDesktop(t *testing.T) {
 	}
 	ta.waitFor(t, "the extension", func() bool {
 		tt.Frame()
-		return hasText(tt, "Pinky's extension is open in Claude Desktop: click Install there.")
+		return hasText(tt, "AutoQVT's extension is open in Claude Desktop: click Install there.")
 	})
 	// Installed there: connected, and only Claude Desktop removes it.
 	f.mu.Lock()
@@ -541,7 +524,7 @@ func TestConnectClaudeDesktop(t *testing.T) {
 		tt.Frame()
 		return hasText(tt, "Connected as an extension. Remove it in Claude Desktop's Settings › Extensions.")
 	})
-	if _, ok := tt.Find("Remove Pinky from Claude Desktop"); ok {
+	if _, ok := tt.Find("Remove AutoQVT from Claude Desktop"); ok {
 		t.Error("a Remove button for the extension")
 	}
 	if hasText(tt, "click Install there") {
@@ -574,12 +557,12 @@ func TestConnectClaudeDesktopByHand(t *testing.T) {
 		t.Errorf("toasts %q", ta.toasts)
 	}
 	tt.Frame()
-	line := locales.ConnectDoneByHand("Claude Desktop", "Pinky.mcpb")
+	line := locales.ConnectDoneByHand("Claude Desktop", "AutoQVT.mcpb")
 	if !hasText(tt, line) || hasText(tt, "click Install there") {
 		t.Fatalf("lacks the line, or says the extension opened: %q", tt.Texts())
 	}
 	// The link shows it again.
-	if err := tt.Click("Show Pinky.mcpb"); err != nil {
+	if err := tt.Click("Show AutoQVT.mcpb"); err != nil {
 		t.Fatal(err)
 	}
 	if !slices.Equal(revealed, []string{fakeBundle, fakeBundle}) {
@@ -597,7 +580,7 @@ func TestConnectClaudeDesktopByHand(t *testing.T) {
 	if hasText(tt, line) {
 		t.Error("still says to drag it")
 	}
-	if _, ok := tt.Find("Show Pinky.mcpb"); ok {
+	if _, ok := tt.Find("Show AutoQVT.mcpb"); ok {
 		t.Error("still a link to the extension")
 	}
 }
@@ -615,12 +598,12 @@ func TestAgentCardByHand(t *testing.T) {
 	if err := tt.Click("Connect Claude Desktop"); err != nil {
 		t.Fatal(err)
 	}
-	line := locales.ConnectDoneByHand("Claude Desktop", "Pinky.mcpb")
+	line := locales.ConnectDoneByHand("Claude Desktop", "AutoQVT.mcpb")
 	ta.waitFor(t, "the line", func() bool { tt.Frame(); return hasText(tt, line) })
 	if hasText(tt, "click Install there") {
 		t.Error("says the extension opened")
 	}
-	if err := tt.Click("Show Pinky.mcpb"); err != nil {
+	if err := tt.Click("Show AutoQVT.mcpb"); err != nil {
 		t.Fatal(err)
 	}
 	if !slices.Equal(revealed, []string{fakeBundle, fakeBundle}) {
@@ -632,7 +615,7 @@ func TestAgentCardByHand(t *testing.T) {
 	f.mu.Unlock()
 	ta.setup.lastLoad = time.Time{}
 	ta.waitFor(t, "the installed extension", func() bool { tt.Frame(); return !hasText(tt, line) })
-	if _, ok := tt.Find("Show Pinky.mcpb"); ok {
+	if _, ok := tt.Find("Show AutoQVT.mcpb"); ok {
 		t.Error("still a link to the extension")
 	}
 }

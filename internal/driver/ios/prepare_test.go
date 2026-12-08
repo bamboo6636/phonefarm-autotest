@@ -650,7 +650,7 @@ func TestRefusedDetail(t *testing.T) {
 		says string
 	}{
 		{diskImage{Source: sourceXcode, Build: "17B48", Version: "17.2.48.0", Dir: "/x"}, "Install or update Xcode from the App Store and open it once"},
-		{diskImage{Source: sourceMirror, Build: "27A5228h", Version: "27.1.5228.8", Dir: "/m"}, "update Pinky when a version with a newer image is out"},
+		{diskImage{Source: sourceMirror, Build: "27A5228h", Version: "27.1.5228.8", Dir: "/m"}, "update AutoQVT when a version with a newer image is out"},
 		{diskImage{Source: sourcePinky, Build: "17B48", Dir: "/p"}, "Replace it with the iOS_DDI folder"},
 		{diskImage{Source: sourceEnv, Build: "17B48", Dir: "/e"}, "Replace it with the iOS_DDI folder"},
 	} {
@@ -728,7 +728,7 @@ func TestDiskImageStateInTheWay(t *testing.T) {
 		"an image another tool mounted",
 		"Quit other iPhone management tools on this computer",
 		"restart the iPhone, unlock it and connect it again",
-		"Pinky then mounts the image by itself",
+		"AutoQVT then mounts the image by itself",
 	} {
 		if !strings.Contains(info.Detail, says) {
 			t.Errorf("detail %q does not say %q", info.Detail, says)

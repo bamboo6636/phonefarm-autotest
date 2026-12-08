@@ -12,15 +12,15 @@ import (
 // serverCutOffDetail is what the Android driver says of a phone on the
 // network that the computer's adb server cannot reach, a server another
 // program started and uses (internal/driver/android/offnet.go).
-const serverCutOffDetail = "The adb server cannot reach the phone on the network, though Pinky can: another program started it, " +
-	"and Pinky leaves it running while phones or other programs may use it. " +
-	"Restart it from the phone's page in Pinky (they disconnect), or quit that program"
+const serverCutOffDetail = "The adb server cannot reach the phone on the network, though AutoQVT can: another program started it, " +
+	"and AutoQVT leaves it running while phones or other programs may use it. " +
+	"Restart it from the phone's page in AutoQVT (they disconnect), or quit that program"
 
 // serverHostCheck is the computer's item that the gateway puts first in an
 // Android phone's checkup while the adb server cannot reach a phone on the
 // network (the Android driver's CheckHost).
 var serverHostCheck = driver.Check{ID: driver.CheckHost, Status: driver.CheckFail, Fix: "adb_no_network",
-	Detail: "Android's adb server cannot reach phones on the local network: it got no route to 192.168.1.42:41000, which Pinky reaches."}
+	Detail: "Android's adb server cannot reach phones on the local network: it got no route to 192.168.1.42:41000, which AutoQVT reaches."}
 
 // serverCutOffLocked reports whether the adb server cannot reach a phone
 // on the network: one listed so, until a restart (RestartServer,

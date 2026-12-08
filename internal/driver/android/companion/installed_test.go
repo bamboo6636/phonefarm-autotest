@@ -113,7 +113,7 @@ func bigAPK(t *testing.T, cert []byte) []byte {
 // on the phone with a few commands and kilobytes, whatever the APK's size,
 // and is the one APKCertificate reads from the same file.
 func TestInstalledCertificate(t *testing.T) {
-	cert := []byte("Pinky's release certificate")
+	cert := []byte("AutoQVT's release certificate")
 	small, err := os.ReadFile(companiontest.APK(t, Release.Package, "2026.1206.1", 480, cert))
 	if err != nil {
 		t.Fatal(err)

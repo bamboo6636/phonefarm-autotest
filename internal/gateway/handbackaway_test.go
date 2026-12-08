@@ -86,7 +86,7 @@ func TestHandBackWhileTheAgentIsAway(t *testing.T) {
 		for _, want := range []string{
 			fmt.Sprintf("Still waiting for the person to hand control back (%s). Nothing was done yet. Repeat the same call with approval_id %q: it returns as soon as they do;",
 				reason, first.ApprovalID),
-			"If you must end your turn instead, ask them to tell you once they have handed it back in Pinky, then repeat the call with that approval_id.",
+			"If you must end your turn instead, ask them to tell you once they have handed it back in AutoQVT, then repeat the call with that approval_id.",
 		} {
 			if !strings.Contains(first.Message, want) {
 				t.Fatalf("pending message %q lacks %q", first.Message, want)

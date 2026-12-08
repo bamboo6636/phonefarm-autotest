@@ -23,6 +23,7 @@ import (
 // and keeps the token. Without NewAgentToken there is no button.
 func TestRemoteAgentsNewToken(t *testing.T) {
 	ta := newTestApp(t, fakeapi.OnePhone)
+	ta.showRemote = true
 	ta.opt.AgentToken = "old-agent-token"
 	ta.settings.RemoteAgents = true
 	ta.sync()
@@ -80,7 +81,7 @@ func TestRemoteAgentsNewToken(t *testing.T) {
 
 	ask()
 	mustHave(t, tt, "Make a new agent token?", "Agents that connect over HTTP with the current token are disconnected",
-		"Agents that start Pinky on this computer read the new token by themselves.")
+		"Agents that start AutoQVT on this computer read the new token by themselves.")
 	if err := tt.Click("Cancel"); err != nil {
 		t.Fatal(err)
 	}
@@ -114,7 +115,7 @@ func TestRemoteAgentsNewToken(t *testing.T) {
 	tt.Click("Make a new agent token") // disabled while Pinky makes one: an error, or nothing
 	tt.Frame()
 	if ta.remote.asking {
-		t.Error("New token asked again while Pinky made one")
+		t.Error("New token asked again while AutoQVT made one")
 		ta.remote.asking = false
 	}
 	release <- struct{}{}
@@ -172,6 +173,7 @@ func TestRemoteAgentsNewToken(t *testing.T) {
 // where both do not fit on one line.
 func TestRemoteAgentsRowsFit(t *testing.T) {
 	ta := newTestApp(t, fakeapi.OnePhone)
+	ta.showRemote = true
 	ta.opt.AgentToken = strings.Repeat("0123456789abcdef", 4)
 	ta.opt.NewAgentToken = func() (string, error) { return "", errors.New("not in this test") }
 	ta.opt.RemoteTailnet = func(context.Context, string) RemoteTailnet {

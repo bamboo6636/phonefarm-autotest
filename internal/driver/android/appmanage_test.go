@@ -62,8 +62,8 @@ func TestInspectPackageAndroid(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p.ID != "app.pinky.testapp" || p.Name != "Pinky Test" || p.Version != "1.0 (1)" || p.Installed != "" ||
-		!strings.HasPrefix(p.Signer, "Pinky Test (292579aa") || !strings.HasPrefix(p.SignerKey, "292579aa") {
+	if p.ID != "app.pinky.testapp" || p.Name != "AutoQVT Test" || p.Version != "1.0 (1)" || p.Installed != "" ||
+		!strings.HasPrefix(p.Signer, "AutoQVT Test (292579aa") || !strings.HasPrefix(p.SignerKey, "292579aa") {
 		t.Fatalf("package %+v", p)
 	}
 	if len(pm.ran) != 1 || !strings.HasPrefix(pm.ran[0], "u=$(am get-current-user 2>/dev/null);") ||
@@ -136,7 +136,7 @@ func TestInstallPackageAndroid(t *testing.T) {
 	}}
 	d = pmDevice(pm)
 	err := d.InstallPackage(ctx, []string{testAPK, testAPKSplit})
-	if !errors.Is(err, driver.ErrPackage) || !strings.Contains(err.Error(), "not enough free storage for “Pinky Test”") {
+	if !errors.Is(err, driver.ErrPackage) || !strings.Contains(err.Error(), "not enough free storage for “AutoQVT Test”") {
 		t.Fatalf("storage: %v", err)
 	}
 	if got := strings.Join(pm.ran, "\n"); !strings.Contains(got, "pm install-abandon 77") || !strings.Contains(got, "rm -f ") {
@@ -150,11 +150,11 @@ func TestInstallErrorAndroid(t *testing.T) {
 		"Failure [INSTALL_FAILED_VERSION_DOWNGRADE]":                                                  "does not install an older one",
 		"Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]":                          "Install via USB",
 		"Failure [INSTALL_FAILED_OLDER_SDK: Requires newer sdk version #36 (current version is #34)]": "newer Android",
-		"Failure [INSTALL_FAILED_SOMETHING_NEW: odd]":                                                 "The phone did not install “Pinky Test”: Failure [INSTALL_FAILED_SOMETHING_NEW: odd].",
-		"Error: java.lang.IllegalStateException\nat x":                                                "The phone did not install “Pinky Test”: Error: java.lang.IllegalStateException",
+		"Failure [INSTALL_FAILED_SOMETHING_NEW: odd]":                                                 "The phone did not install “AutoQVT Test”: Failure [INSTALL_FAILED_SOMETHING_NEW: odd].",
+		"Error: java.lang.IllegalStateException\nat x":                                                "The phone did not install “AutoQVT Test”: Error: java.lang.IllegalStateException",
 		"": "it gave no reason",
 	} {
-		err := installError("Pinky Test", out)
+		err := installError("AutoQVT Test", out)
 		if !errors.Is(err, driver.ErrPackage) || !strings.Contains(err.Error(), want) {
 			t.Errorf("%q: %v, want %q", out, err, want)
 		}

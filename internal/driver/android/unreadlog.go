@@ -36,7 +36,7 @@ func (p *Provider) sayUnread(entries []adb.DeviceEntry, errs []error) {
 		}
 		left[e.Serial] = true
 		if !l.said[e.Serial] {
-			p.cfg.infof("android: left out %s, a connection over the network: its phone did not answer when asked which it is (%v), and Pinky does not know whose it is", e.Serial, errs[i])
+			p.cfg.infof("android: left out %s, a connection over the network: its phone did not answer when asked which it is (%v), and AutoQVT does not know whose it is", e.Serial, errs[i])
 		}
 	}
 	l.said = left

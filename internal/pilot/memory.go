@@ -77,7 +77,7 @@ const (
 var (
 	ErrMemoryEmpty = errors.New("pilot: the note is empty")
 	ErrMemoryLong  = fmt.Errorf("pilot: a note has at most %d characters", MaxMemoryChars)
-	ErrMemoryFull  = fmt.Errorf("pilot: Pinky keeps at most %d notes", MaxMemories)
+	ErrMemoryFull  = fmt.Errorf("pilot: AutoQVT keeps at most %d notes", MaxMemories)
 	ErrSensitive   = errors.New("pilot: notes never hold passwords, codes, card, account, ID or phone numbers, email or street addresses")
 	ErrMemoryGone  = errors.New("pilot: no such note")
 )

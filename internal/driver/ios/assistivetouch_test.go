@@ -341,7 +341,7 @@ func TestAssistiveTouchLook(t *testing.T) {
 	set(88, time.Now().Add(-time.Second))
 	d.markInput()
 	if d.assistiveTouchLook(done, time.Second) != nil {
-		t.Error("a look begun before Pinky's last input is used")
+		t.Error("a look begun before AutoQVT's last input is used")
 	}
 	// A look under way is waited for up to the wait; then the last one that
 	// ended is used.

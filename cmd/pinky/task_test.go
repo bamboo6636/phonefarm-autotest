@@ -183,7 +183,7 @@ func (s *taskBuffer) String() string {
 	return s.b.String()
 }
 
-// TestTaskRun: run hands the task over as the agent "Pinky CLI", prints
+// TestTaskRun: run hands the task over as the agent "AutoQVT CLI", prints
 // the steps and the person's wait on stderr, once, and only the status
 // line and summary on stdout; how the task ended gives the exit status.
 func TestTaskRun(t *testing.T) {
@@ -204,7 +204,7 @@ func TestTaskRun(t *testing.T) {
 			if got := exitCode(err); got != c.code {
 				t.Fatalf("exit status %d (%v), want %d", got, err, c.code)
 			}
-			if tasks.req.Agent.Name != "Pinky CLI" || tasks.req.Device != "pixel" || !tasks.req.ReadOnly ||
+			if tasks.req.Agent.Name != "AutoQVT CLI" || tasks.req.Device != "pixel" || !tasks.req.ReadOnly ||
 				len(tasks.req.Apps) != 1 || tasks.req.Apps[0] != "Settings" {
 				t.Errorf("handed over %+v", tasks.req)
 			}
@@ -219,7 +219,7 @@ func TestTaskRun(t *testing.T) {
 			if !strings.Contains(l, "1. phone_tap settled — Open Settings") || !strings.Contains(l, "2. phone_tap settled — Turn on Airplane mode") {
 				t.Errorf("steps on stderr:\n%s", l)
 			}
-			if n := strings.Count(l, "Waiting for you in Pinky: approval"); n != 1 {
+			if n := strings.Count(l, "Waiting for you in AutoQVT: approval"); n != 1 {
 				t.Errorf("the wait was told %d times:\n%s", n, l)
 			}
 		})
@@ -268,9 +268,9 @@ func TestTaskInterrupt(t *testing.T) {
 }
 
 // TestTaskAs: -as names the agent; a client calling itself Pinky shows
-// as "Pinky (external)", never as Pinky's own agent.
+// as "AutoQVT (external)", never as Pinky's own agent.
 func TestTaskAs(t *testing.T) {
-	for name, want := range map[string]string{"Nightly tests": "Nightly tests", "Pinky": "Pinky (external)"} {
+	for name, want := range map[string]string{"Nightly tests": "Nightly tests", "AutoQVT": "AutoQVT (external)"} {
 		tasks := &fakeTasks{states: taskStates("done", "")}
 		var buf taskBuffer
 		log := &stepLog{w: &buf}
@@ -307,7 +307,7 @@ func TestTaskOnce(t *testing.T) {
 	cs = taskConnect(t, taskHarness(t, nil), taskAgentName, log)
 	err := task(context.Background(), cs, taskOptions{sub: "run", text: "Turn on Airplane mode"}, &bytes.Buffer{}, log)
 	if exitCode(err) != exitTaskError || !strings.Contains(err.Error(), "unsupported") {
-		t.Errorf("without Pinky's window: %v", err)
+		t.Errorf("without AutoQVT's window: %v", err)
 	}
 }
 

@@ -124,7 +124,7 @@ const wdaPageLoading = `{"type": "Other", "isEnabled": "0", "isVisible": "0", "i
 const wdaPageLoaded = `{"type": "Other", "isEnabled": "1", "isVisible": "1", "isAccessible": "0", "rect": {"x": 0, "y": 0, "width": 390, "height": 844}, "children": [
          {"type": "Other", "isEnabled": "1", "isVisible": "0", "isAccessible": "0", "rect": {"x": 0, "y": 0, "width": 390, "height": 844}, "children": [
           {"type": "Other", "isEnabled": "1", "isVisible": "1", "isAccessible": "0", "rect": {"x": 0, "y": 47, "width": 390, "height": 844}, "children": [
-           {"type": "Other", "label": "Pinky test page", "isEnabled": "1", "isVisible": "1", "isAccessible": "0", "rect": {"x": 0, "y": 47, "width": 390, "height": 896}, "children": [
+           {"type": "Other", "label": "AutoQVT test page", "isEnabled": "1", "isVisible": "1", "isAccessible": "0", "rect": {"x": 0, "y": 47, "width": 390, "height": 896}, "children": [
             {"type": "StaticText", "label": "File input test", "value": "File input test", "traits": "Header, StaticText", "isEnabled": "1", "isVisible": "1", "isAccessible": "1", "rect": {"x": 8, "y": 69, "width": 189, "height": 37}},
             {"type": "Button", "label": "Choose File", "value": "no file selected", "traits": "Button", "isEnabled": "1", "isVisible": "1", "isAccessible": "1", "rect": {"x": 8, "y": 327, "width": 266, "height": 21}},
             {"type": "Button", "label": "Plain button", "traits": "Button", "isEnabled": "1", "isVisible": "1", "isAccessible": "1", "rect": {"x": 8, "y": 401, "width": 87, "height": 21}}

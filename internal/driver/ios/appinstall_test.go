@@ -22,7 +22,7 @@ import (
 
 func TestAppBuildArgs(t *testing.T) {
 	args := appBuildArgs("/kit", "/dd", "UDID", "ABCDE12345", "PinkyLite", false)
-	for _, want := range []string{"-project", filepath.Join("/kit", "Pinky.xcodeproj"), "-scheme", "PinkyLite", "id=UDID",
+	for _, want := range []string{"-project", filepath.Join("/kit", "AutoQVT.xcodeproj"), "-scheme", "PinkyLite", "id=UDID",
 		"DEVELOPMENT_TEAM=ABCDE12345", "PINKY_BUNDLE_ID=pinky.abcde12345", "CODE_SIGN_STYLE=Automatic"} {
 		if !slices.Contains(args, want) {
 			t.Errorf("args lack %q: %v", want, args)
@@ -31,7 +31,7 @@ func TestAppBuildArgs(t *testing.T) {
 	if slices.Contains(args, "-allowProvisioningUpdates") {
 		t.Errorf("provisioning updates without asking: %v", args)
 	}
-	if args := appBuildArgs("/kit", "/dd", "UDID", "T", "Pinky", true); !slices.Contains(args, "-allowProvisioningUpdates") {
+	if args := appBuildArgs("/kit", "/dd", "UDID", "T", "AutoQVT", true); !slices.Contains(args, "-allowProvisioningUpdates") {
 		t.Errorf("no provisioning updates: %v", args)
 	}
 }
@@ -222,7 +222,7 @@ func TestIphoneKit(t *testing.T) {
 		if err != nil {
 			t.Fatalf("run %d: %v", i, err)
 		}
-		if _, err := os.Stat(filepath.Join(kit, "Pinky.xcodeproj", "project.pbxproj")); err != nil {
+		if _, err := os.Stat(filepath.Join(kit, "AutoQVT.xcodeproj", "project.pbxproj")); err != nil {
 			t.Fatalf("run %d: %v", i, err)
 		}
 	}

@@ -89,7 +89,7 @@ func (w *serverWatch) claim(now time.Time, logf func(string, ...any)) bool {
 		w.offNet, w.offNetOwn = "", false
 		if w.seen && !w.stopping {
 			w.aways = append(recent(w.aways, now), now)
-			logf("android: the adb server went away; Pinky starts one if none is back within %v", serverAway)
+			logf("android: the adb server went away; AutoQVT starts one if none is back within %v", serverAway)
 		}
 	}
 	if w.starting || now.Before(w.next) || (w.seen && now.Sub(w.downSince) < serverAway) {
@@ -159,19 +159,19 @@ func (w *serverWatch) check(now time.Time) driver.HostCheck {
 	switch {
 	case !w.downSince.IsZero() && errors.Is(w.lastErr, adb.ErrNoADB):
 		return driver.HostCheck{Missing: hostNoADB,
-			Detail: "Pinky found no adb to reach Android phones with: this build of Pinky does not carry its own. Install Android's platform tools, or set " + adb.EnvADB + " to an adb."}
+			Detail: "AutoQVT found no adb to reach Android phones with: this build of AutoQVT does not carry its own. Install Android's platform tools, or set " + adb.EnvADB + " to an adb."}
 	case !w.downSince.IsZero() && w.lastErr != nil:
 		return driver.HostCheck{Missing: hostADBServer,
-			Detail: "Android's adb server is not running, and Pinky could not start one: " + w.lastErr.Error()}
+			Detail: "Android's adb server is not running, and AutoQVT could not start one: " + w.lastErr.Error()}
 	case w.downSince.IsZero() && w.version > 0 && w.version < 41:
 		return driver.HostCheck{Missing: hostADBOld,
-			Detail: fmt.Sprintf("The adb server that runs is an old one (protocol %d, from Android platform tools older than 29), which cannot pair phones over Wi-Fi. Quit the program that started it, or stop it with `adb kill-server`: Pinky then starts its own.", w.version)}
+			Detail: fmt.Sprintf("The adb server that runs is an old one (protocol %d, from Android platform tools older than 29), which cannot pair phones over Wi-Fi. Quit the program that started it, or stop it with `adb kill-server`: AutoQVT then starts its own.", w.version)}
 	case w.downSince.IsZero() && w.offNet != "" && w.offNetOwn:
 		return driver.HostCheck{Missing: hostADBNoNetwork,
-			Detail: "Android's adb server cannot reach phones on the local network (it got no route to " + w.offNet + ", which Pinky reaches), also after Pinky restarted it. On a Mac, check that Pinky is on in System Settings › Privacy & Security › Local Network, then restart the adb server from the phone's page in Pinky."}
+			Detail: "Android's adb server cannot reach phones on the local network (it got no route to " + w.offNet + ", which AutoQVT reaches), also after AutoQVT restarted it. On a Mac, check that AutoQVT is on in System Settings › Privacy & Security › Local Network, then restart the adb server from the phone's page in AutoQVT."}
 	case w.downSince.IsZero() && w.offNet != "":
 		return driver.HostCheck{Missing: hostADBNoNetwork,
-			Detail: "Android's adb server cannot reach phones on the local network: it got no route to " + w.offNet + ", which Pinky reaches. On a Mac, a server loses Local Network access when the app that started it quits or is updated. Pinky did not start this one, and restarts another program's server by itself only while no phone and no other program uses it: restart it from the phone's page in Pinky, quit the program that started it, or stop it with `adb kill-server`, and Pinky starts its own."}
+			Detail: "Android's adb server cannot reach phones on the local network: it got no route to " + w.offNet + ", which AutoQVT reaches. On a Mac, a server loses Local Network access when the app that started it quits or is updated. AutoQVT did not start this one, and restarts another program's server by itself only while no phone and no other program uses it: restart it from the phone's page in AutoQVT, quit the program that started it, or stop it with `adb kill-server`, and AutoQVT starts its own."}
 	}
 	w.aways = recent(w.aways, now)
 	if n := len(w.aways); n >= restartsMin {

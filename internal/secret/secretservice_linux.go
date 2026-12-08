@@ -15,7 +15,7 @@ import (
 
 // The Linux store keeps secrets in the Secret Service (GNOME Keyring,
 // KWallet, KeePassXC...) over D-Bus, in a collection (a keyring) of
-// Pinky's own, labelled "Pinky", which Pinky locks whenever it is not using
+// Pinky's own, labelled "AutoQVT", which Pinky locks whenever it is not using
 // it. The lock is what lets Reveal ask the person: the Secret Service hands
 // out the items of an unlocked collection to any program without asking,
 // and Pinky must not lock the person's login keyring, so Reveal locks
@@ -39,7 +39,7 @@ const (
 	noPrompt     = dbus.ObjectPath("/")
 )
 
-func system() Store { return newSecretService(Service, "Pinky") }
+func system() Store { return newSecretService(Service, "AutoQVT") }
 
 // newSecretService returns the store for a service, whose items go in the
 // collection labelled label.
@@ -298,7 +298,7 @@ func (s *secretService) Save(account, secret string) error {
 	}
 	defer closeSession(conn, session)
 	props := map[string]dbus.Variant{
-		ssItem + ".Label":      dbus.MakeVariant("Pinky (" + account + ")"),
+		ssItem + ".Label":      dbus.MakeVariant("AutoQVT (" + account + ")"),
 		ssItem + ".Attributes": dbus.MakeVariant(s.attributes(account)),
 	}
 	value := ssSecret{Session: session, Parameters: []byte{}, Value: []byte(secret), ContentType: "text/plain; charset=utf8"}

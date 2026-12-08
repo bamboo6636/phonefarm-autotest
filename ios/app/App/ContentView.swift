@@ -50,7 +50,7 @@ struct ContentView: View {
                 }
                 if !m.recent.isEmpty { activity }
             }
-            .navigationTitle(Text(verbatim: "Pinky"))
+            .navigationTitle(Text(verbatim: "AutoQVT"))
             .modifier(TitleWithMark())
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -120,25 +120,25 @@ struct ContentView: View {
     private var setupCard: some View {
         Section {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Set up Pinky").font(.title3.bold())
-                Text("Pinky can do simple tasks on your iPhone by itself, with an AI model you choose.")
+                Text("Set up AutoQVT").font(.title3.bold())
+                Text("AutoQVT can do simple tasks on your iPhone by itself, with an AI model you choose.")
                     .font(.callout).foregroundStyle(.secondary)
             }
             .padding(.vertical, 4)
-            SetupStep(number: 1, title: "Pair Pinky with this iPhone", done: m.paired, now: !m.paired) {
+            SetupStep(number: 1, title: "Pair AutoQVT with this iPhone", done: m.paired, now: !m.paired) {
                 if PhonePairing.available {
                     PairOnPhone()
                 } else {
-                    Text("Before iOS 27, Pinky pairs with this iPhone from a Mac with Pinky, once.")
+                    Text("Before iOS 27, AutoQVT pairs with this iPhone from a Mac with AutoQVT, once.")
                         .font(.callout).foregroundStyle(.secondary)
                 }
             }
-            SetupStep(number: 2, title: m.inApp ? LocalizedStringKey("Turn on LocalDevVPN") : "Turn on Pinky's VPN",
+            SetupStep(number: 2, title: m.inApp ? LocalizedStringKey("Turn on LocalDevVPN") : "Turn on AutoQVT's VPN",
                       done: m.paired && vpnOn, now: m.paired && !vpnOn) {
                 if m.inApp {
                     LocalDevVPNSteps()
                 } else {
-                    Text("Pinky reaches this iPhone through a VPN that never leaves the phone.")
+                    Text("AutoQVT reaches this iPhone through a VPN that never leaves the phone.")
                         .font(.callout).foregroundStyle(.secondary)
                     Button(m.vpn == .connecting ? LocalizedStringKey("Turning on…") : "Turn on") { Task { await m.connect() } }
                         .buttonStyle(.borderedProminent)
@@ -147,7 +147,7 @@ struct ContentView: View {
             }
             SetupStep(number: 3, title: "Choose the AI model and add its API key", done: setUp,
                       now: m.paired && vpnOn && !setUp) {
-                Text("Pinky thinks with a model you choose and pays for: Claude through Anthropic's API, or another one through a service compatible with OpenAI's.")
+                Text("AutoQVT thinks with a model you choose and pays for: Claude through Anthropic's API, or another one through a service compatible with OpenAI's.")
                     .font(.callout).foregroundStyle(.secondary)
                 Button(hasKey ? LocalizedStringKey("Choose a model") : "Add an API key") { showSettings = true }
                     .buttonStyle(.borderedProminent)
@@ -159,9 +159,9 @@ struct ContentView: View {
     private func notReadyCard(_ d: DeviceState) -> some View {
         Section {
             if m.reason == nil || m.reason == "connecting" {
-                Label { Text("Starting Pinky…").font(.headline) } icon: { ProgressView() }
+                Label { Text("Starting AutoQVT…").font(.headline) } icon: { ProgressView() }
             } else {
-                Label { Text("Pinky can't reach this iPhone").font(.headline) } icon: {
+                Label { Text("AutoQVT can't reach this iPhone").font(.headline) } icon: {
                     Image(systemName: "iphone.slash").foregroundStyle(Color.pinkyAmber)
                 }
                 Text(m.inApp ? LocalDevVPN.reason(m.reason) : L.reason(m.reason)).font(.callout)
@@ -174,7 +174,7 @@ struct ContentView: View {
 
     private func computerCard(_ c: ComputerState) -> some View {
         Section {
-            Label { Text("Pinky on your computer is using this iPhone").font(.headline) } icon: {
+            Label { Text("AutoQVT on your computer is using this iPhone").font(.headline) } icon: {
                 Image(systemName: "desktopcomputer").foregroundStyle(Color.pinkyAccent)
             }
             if let t = c.task, !t.isEmpty { Text(t).font(.callout) }
@@ -188,7 +188,7 @@ struct ContentView: View {
 
     private var taskBox: some View {
         Section {
-            TextField("What should Pinky do on this iPhone?", text: $text, axis: .vertical)
+            TextField("What should AutoQVT do on this iPhone?", text: $text, axis: .vertical)
                 .lineLimit(3...8)
                 .focused($typing)
                 .padding(.vertical, 4)
@@ -255,7 +255,7 @@ struct ContentView: View {
             }
         } footer: {
             if m.state?.agent == nil {
-                Text("Pinky leaves this app and works in the other apps. You can watch it, answer when it asks, and stop it at any time.")
+                Text("AutoQVT leaves this app and works in the other apps. You can watch it, answer when it asks, and stop it at any time.")
             }
         }
     }
@@ -314,7 +314,7 @@ struct RunningCard: View {
         Section {
             HStack {
                 Label {
-                    Text("Pinky is working on it").font(.headline)
+                    Text("AutoQVT is working on it").font(.headline)
                 } icon: {
                     Image(systemName: "circle.fill").font(.system(size: 10)).foregroundStyle(Color.pinkyGreen)
                         .symbolEffect(.pulse, options: .repeating)
@@ -375,7 +375,7 @@ struct LocalDevVPNSteps: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Pinky reaches this iPhone through LocalDevVPN, a free app from the App Store. Its VPN never leaves the phone.")
+            Text("AutoQVT reaches this iPhone through LocalDevVPN, a free app from the App Store. Its VPN never leaves the phone.")
                 .font(.callout).foregroundStyle(.secondary)
             Link(destination: LocalDevVPN.store) {
                 Label("Get LocalDevVPN in the App Store", systemImage: "arrow.down.app")
@@ -423,7 +423,7 @@ struct PairOnPhone: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Pinky needs to pair with this iPhone once. You do it in Settings, with a code Pinky shows here.")
+            Text("AutoQVT needs to pair with this iPhone once. You do it in Settings, with a code AutoQVT shows here.")
                 .font(.callout).foregroundStyle(.secondary)
             switch m.pairStep {
             case .idle, .paired:
@@ -434,7 +434,7 @@ struct PairOnPhone: View {
             case .waiting, .code, .wrongCode, .retry:
                 VStack(alignment: .leading, spacing: 6) {
                     Text("1. Open Settings › Privacy & Security › Developer Mode.")
-                    Text("2. Choose to pair with “Pinky”.")
+                    Text("2. Choose to pair with “AutoQVT”.")
                     Text("3. Type the code below. It also comes as a notification.")
                 }
                 .font(.callout)
@@ -446,7 +446,7 @@ struct PairOnPhone: View {
                         .frame(maxWidth: .infinity)
                         .accessibilityLabel(Text("Pairing code \(code)"))
                 case .wrongCode:
-                    Text("The code did not match. Pair again from Settings: Pinky shows a new code.").foregroundStyle(.red)
+                    Text("The code did not match. Pair again from Settings: AutoQVT shows a new code.").foregroundStyle(.red)
                 case .retry(let why):
                     Text("Pairing did not finish. Try again from Settings.").foregroundStyle(.red)
                     Text(verbatim: why).font(.footnote).foregroundStyle(.secondary)
@@ -504,7 +504,7 @@ struct NeedCard: View {
                 EmptyView()
             }
         } header: {
-            Label("Pinky asks", systemImage: "hand.raised.fill").foregroundStyle(Color.pinkyAmber)
+            Label("AutoQVT asks", systemImage: "hand.raised.fill").foregroundStyle(Color.pinkyAmber)
         }
         .listRowBackground(Color.pinkyAmber.opacity(0.08))
     }

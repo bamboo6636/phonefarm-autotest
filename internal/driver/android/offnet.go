@@ -133,10 +133,10 @@ func (p *Provider) serverOffNetwork(ctx context.Context, addr string) bool {
 	case err != nil:
 		p.server.restarted(time.Now(), true, false, nil)
 		p.server.cutOff(addr)
-		p.cfg.infof("android: the adb server Pinky started cannot reach %s on the local network, which Pinky reaches, and stopping it failed: %v", addr, err)
+		p.cfg.infof("android: the adb server AutoQVT started cannot reach %s on the local network, which AutoQVT reaches, and stopping it failed: %v", addr, err)
 		return false
 	}
-	p.cfg.infof("android: the adb server Pinky started could not reach %s on the local network, which Pinky reaches (it lost Local Network access); Pinky stopped it (SIGTERM) and starts another", addr)
+	p.cfg.infof("android: the adb server AutoQVT started could not reach %s on the local network, which AutoQVT reaches (it lost Local Network access); AutoQVT stopped it (SIGTERM) and starts another", addr)
 	return p.startAgain(ctx)
 }
 
@@ -149,10 +149,10 @@ func (p *Provider) stopIdle(ctx context.Context, addr string) bool {
 	if err := p.cfg.StopIdleServer(ctx); err != nil {
 		p.server.restarted(time.Now(), false, false, nil)
 		p.server.cutOff(addr)
-		p.cfg.infof("android: the adb server cannot reach %s on the local network, which Pinky reaches; another program started it, and Pinky leaves it running (%v): the person can restart it from the phone's page", addr, err)
+		p.cfg.infof("android: the adb server cannot reach %s on the local network, which AutoQVT reaches; another program started it, and AutoQVT leaves it running (%v): the person can restart it from the phone's page", addr, err)
 		return false
 	}
-	p.cfg.infof("android: the adb server could not reach %s on the local network, which Pinky reaches; another program started it, and no phone and no other program used it, so Pinky stopped it (adb kill-server) and starts its own", addr)
+	p.cfg.infof("android: the adb server could not reach %s on the local network, which AutoQVT reaches; another program started it, and no phone and no other program used it, so AutoQVT stopped it (adb kill-server) and starts its own", addr)
 	return p.startAgain(ctx)
 }
 
@@ -195,7 +195,7 @@ func (p *Provider) RestartServer(ctx context.Context) error {
 	if !p.server.beginRestart(ctx) {
 		return fmt.Errorf("restarting the adb server: %w", ctx.Err())
 	}
-	p.cfg.infof("android: restarting the adb server, as the person asked: Pinky stops it (adb kill-server), whoever started it, and starts its own")
+	p.cfg.infof("android: restarting the adb server, as the person asked: AutoQVT stops it (adb kill-server), whoever started it, and starts its own")
 	if err := p.cfg.KillServer(ctx); err != nil {
 		p.server.abortRestart()
 		return fmt.Errorf("restarting the adb server: %w", err)
@@ -215,9 +215,9 @@ func (p *Provider) RestartServer(ctx context.Context) error {
 // Pinky started (own), or another program's that Pinky leaves running.
 func serverNoNetworkDetail(own bool) string {
 	if own {
-		return "The adb server cannot reach the phone on the network, though Pinky can, also after Pinky restarted it: on a Mac, check that Pinky is on in System Settings › Privacy & Security › Local Network, then restart the adb server from the phone's page in Pinky"
+		return "The adb server cannot reach the phone on the network, though AutoQVT can, also after AutoQVT restarted it: on a Mac, check that AutoQVT is on in System Settings › Privacy & Security › Local Network, then restart the adb server from the phone's page in AutoQVT"
 	}
-	return "The adb server cannot reach the phone on the network, though Pinky can: another program started it, and Pinky leaves it running while phones or other programs may use it. Restart it from the phone's page in Pinky (they disconnect), or quit that program"
+	return "The adb server cannot reach the phone on the network, though AutoQVT can: another program started it, and AutoQVT leaves it running while phones or other programs may use it. Restart it from the phone's page in AutoQVT (they disconnect), or quit that program"
 }
 
 // offNetInfos lists, while the server that answers is cut off from the
@@ -282,7 +282,7 @@ func (p *Provider) afterRestart(ctx context.Context, addr string, try func() err
 	}
 	if cut {
 		p.server.cutOff(addr)
-		p.cfg.infof("android: the adb server cannot reach %s on the local network either after Pinky restarted it", addr)
+		p.cfg.infof("android: the adb server cannot reach %s on the local network either after AutoQVT restarted it", addr)
 		return noNetwork(addr, err)
 	}
 	return err

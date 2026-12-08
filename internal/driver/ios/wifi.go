@@ -317,7 +317,7 @@ func (p *Provider) heldAsleep(listed map[string]bool) []driver.Info {
 // it (the status line in English, pinky devices) and so do agents
 // (device_needs_setup), so it calls an iPad an iPad.
 func lockedWiFiDetail(model string) string {
-	return "Unlock the " + deviceWord(model) + ": it is on Wi-Fi, where Pinky connects to it only once it is unlocked, so as not to wake its screen."
+	return "Unlock the " + deviceWord(model) + ": it is on Wi-Fi, where AutoQVT connects to it only once it is unlocked, so as not to wake its screen."
 }
 
 // deviceWord is "iPad" for an iPad's model (modelName: its name, or its
@@ -331,7 +331,7 @@ func deviceWord(model string) string {
 
 // Sentences for a phone over Wi-Fi.
 const (
-	foundDetail     = "Found on Wi-Fi: this iPhone or iPad was paired with this computer before, in Finder or Xcode, and Pinky has not used it. Pinky leaves it alone until you choose Use in Pinky."
+	foundDetail     = "Found on Wi-Fi: this iPhone or iPad was paired with this computer before, in Finder or Xcode, and AutoQVT has not used it. AutoQVT leaves it alone until you choose Use in AutoQVT."
 	trustWiFiDetail = "This computer cannot read the iPhone over Wi-Fi: it no longer trusts this computer. Plug it in with a cable, unlock it and tap Trust; it asks only on a cable."
 )
 
@@ -389,7 +389,7 @@ func (p *Provider) foundInfo(ctx context.Context, e goios.DeviceEntry) (driver.I
 		// Nothing to show; asked again after recheckOffline.
 		p.logger().Debug("iphone: a phone found on Wi-Fi does not answer", "device", id, "err", err)
 	case !ok || f.info.Name == "":
-		p.logger().Info("iphone: found a phone on Wi-Fi that Pinky has not used; waiting for the person", "device", id, "name", info.Name, "model", info.Model)
+		p.logger().Info("iphone: found a phone on Wi-Fi that AutoQVT has not used; waiting for the person", "device", id, "name", info.Name, "model", info.Model)
 	}
 	p.mu.Lock()
 	if p.wifi.found == nil {

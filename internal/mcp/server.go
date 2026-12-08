@@ -77,7 +77,7 @@ func New(g *gateway.Gateway, version string) *Server {
 // Server shares its gateway sessions. Agents of a remote one (HTTP) are
 // told apart from local agents of the same name.
 func (s *Server) newSDK(remote bool) *sdk.Server {
-	srv := sdk.NewServer(&sdk.Implementation{Name: "pinky", Title: "Pinky", Version: s.version},
+	srv := sdk.NewServer(&sdk.Implementation{Name: "pinky", Title: "AutoQVT", Version: s.version},
 		&sdk.ServerOptions{Instructions: Instructions, Capabilities: &sdk.ServerCapabilities{}})
 	s.addTools(srv, remote)
 	s.mu.Lock()
@@ -128,7 +128,7 @@ func (s *Server) Serve(ctx context.Context, t sdk.Transport) error {
 
 // BuiltinName is the name of Pinky's own agent (internal/pilot). No MCP
 // client gets it (DisplayName).
-const BuiltinName = "Pinky"
+const BuiltinName = "AutoQVT"
 
 // ConnectBuiltin starts an MCP session of Pinky's own agent over the
 // transport, for the agent to connect its client to after it returns. Its

@@ -9,17 +9,17 @@ enum L {
         String(localized: "\(n) steps", comment: "How many steps a task took")
     }
 
-    static var asks: String { String(localized: "Pinky asks", comment: "Notification title: an approval waits") }
+    static var asks: String { String(localized: "AutoQVT asks", comment: "Notification title: an approval waits") }
     static var openToAnswer: String {
-        String(localized: "Open Pinky to answer.", comment: "Notification body, after the approval's title")
+        String(localized: "Open AutoQVT to answer.", comment: "Notification body, after the approval's title")
     }
 
     static var pairingFailed: String {
-        String(localized: "Pinky could not start pairing. Check that Wi-Fi is on and Pinky may use the local network.",
+        String(localized: "AutoQVT could not start pairing. Check that Wi-Fi is on and AutoQVT may use the local network.",
                comment: "Pairing on the phone could not start")
     }
     static var pairingCodeTitle: String {
-        String(localized: "Pinky's pairing code", comment: "Notification title while pairing on the phone")
+        String(localized: "AutoQVT's pairing code", comment: "Notification title while pairing on the phone")
     }
     /// The notification with the code to type in Settings.
     static func pairingCodeBody(_ code: String) -> String {
@@ -36,7 +36,7 @@ enum L {
     }
 
     static var profileTitle: String {
-        String(localized: "Pinky stops opening soon", comment: "Notification title: the app's signature runs out in two days")
+        String(localized: "AutoQVT stops opening soon", comment: "Notification title: the app's signature runs out in two days")
     }
     /// The app's signature runs out on date.
     static func profileEnds(_ date: Date) -> String {
@@ -171,10 +171,10 @@ enum L {
     /// reason (onphone.Reason*).
     static func reason(_ r: String?) -> String {
         switch r {
-        case "vpn_off": String(localized: "Pinky's VPN is off. Turn it on to let Pinky reach this iPhone.", comment: "Phone not ready")
-        case "not_paired": String(localized: "Pinky is not paired with this iPhone yet.", comment: "Phone not ready")
-        case "unpaired": String(localized: "This iPhone no longer trusts Pinky's pairing. Pair again.", comment: "Phone not ready")
-        case "failed": String(localized: "Pinky cannot reach this iPhone.", comment: "Phone not ready")
+        case "vpn_off": String(localized: "AutoQVT's VPN is off. Turn it on to let AutoQVT reach this iPhone.", comment: "Phone not ready")
+        case "not_paired": String(localized: "AutoQVT is not paired with this iPhone yet.", comment: "Phone not ready")
+        case "unpaired": String(localized: "This iPhone no longer trusts AutoQVT's pairing. Pair again.", comment: "Phone not ready")
+        case "failed": String(localized: "AutoQVT cannot reach this iPhone.", comment: "Phone not ready")
         default: String(localized: "Connecting to this iPhone…", comment: "Phone not ready")
         }
     }
@@ -184,11 +184,11 @@ enum L {
     /// A message to Pinky the core did not take.
     static func notSent(_ error: String?) -> String {
         let why = error ?? String(localized: "Something went wrong.", comment: "Unknown error")
-        return String(localized: "Couldn't send: \(why)", comment: "A message to Pinky failed; the reason")
+        return String(localized: "Couldn't send: \(why)", comment: "A message to AutoQVT failed; the reason")
     }
 
     static var alreadyRead: String {
-        String(localized: "Pinky has already read it.", comment: "A message to Pinky can no longer be edited or withdrawn")
+        String(localized: "AutoQVT has already read it.", comment: "A message to AutoQVT can no longer be edited or withdrawn")
     }
 
     /// A continue the core refused, by its code: as a start for the codes
@@ -201,7 +201,7 @@ enum L {
     }
 
     static var voiceNotAllowed: String {
-        String(localized: "Pinky may not use speech recognition or the microphone. You can allow them in Settings › Privacy & Security.",
+        String(localized: "AutoQVT may not use speech recognition or the microphone. You can allow them in Settings › Privacy & Security.",
                comment: "Voice input in the task box: the person declined a permission")
     }
     static var voiceUnavailable: String {
@@ -214,9 +214,9 @@ enum L {
     static func memorySource(kind: String, app: String?) -> String {
         guard kind == "learned" else { return String(localized: "From you", comment: "Memory: a note the person said or wrote") }
         if let app, !app.isEmpty {
-            return String(localized: "Learned in \(app)", comment: "Memory: a note Pinky learned on a task; the app's name")
+            return String(localized: "Learned in \(app)", comment: "Memory: a note AutoQVT learned on a task; the app's name")
         }
-        return String(localized: "Learned on a task", comment: "Memory: a note Pinky learned on a task")
+        return String(localized: "Learned on a task", comment: "Memory: a note AutoQVT learned on a task")
     }
 
     /// Why the core kept no note, by its code (standalone's CodeMemory*).
@@ -236,13 +236,13 @@ enum L {
     /// A start or decide the core refused, by its code.
     static func refused(_ code: String?, _ error: String?) -> String {
         switch code {
-        case "no_device": String(localized: "Pinky is not connected to this iPhone yet.", comment: "Start refused")
+        case "no_device": String(localized: "AutoQVT is not connected to this iPhone yet.", comment: "Start refused")
         case "no_key": String(localized: "Add the model's API key in Settings first.", comment: "Start refused")
         case "no_task": String(localized: "Type a task first.", comment: "Start refused")
         case "no_model": String(localized: "Choose a model in Settings first.", comment: "Start refused")
-        case "busy": String(localized: "Pinky is already working on a task.", comment: "Start refused")
-        case "shared": String(localized: "What came with the task is too long for Pinky.", comment: "Start refused: the text a shortcut passed along is too large")
-        case "computer": String(localized: "Pinky on your computer is using this iPhone. Start the task when it is done, or once you choose Pause connection for this iPhone there.", comment: "Start refused")
+        case "busy": String(localized: "AutoQVT is already working on a task.", comment: "Start refused")
+        case "shared": String(localized: "What came with the task is too long for AutoQVT.", comment: "Start refused: the text a shortcut passed along is too large")
+        case "computer": String(localized: "AutoQVT on your computer is using this iPhone. Start the task when it is done, or once you choose Pause connection for this iPhone there.", comment: "Start refused")
         case "gone": String(localized: "This was already answered, or the time to answer ran out.", comment: "Decide refused")
         default: error ?? String(localized: "Something went wrong.", comment: "Unknown error")
         }

@@ -410,7 +410,7 @@ func TestUnlockWindowUnlocksForSteps(t *testing.T) {
 
 	// Any agent the person lets use the phone: Ask Pinky's, a remote one.
 	for _, a := range []AgentInfo{
-		{Name: "Pinky", Client: "pinky test", Trusted: true, Pilot: true},
+		{Name: "AutoQVT", Client: "pinky test", Trusted: true, Pilot: true},
 		{Name: "Claude Code (remote)", Client: "claude-code 2.1", Resume: true},
 	} {
 		t.Run(a.Name, func(t *testing.T) {
@@ -737,7 +737,7 @@ func TestUnlockWindowNotUsed(t *testing.T) {
 
 	t.Run("scheduled", func(t *testing.T) {
 		g, x := windowGateway(t, fakePIN)
-		s := g.OpenSession(AgentInfo{Name: "Pinky", Client: "pinky test", Trusted: true, Pilot: true, Unattended: true})
+		s := g.OpenSession(AgentInfo{Name: "AutoQVT", Client: "pinky test", Trusted: true, Pilot: true, Unattended: true})
 		t.Cleanup(s.Close)
 		mustStatus(t, s.Connect(ctx, ConnectRequest{Task: "Every morning"}), StatusSettled)
 		open(t, g)
@@ -908,7 +908,7 @@ func TestUnlockWindowKeepsThePINOut(t *testing.T) {
 		t.Fatalf("steps %+v", steps)
 	}
 	for i, w := range []struct{ text, status string }{
-		{"Unlocking without asking failed: Pinky could not get to the passcode screen and entered nothing. Unlock without asking has ended", "pin_not_entered"},
+		{"Unlocking without asking failed: AutoQVT could not get to the passcode screen and entered nothing. Unlock without asking has ended", "pin_not_entered"},
 		{"Unlocking without asking failed. Unlock without asking has ended", string(ErrInternal)},
 	} {
 		if st := steps[i+1]; st.Text != w.text || st.Status != w.status {

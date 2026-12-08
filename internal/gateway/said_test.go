@@ -16,7 +16,7 @@ func TestPersonSaidQuoting(t *testing.T) {
 	if err := g.PersonSaidQuoting("pixel", "Why?", []string{"Battery at 12%."}); err != ErrNoTask {
 		t.Fatalf("with no task: %v", err)
 	}
-	s := g.OpenSession(AgentInfo{Name: "Pinky", Client: "pinky test", Trusted: true, Pilot: true})
+	s := g.OpenSession(AgentInfo{Name: "AutoQVT", Client: "pinky test", Trusted: true, Pilot: true})
 	t.Cleanup(s.Close)
 	mustStatus(t, s.Connect(ctx, ConnectRequest{Task: "Check the battery"}), StatusSettled)
 	for _, m := range []struct {
@@ -38,7 +38,7 @@ func TestPersonSaidQuoting(t *testing.T) {
 	}
 	want := []said{
 		{"You said: “Why so low?”", []string{"Battery at 12%."}},
-		{"You quoted Pinky's reply", []string{"Wi-Fi is off.", "Battery at 12%."}},
+		{"You quoted AutoQVT's reply", []string{"Wi-Fi is off.", "Battery at 12%."}},
 		{"You said: “Thanks”", nil},
 	}
 	check := func(where string, steps []StepView) {

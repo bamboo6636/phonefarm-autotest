@@ -13,7 +13,7 @@ import (
 func TestPinkyScreenBlocked(t *testing.T) {
 	e := Default()
 	for _, pkg := range []string{"app.pinky.companion", "app.pinky.companion.dev"} {
-		pinky := screen.App{ID: pkg, Name: "Pinky"}
+		pinky := screen.App{ID: pkg, Name: "AutoQVT"}
 		if rule, blocked := e.Blocked(pinky); !blocked || rule != RulePinkyApps {
 			t.Fatalf("Blocked(%s) = %q, %v", pkg, rule, blocked)
 		}
@@ -54,7 +54,7 @@ func TestIPhoneAppBlocked(t *testing.T) {
 	for _, id := range []string{"cc.diygod.pinky", "cc.diygod.pinky.standalone", "cc.diygod.pinky.standalone.tunnel",
 		"cc.diygod.pinky.ABCDE12345", "pinky.abcde12345", "pinky.abcde12345.activity", "PINKY.ABCDE12345.Tunnel",
 		"CC.DIYGOD.PINKY.APP"} {
-		app := screen.App{ID: id, Name: "Pinky"}
+		app := screen.App{ID: id, Name: "AutoQVT"}
 		if !IsPinkyScreen(app) || !IsPinkyApp(app) {
 			t.Errorf("%s: IsPinkyScreen %v, IsPinkyApp %v", id, IsPinkyScreen(app), IsPinkyApp(app))
 		}
@@ -87,7 +87,7 @@ func TestXCTestRunnerNotBlocked(t *testing.T) {
 	e := Default()
 	for _, id := range []string{"pinky.abcde12345.WebDriverAgentRunner.xctrunner", "cc.diygod.pinky.helper.xctrunner",
 		"com.example.WebDriverAgentRunner.xctrunner"} {
-		app := screen.App{ID: id, Name: "Pinky Helper"}
+		app := screen.App{ID: id, Name: "AutoQVT Helper"}
 		if IsPinkyScreen(app) {
 			t.Errorf("IsPinkyScreen(%s)", id)
 		}

@@ -42,17 +42,17 @@ func locate(exe string) Location {
 	parent := filepath.Dir(bundle)
 	switch {
 	case strings.Contains(bundle, "/AppTranslocation/"):
-		l.Problem = "macOS runs this Pinky from a temporary copy. Move Pinky to Applications and open it from there to get updates automatically."
+		l.Problem = "macOS runs this AutoQVT from a temporary copy. Move AutoQVT to Applications and open it from there to get updates automatically."
 	case writableDir(parent) != nil:
 		if strings.HasPrefix(bundle, "/Volumes/") {
-			l.Problem = "Pinky runs from its disk image. Drag it to Applications and open it from there to get updates automatically."
+			l.Problem = "AutoQVT runs from its disk image. Drag it to Applications and open it from there to get updates automatically."
 		} else {
-			l.Problem = "Pinky can't write to " + parent + ", where it is installed."
+			l.Problem = "AutoQVT can't write to " + parent + ", where it is installed."
 		}
 	case unix.Access(bundle, unix.W_OK) != nil:
 		l.Problem = "Pinky.app belongs to another user of this Mac, so Pinky can't replace it."
 	case checkRunning(bundle) != nil:
-		l.Problem = "This copy of Pinky isn't signed by Pinky's developer (a build made on this Mac), so it doesn't replace itself."
+		l.Problem = "This copy of AutoQVT isn't signed by AutoQVT's developer (a build made on this Mac), so it doesn't replace itself."
 	default:
 		l.Method = MethodSelf
 	}

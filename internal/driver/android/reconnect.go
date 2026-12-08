@@ -432,7 +432,7 @@ func (r *reconnector) keptPhone(ctx context.Context, guid, addr string) bool {
 	}
 	p.dropProps(got)
 	if sure {
-		p.cfg.logf("android: %s is no longer at %s, where another device answers; Pinky forgets that address", guid, got)
+		p.cfg.logf("android: %s is no longer at %s, where another device answers; AutoQVT forgets that address", guid, got)
 		if err := p.net.setPairedAddr(guid, ""); err != nil {
 			p.cfg.logf("android: forgetting %s's address: %v", guid, err)
 		}
@@ -570,7 +570,7 @@ func (r *reconnector) refuse(ctx context.Context, guid, addr string, err error) 
 	if r.p.server.justRestarted(time.Now()) {
 		// The server went, or came just now, because Pinky restarted it
 		// (offnet.go): not the phone's doing.
-		r.p.cfg.logf("android: connecting to %s at %s while Pinky restarts the adb server: %v; trying again at the next pass", guid, addr, err)
+		r.p.cfg.logf("android: connecting to %s at %s while AutoQVT restarts the adb server: %v; trying again at the next pass", guid, addr, err)
 		return
 	}
 	_, verr := r.p.cfg.Client.Version(ctx)
@@ -592,7 +592,7 @@ func (r *reconnector) refuse(ctx context.Context, guid, addr string, err error) 
 	r.refused[guid] = f
 	r.mu.Unlock()
 	if quit {
-		r.p.cfg.logf("android: the adb server quit while connecting to %s at %s (%v); Pinky leaves that phone alone for %v", guid, addr, err, wait)
+		r.p.cfg.logf("android: the adb server quit while connecting to %s at %s (%v); AutoQVT leaves that phone alone for %v", guid, addr, err, wait)
 		return
 	}
 	r.p.cfg.logf("android: connecting to %s at %s: %v; trying again in %v", guid, addr, err, wait)

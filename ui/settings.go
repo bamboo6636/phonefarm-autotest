@@ -72,48 +72,13 @@ func (s Settings) clone() Settings {
 }
 
 func (a *app) settingsPage(c *mg.Context) {
-	p := pal(c)
 	s := &a.set
-	pageHeader(c, func() { pageTitle(c, locales.SettingsPageTitle()) })
+	title := locales.SettingsPageTitle()
+	if s.sec == secAgents {
+		title = locales.SettingsSectionAgents()
+	}
+	pageHeader(c, func() { pageTitle(c, title) })
 	mg.Row(c).Grow(1).MinHeight(0).AlignItems(mg.Stretch).Children(func() {
-		mg.Column(c).Width(200).Shrink(0).Padding(sp3, 10).Gap(2).BorderWidth(0, 1, 0, 0).BorderColor(p.line).
-			Role(mg.RoleTabList).Label(locales.SettingsSectionsLabel()).Children(func() {
-			tab := func(sec settingsSection, ic, icOn *mg.SVG, name string, needs bool) {
-				on := s.sec == sec
-				b := mg.ButtonBase(c.Key(sec)).Height(32).Padding(0, 10, 0, rowInset).Radius(rControl).Gap(10).AlignItems(mg.Center).Justify(mg.Start).
-					Role(mg.RoleTab).Selected(on).Label(name)
-				switch {
-				case on:
-					b.Background(p.sel)
-					selectionMark(c, b)
-				case b.Pressed():
-					b.Background(p.sel)
-				case b.Hovered():
-					b.Background(p.bg3)
-				}
-				fillFade(b)
-				if b.Clicked() {
-					s.sec = sec
-				}
-				b.TextColor(navInk(c, b, on)).Children(func() {
-					mg.Icon(c, pick(on, icOn, ic)).FontSize(iconBody)
-					mg.Text(c, name).FontSize(fsBody).Grow(1)
-					if needs {
-						dot(c, p.amberDot, false).Label(locales.SettingsNeedsYou())
-					}
-				})
-			}
-			tab(secPhones, icAndroid, icAndroidOn, locales.SettingsSectionPhones(), false)
-			agentsWait := false
-			for _, n := range a.needs {
-				agentsWait = agentsWait || newAgentNeed(n)
-			}
-			tab(secAgents, icPlug, icPlugOn, locales.SettingsSectionAgents(), agentsWait)
-			tab(secSafety, icShield, icShieldOn, locales.SettingsSectionSafety(), len(a.files.list) > 0)
-			tab(secPrivacy, icPrivacy, icPrivacyOn, locales.SettingsSectionPrivacy(), false)
-			tab(secAdvanced, icSliders, icSlidersOn, locales.SettingsSectionAdvanced(), false)
-			a.feedbackLink(c)
-		})
 		a.watchFileProblems(c)
 		a.watchGatewaySettings(c)
 		mg.Scroll(c).Grow(1).MinWidth(0).Padding(28, 40).Children(func() {
@@ -761,18 +726,18 @@ func (a *app) settingsAgents(c *mg.Context) {
 		mg.Text(c, locales.SettingsAgentsUnlisted()).FontSize(fsCaption).TextColor(p.ink3)
 	}
 	// Until an agent has connected, the list says to connect one below,
-	// and Connect an agent comes right there, before Ask Pinky, which
-	// would fill the window and leave it out of sight.
+	// and Connect an agent comes right there so it stays in sight. Ask
+	// AutoQVT's settings stay off this page.
 	if len(rows) == 0 {
 		a.connectAgents(c)
-		a.askSettings(c)
 		a.memorySettings(c)
 	} else {
-		a.askSettings(c)
 		a.memorySettings(c)
 		a.connectAgents(c)
 	}
-	a.remoteAgents(c)
+	if a.showRemote {
+		a.remoteAgents(c)
+	}
 }
 
 // keepChoices are the retention limits Settings offers, with the current

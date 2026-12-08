@@ -41,7 +41,7 @@ func TestSeenPhonePage(t *testing.T) {
 	ga.waitFor(t, "the Pixel's card", func() bool { return ga.device(id).Status == gateway.DeviceOffline })
 	seen := ga.device(id).LastSeen
 	if seen.IsZero() {
-		t.Fatalf("the Pixel's card says nothing of when Pinky last had it: %+v", ga.device(id))
+		t.Fatalf("the Pixel's card says nothing of when AutoQVT last had it: %+v", ga.device(id))
 	}
 	for _, lang := range testLanguages() {
 		tt := mg.NewTester(ga.view, 1280, 820)

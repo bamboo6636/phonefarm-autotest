@@ -1,5 +1,5 @@
 {
-  "name": "Pinky",
+  "name": "AutoQVT",
   "slug": "pinky",
   "identifier": "app.pinky.desktop",
   "version": "0.0.0-dev",
@@ -11,7 +11,7 @@
     "icon": "../../assets/icon/Pinky.icns",
     "minimumSystemVersion": "13.0",
     "infoPlist": {
-      "NSLocalNetworkUsageDescription": "Pinky looks for your phones on this network to connect to them over Wi-Fi: Android phones to pair them, and iPhones and iPads that this Mac stopped listing."
+      "NSLocalNetworkUsageDescription": "AutoQVT looks for your phones on this network to connect to them over Wi-Fi: Android phones to pair them, and iPhones and iPads that this Mac stopped listing."
     }
   },
   "linux": {

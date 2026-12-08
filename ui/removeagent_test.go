@@ -75,7 +75,7 @@ func TestGatewayRemoveAgent(t *testing.T) {
 	})
 	tt.Frame()
 	if _, ok := tt.Access("Remove " + mcp.BuiltinName); ok {
-		t.Fatal("Pinky's own agent has Remove")
+		t.Fatal("AutoQVT's own agent has Remove")
 	}
 
 	// Remove asks first; Escape and Enter keep the agent.

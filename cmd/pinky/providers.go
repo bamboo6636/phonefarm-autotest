@@ -323,7 +323,7 @@ func (p *onlyProvider) InstallHelper(ctx context.Context, id, team string, progr
 			return err
 		}
 		if len(phones) != 1 {
-			return &driver.HelperInstallError{Fix: driver.HelperFixPhone, Err: errors.New("connect one allowed iPhone or select it in Pinky")}
+			return &driver.HelperInstallError{Fix: driver.HelperFixPhone, Err: errors.New("connect one allowed iPhone or select it in AutoQVT")}
 		}
 		id = phones[0].ID
 	}

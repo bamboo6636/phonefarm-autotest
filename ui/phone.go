@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -65,6 +66,9 @@ func (a *app) phonesPage(c *mg.Context) {
 		if d := a.device(a.sel); d != nil && a.sel != allPhones {
 			mg.Spacer(c)
 			a.phoneAbout(c, *d)
+		} else if a.sel == allPhones {
+			mg.Spacer(c)
+			a.tileZoomControls(c)
 		}
 	})
 	mg.Row(c).Grow(1).MinHeight(0).AlignItems(mg.Stretch).Children(func() {
@@ -598,14 +602,53 @@ const (
 	gridTop        = sp6
 )
 
+// tileZooms are the sizes All phones' tiles take, the usual one at
+// tileZoomUsual.
+var tileZooms = []float32{0.75, 1, 1.25, 1.5, 2, 2.5, 3}
+
+const tileZoomUsual = 1
+
+// zoom is how much bigger than usual All phones' tiles are.
+func (a *app) zoom() float32 {
+	return tileZooms[min(max(a.tileZoom+tileZoomUsual, 0), len(tileZooms)-1)]
+}
+
+// tileZoomControls are All phones' minus, size and plus buttons; the size
+// puts the tiles back to the usual size.
+func (a *app) tileZoomControls(c *mg.Context) {
+	lo, hi := -tileZoomUsual, len(tileZooms)-1-tileZoomUsual
+	mg.Row(c).Gap(sp1).AlignItems(mg.Center).Children(func() {
+		out := button(c, "", btnOpt{small: true, icon: icMinus, label: locales.PhoneZoomOut()}).
+			Tooltip(locales.PhoneZoomOut()).Disabled(a.tileZoom <= lo)
+		if out.Clicked() && a.tileZoom > lo {
+			a.tileZoom--
+		}
+		size := button(c, fmt.Sprintf("%d%%", int(a.zoom()*100+0.5)), btnOpt{small: true, label: locales.PhoneZoomReset()}).
+			Tooltip(locales.PhoneZoomReset())
+		if size.Clicked() {
+			a.tileZoom = 0
+		}
+		in := button(c, "", btnOpt{small: true, icon: icPlus, label: locales.PhoneZoomIn()}).
+			Tooltip(locales.PhoneZoomIn()).Disabled(a.tileZoom >= hi)
+		if in.Clicked() && a.tileZoom < hi {
+			a.tileZoom++
+		}
+	})
+}
+
 // tileColumns returns how many columns the tiles of phones phones take
 // in room DIPs, and how wide the tiles are: as many as fit, or one per
 // phone when they all fit in a row, sharing the room up to tileMaxWidth
-// each.
-func tileColumns(room float32, phones int) (n int, width float32) {
-	n = max(1, min(int((room+tileGap)/(tileMinWidth+tileGap)), phones))
-	width = min((room-float32(n-1)*tileGap)/float32(n), tileMaxWidth)
-	return n, max(width, tileMinWidth)
+// each, all of it zoom times bigger. A tile never gets wider than the
+// room, however big the zoom.
+func tileColumns(room float32, phones int, zoom float32) (n int, width float32) {
+	lo, hi := tileMinWidth*zoom, tileMaxWidth*zoom
+	n = max(1, min(int((room+tileGap)/(lo+tileGap)), phones))
+	width = max(min((room-float32(n-1)*tileGap)/float32(n), hi), lo)
+	if zoom > 1 {
+		width = min(width, max(room, tileMinWidth))
+	}
+	return n, width
 }
 
 // allPhonesGrid shows a tile per phone, live or with its last picture
@@ -618,18 +661,19 @@ func (a *app) allPhonesGrid(c *mg.Context) {
 	// The room is known from the window, as for the phone's mirror: the
 	// sidebar and the right panel have fixed widths.
 	w, _ := c.Size()
-	cols, width := tileColumns(w-sidebarWidth-rightPanelWidth-2*gridPad, len(a.devices))
+	zoom := a.zoom()
+	cols, width := tileColumns(w-sidebarWidth-rightPanelWidth-2*gridPad, len(a.devices), zoom)
 	tracks := make([]mg.Track, cols)
 	for i := range tracks {
 		tracks[i] = mg.Fixed(width)
 	}
 	mg.Scroll(c).Grow(1).MinWidth(0).Padding(gridTop, gridPad, gridPad, gridPad).Label(locales.PhoneAllPhones()).
-		Children(func() { a.phoneTiles(c, tracks, width) })
+		Children(func() { a.phoneTiles(c, tracks, width, zoom) })
 }
 
 // phoneTiles are the tiles of All phones, one per phone, in the grid's
-// columns, width DIPs wide.
-func (a *app) phoneTiles(c *mg.Context, cols []mg.Track, width float32) {
+// columns, width DIPs wide, their phones zoom times as high as usual.
+func (a *app) phoneTiles(c *mg.Context, cols []mg.Track, width, zoom float32) {
 	p := pal(c)
 	mg.Grid(c).ColumnTracks(cols...).Gap(tileGap).Justify(mg.Center).Children(func() {
 		for _, d := range a.devices {
@@ -662,11 +706,12 @@ func (a *app) phoneTiles(c *mg.Context, cols []mg.Track, width float32) {
 					// in a slot of the same height in every tile, so the
 					// rows stay even (bezel.go).
 					kind := bezelOf(d)
-					slotW := max(168, width-28) // the tile's padding
-					slot := mg.Box(c).Size(slotW, tileSlotHeight).Margin(0, mg.Auto).Shrink(0).Center()
+					slotW := max(168*min(zoom, 1), width-28) // the tile's padding
+					slotH := tileSlotHeight * zoom
+					slot := mg.Box(c).Size(slotW, slotH).Margin(0, mg.Auto).Shrink(0).Center()
 					switch {
 					case offline, setup:
-						pw, ph, sw, sh := fitBezel(kind.defaultAspect(), slotW, tileSlotHeight, 2)
+						pw, ph, sw, sh := fitBezel(kind.defaultAspect(), slotW, slotH, 2)
 						radius, _ := bezelRadius(kind, sw, sh, 2)
 						slot.Children(func() {
 							mini := mg.Box(c).Size(pw, ph).Shrink(0).Radius(radius).Border(2, p.line2).Background(p.bg3).Center()
@@ -684,7 +729,7 @@ func (a *app) phoneTiles(c *mg.Context, cols []mg.Track, width float32) {
 						} else {
 							m, bgTask = a.screenFor(d, t, true)
 						}
-						pw, ph, sw, sh := fitBezel(m.aspect(d), slotW, tileSlotHeight, 5)
+						pw, ph, sw, sh := fitBezel(m.aspect(d), slotW, slotH, 5)
 						radius, inner := bezelRadius(kind, sw, sh, 5)
 						slot.Children(func() {
 							mg.Box(c.Key("mini-"+d.Info.ID)).Size(pw, ph).Shrink(0).Radius(radius).Background(p.phone).Padding(5).Children(func() {
@@ -712,7 +757,7 @@ func (a *app) phoneTiles(c *mg.Context, cols []mg.Track, width float32) {
 				_, handoff := a.handoffFor(d.Info.ID)
 				inControl := d.Status == gateway.DeviceInControl || (handoff && !a.isLocked(d))
 				if (run || inControl) && !offline && !setup {
-					act := mg.Row(c).Absolute().Left(0).Right(0).Top(150).Justify(mg.Center).Gap(6)
+					act := mg.Row(c).Absolute().Left(0).Right(0).Top(150 * zoom).Justify(mg.Center).Gap(6)
 					act.IgnoreInput(!hovered).Opacity(act.Animate("show", b2f(hovered), 150*time.Millisecond))
 					act.Children(func() {
 						switch {

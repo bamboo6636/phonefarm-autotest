@@ -81,7 +81,7 @@ func (h *HTTP) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if !h.authorized(r) {
 		w.Header().Set("WWW-Authenticate", `Bearer realm="pinky"`)
-		http.Error(w, "Pinky needs the agent token: send Authorization: Bearer <token>.", http.StatusUnauthorized)
+		http.Error(w, "AutoQVT needs the agent token: send Authorization: Bearer <token>.", http.StatusUnauthorized)
 		return
 	}
 	if r.Method == http.MethodGet && r.Header.Get(sessionIDHeader) == "" {
@@ -89,7 +89,7 @@ func (h *HTTP) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		// no session id to go on with POST alone, where the SDK's 400
 		// would read as a failure.
 		w.Header().Set("Allow", "POST")
-		http.Error(w, "Pinky offers a GET stream only within a session (Mcp-Session-Id); send requests with POST.", http.StatusMethodNotAllowed)
+		http.Error(w, "AutoQVT offers a GET stream only within a session (Mcp-Session-Id); send requests with POST.", http.StatusMethodNotAllowed)
 		return
 	}
 	if base := linkBase(r); base != "" {

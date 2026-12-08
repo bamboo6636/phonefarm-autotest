@@ -193,7 +193,7 @@ func (g *Gateway) findTarget(l *lease, a Action, cur *screen.Screen) (Action, *R
 		return a, g.attachScreen(l, errResult(ErrNotFound, "No element labelled %s is on the screen. Nothing was done.", what), cur)
 	case len(hits) > 1:
 		return a, g.attachScreen(l, errResult(ErrInvalidArgument,
-			"%d elements labelled %s are on the screen, so Pinky did not pick one. Nothing was done. "+
+			"%d elements labelled %s are on the screen, so AutoQVT did not pick one. Nothing was done. "+
 				"Narrow find with role or a longer text, or use the ref: %s.", len(hits), what, hitList(hits)), cur)
 	}
 	e := hits[0]
@@ -314,7 +314,7 @@ func (g *Gateway) stepGate(l *lease, a Action, cur *screen.Screen) *Result {
 			return nil // prepare refuses the swipe
 		}
 		return g.attachScreen(l, &Result{Status: StatusBlocked, Rule: rule, Message: fmt.Sprintf(
-			"The foreground app is blocked by the rule %q, so Pinky hides it and cannot check the step's condition. "+
+			"The foreground app is blocked by the rule %q, so AutoQVT hides it and cannot check the step's condition. "+
 				"Nothing was done. Press home or launch another app.", rule)}, cur)
 	}
 	if a.If.count() > 0 {

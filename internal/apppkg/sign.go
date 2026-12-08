@@ -229,7 +229,7 @@ func readEntry(f *zip.File, max int64) ([]byte, error) {
 }
 
 // Text names the certificate for people: its name and the start of its
-// SHA-256, "Pinky Test (292579aa)".
+// SHA-256, "AutoQVT Test (292579aa)".
 func (c Cert) Text() string {
 	short := c.SHA256
 	if len(short) > 8 {

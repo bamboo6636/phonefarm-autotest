@@ -68,9 +68,9 @@ func TestCompanionInstallError(t *testing.T) {
 			t.Errorf("replace %v: %v does not wrap ErrNewerElsewhere", replace, err)
 		}
 		msg := err.Error()
-		for _, w := range []string{"2026.1108.510 (510)", "Pixel 9 has a newer Pinky, signed with another key",
+		for _, w := range []string{"2026.1108.510 (510)", "Pixel 9 has a newer AutoQVT, signed with another key",
 			"can't check that this one would install, and removed nothing",
-			"uninstall Pinky on the phone, which deletes its data there (saved API keys, scheduled tasks, Activity, Memory and settings), then run this again"} {
+			"uninstall AutoQVT on the phone, which deletes its data there (saved API keys, scheduled tasks, Activity, Memory and settings), then run this again"} {
 			if !strings.Contains(msg, w) {
 				t.Errorf("replace %v: %q, want %q in it", replace, msg, w)
 			}
@@ -104,9 +104,9 @@ func TestReplaceOutcome(t *testing.T) {
 		not  string
 	}{
 		{"replaced", driver.CompanionReplace{From: "0.1.0 (75)", To: "0.1.0 (130)", Replaced: true}, "which deleted its data on the phone", "kept"},
-		{"in place", driver.CompanionReplace{From: "0.1.0 (75)", To: "0.1.0 (130)"}, "Updated Pinky on Pixel 9 in place, as it needed no reinstall, so its data on the phone is kept", "deleted"},
+		{"in place", driver.CompanionReplace{From: "0.1.0 (75)", To: "0.1.0 (130)"}, "Updated AutoQVT on Pixel 9 in place, as it needed no reinstall, so its data on the phone is kept", "deleted"},
 		{"had it", driver.CompanionReplace{From: "0.1.0 (130)", To: "0.1.0 (130)"}, "Nothing was removed: its data on the phone is kept", "deleted"},
-		{"installed afresh", driver.CompanionReplace{To: "0.1.0 (130)"}, "Installed Pinky on Pixel 9 and checked that its service comes on.", "kept"},
+		{"installed afresh", driver.CompanionReplace{To: "0.1.0 (130)"}, "Installed AutoQVT on Pixel 9 and checked that its service comes on.", "kept"},
 	} {
 		got := replaceOutcome(c.res, "Pixel 9")
 		if !strings.Contains(got, c.want) || strings.Contains(got, c.not) {

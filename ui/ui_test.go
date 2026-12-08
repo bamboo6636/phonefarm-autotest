@@ -257,17 +257,14 @@ func TestPagesRender(t *testing.T) {
 			t.Errorf("Activity lacks %q: %q", want, tt.Texts())
 		}
 	}
-	if err := tt.Click("Settings"); err != nil {
+	if err := tt.Click("Agents"); err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"When should agents ask you?", "Blocked apps", "Northbank", "Read-only mode"} {
-		if !hasText(tt, want) {
-			t.Errorf("Safety lacks %q", want)
-		}
+	if !hasText(tt, "Agents connect to AutoQVT on this computer. Each one only gets what you allow.") {
+		t.Errorf("Agents lacks its introduction: %q", tt.Texts())
 	}
-	if err := tt.Click("Advanced"); err != nil {
-		t.Fatal(err)
-	}
+	ta.set.sec = secAdvanced
+	tt.Frame()
 	if err := tt.Click("Developer mode"); err != nil {
 		t.Fatal(err)
 	}
@@ -353,7 +350,7 @@ func TestFlyout(t *testing.T) {
 	ta := newTestApp(t, fakeapi.ThreePhones)
 	ta.waitFor(t, "an approval", func() bool { _, ok := ta.approval(); return ok })
 	tt := mg.NewTester(ta.flyoutView, 320, ta.flyoutHeight())
-	for _, want := range []string{"Needs you", "Pay $12.80", "Review", "Phones", "Galaxy S25", "Open Pinky", "Stop all"} {
+	for _, want := range []string{"Needs you", "Pay $12.80", "Review", "Phones", "Galaxy S25", "Open AutoQVT", "Stop all"} {
 		if !hasText(tt, want) {
 			t.Errorf("flyout lacks %q: %q", want, tt.Texts())
 		}

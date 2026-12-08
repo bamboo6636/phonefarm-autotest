@@ -258,7 +258,7 @@ func (a *uiApp) window(t *testing.T) int {
 		}
 		a.call(t, "windows", nil, &res)
 		for _, w := range res.Windows {
-			if w.Visible && w.Title == "Pinky" {
+			if w.Visible && w.Title == "AutoQVT" {
 				return w.ID
 			}
 		}

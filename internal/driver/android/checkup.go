@@ -90,7 +90,7 @@ func (d *Device) checkCompanion(ctx context.Context) driver.Check {
 		c.Status = driver.CheckPass
 	case driver.CompanionManualOn:
 		c.Status = driver.CheckPass
-		c.Detail += ": the person turned its service on on a phone that does not let Pinky turn it on or off over USB debugging, " +
+		c.Detail += ": the person turned its service on on a phone that does not let AutoQVT turn it on or off over USB debugging, " +
 			"so it stays on until they turn it off on the phone; the phone's apps, banking apps among them, can see it while it is on"
 	case driver.CompanionOff:
 		c.Status, c.Fix = driver.CheckFail, driver.FixTurnOnCompanion
@@ -113,10 +113,10 @@ func (d *Device) checkCompanion(ctx context.Context) driver.Check {
 	case driver.CompanionNewerElsewhere:
 		// No fix Pinky can make: the person uninstalls it on the phone.
 		c.Status, c.Fix = driver.CheckWarn, driver.FixReinstallCompanionByHand
-		c.Detail += ": a newer build signed with another key, which Android does not replace with an older one, so Pinky removes nothing; " +
-			"uninstalling it on the phone, which deletes the app's data, lets Pinky install its own"
+		c.Detail += ": a newer build signed with another key, which Android does not replace with an older one, so AutoQVT removes nothing; " +
+			"uninstalling it on the phone, which deletes the app's data, lets AutoQVT install its own"
 	default: // this build of Pinky carries no companion app
-		c.Status, c.Detail = driver.CheckSkip, "this build of Pinky has no companion app to install"
+		c.Status, c.Detail = driver.CheckSkip, "this build of AutoQVT has no companion app to install"
 	}
 	return c
 }
@@ -259,7 +259,7 @@ func (d *Device) checkLocalNetwork(ctx context.Context) driver.Check {
 	case err != nil:
 		c.Status, c.Detail = driver.CheckWarn, err.Error()
 	default:
-		c.Status, c.Detail = driver.CheckPass, "Pinky can look for phones on this network"
+		c.Status, c.Detail = driver.CheckPass, "AutoQVT can look for phones on this network"
 	}
 	return c
 }

@@ -226,7 +226,7 @@ func TestDownload(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if filepath.Base(file) != "Pinky.zip" || last != a.Size || calls == 0 {
+	if filepath.Base(file) != "AutoQVT.zip" || last != a.Size || calls == 0 {
 		t.Errorf("file %s, progress %d (%d calls)", file, last, calls)
 	}
 	if err := VerifyFile(file, a); err != nil {
@@ -257,7 +257,7 @@ func TestDownload(t *testing.T) {
 
 func TestAssetName(t *testing.T) {
 	for in, want := range map[string]string{
-		"https://x/releases/download/v1/Pinky-1-arm64.zip": "Pinky-1-arm64.zip",
+		"https://x/releases/download/v1/Pinky-1-arm64.zip": "AutoQVT-1-arm64.zip",
 		"https://x/":                    "pinky-update",
 		"https://x/.hidden":             "pinky-update",
 		"https://x/a%2F..%2F..%2Fevil":  "evil",
@@ -279,7 +279,7 @@ All notable changes.
 
 ## 2026.1201.1 (2026-12-01)
 
-- Pinky updates the companion app by itself
+- AutoQVT updates the companion app by itself
 
 ## 2026.1107.2 (2026-11-07)
 
@@ -296,7 +296,7 @@ func TestChangelog(t *testing.T) {
 	if len(es) != 3 {
 		t.Fatalf("entries: %+v", es)
 	}
-	if es[0].Version != "2026.1201.1" || es[0].Date.Format("2006-01-02") != "2026-12-01" || es[0].Body != "- Pinky updates the companion app by itself" {
+	if es[0].Version != "2026.1201.1" || es[0].Date.Format("2006-01-02") != "2026-12-01" || es[0].Body != "- AutoQVT updates the companion app by itself" {
 		t.Errorf("first: %+v", es[0])
 	}
 	if es[2].Version != "2026.1107.1" || es[2].Date.IsZero() {
@@ -322,10 +322,10 @@ func TestTranslate(t *testing.T) {
 	es := ParseChangelog(changelog)
 	zh := ParseChangelog("# 更新日志\n\n## 2026.1201.1 (2026-12-01)\n\n- Pinky 会自己更新手机上的 companion 应用\n\n## 2026.1107.2 (2026-11-07)\n\n")
 	got := Translate(Since(es, "2026.1107.1", "2026.1201.1"), zh)
-	if len(got) != 2 || got[0].Body != "- Pinky 会自己更新手机上的 companion 应用" || got[1].Body != es[1].Body || !got[0].Date.Equal(es[0].Date) {
+	if len(got) != 2 || got[0].Body != "- AutoQVT 会自己更新手机上的 companion 应用" || got[1].Body != es[1].Body || !got[0].Date.Equal(es[0].Date) {
 		t.Errorf("Translate: %+v", got)
 	}
-	if es[0].Body != "- Pinky updates the companion app by itself" {
+	if es[0].Body != "- AutoQVT updates the companion app by itself" {
 		t.Errorf("Translate changed the entries: %+v", es[0])
 	}
 	md := Markdown(got[:1], func(d time.Time) string { return d.Format("2006 年 1 月 2 日") })

@@ -33,7 +33,7 @@ struct PinkyActivityWidget: Widget {
             let s = context.state
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Label { Text(verbatim: "Pinky") } icon: { Icon(state: s) }
+                    Label { Text(verbatim: "AutoQVT") } icon: { Icon(state: s) }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     StopButton(ended: s.ended)
@@ -64,7 +64,7 @@ struct PinkyActivityWidget: Widget {
     private func headline(_ s: PinkyActivityAttributes.ContentState) -> String {
         if !s.ended.isEmpty { return s.ended }
         if s.waiting { return String(localized: "Waiting for you", comment: "Live Activity: an approval or handoff waits") }
-        return String(localized: "Pinky is working on it", comment: "Live Activity: a task runs")
+        return String(localized: "AutoQVT is working on it", comment: "Live Activity: a task runs")
     }
 }
 

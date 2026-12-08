@@ -183,7 +183,7 @@ func TestWDAGone(t *testing.T) {
 	d := &WDADevice{c: c}
 	c.gone = d.gone
 	if _, err := c.status(context.Background()); !errors.Is(err, driver.ErrOffline) {
-		t.Fatalf("refused, runner not Pinky's: %v, want ErrOffline", err)
+		t.Fatalf("refused, runner not AutoQVT's: %v, want ErrOffline", err)
 	}
 	// A request that reached WDA and failed keeps the phone.
 	other := errors.New("WebDriverAgent /source: EOF")
@@ -223,19 +223,19 @@ func TestPickWDARunner(t *testing.T) {
 		app("cc.diygod.pinky.WebDriverAgentRunner.xctrunner", "WebDriverAgentRunner-Runner"),
 	})
 	if got != "cc.diygod.pinky.WebDriverAgentRunner.xctrunner" {
-		t.Errorf("picked %q, want Pinky's build", got)
+		t.Errorf("picked %q, want AutoQVT's build", got)
 	}
 	if got := pickWDARunner([]installationproxy.AppInfo{app("com.facebook.WebDriverAgentRunner.xctrunner", "WebDriverAgentRunner-Runner")}); got != "com.facebook.WebDriverAgentRunner.xctrunner" {
 		t.Errorf("picked %q", got)
 	}
 	// Pinky's app hosting WDA wins over the helper the phone keeps.
-	host := installationproxy.AppInfo{"CFBundleIdentifier": "pinky.abcde12345", "CFBundleName": "Pinky",
+	host := installationproxy.AppInfo{"CFBundleIdentifier": "pinky.abcde12345", "CFBundleName": "AutoQVT",
 		"CFBundleExecutable": "Pinky", wdaHostKey: true}
 	plain := installationproxy.AppInfo{"CFBundleIdentifier": "pinky.abcde12345", "CFBundleName": "Pinky", "CFBundleExecutable": "Pinky"}
 	helper := app("pinky.abcde12345.WebDriverAgentRunner.xctrunner", "WebDriverAgentRunner-Runner")
 	for _, apps := range [][]installationproxy.AppInfo{{helper, host}, {host, helper}} {
 		if got := pickWDARunner(apps); got != "pinky.abcde12345" {
-			t.Errorf("picked %q, want Pinky's app hosting WDA", got)
+			t.Errorf("picked %q, want AutoQVT's app hosting WDA", got)
 		}
 	}
 	if got := pickWDARunner([]installationproxy.AppInfo{plain, helper}); got != "pinky.abcde12345.WebDriverAgentRunner.xctrunner" {
@@ -247,7 +247,7 @@ func TestPickWDARunner(t *testing.T) {
 // hosting WDA, which pickRunnerApp prefers; with only the app there it
 // keeps the app's team.
 func TestPickHelperApp(t *testing.T) {
-	host := installationproxy.AppInfo{"CFBundleIdentifier": "pinky.abcde12345.lite", "CFBundleName": "Pinky",
+	host := installationproxy.AppInfo{"CFBundleIdentifier": "pinky.abcde12345.lite", "CFBundleName": "AutoQVT",
 		"CFBundleExecutable": "Pinky", wdaHostKey: true,
 		"Entitlements": map[string]any{"application-identifier": "ABCDE12345.pinky.abcde12345.lite"}}
 	helper := installationproxy.AppInfo{"CFBundleIdentifier": "com.example.wda.xctrunner",

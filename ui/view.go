@@ -84,7 +84,7 @@ const (
 )
 
 // sidebar is the prototype's nav: the logo, the phones, Add phone, and
-// Activity, Settings and Stop all at the bottom.
+// Activity, Agents and Stop all at the bottom.
 func (a *app) sidebar(c *mg.Context) {
 	p := pal(c)
 	bar := c.TitleBar()
@@ -100,8 +100,8 @@ func (a *app) sidebar(c *mg.Context) {
 			left = bar.Left - 8 + 10
 		}
 		mg.Row(c).Height(headerHeight).Shrink(0).AlignItems(mg.Center).Gap(sp2).Padding(0, 6, 0, left).DragWindow().Children(func() {
-			mg.Image(c, logo).Size(20, 20).Label("Pinky")
-			mg.Text(c, "Pinky").FontSize(fsBody).FontWeight(fwSemibold).TextColor(p.ink)
+			mg.Image(c, logo).Size(20, 20).Label("AutoQVT")
+			mg.Text(c, "AutoQVT").FontSize(fsBody).FontWeight(fwSemibold).TextColor(p.ink)
 		})
 		mg.Text(c, locales.SidebarPhones()).FontSize(fsCaption).FontWeight(fwSemibold).TextColor(p.ink3).Padding(sp1, rowInset, 6, rowInset)
 		a.sidebarPhones(c)
@@ -124,7 +124,10 @@ func (a *app) sidebar(c *mg.Context) {
 				a.page = pageActivity
 				a.act.load(a)
 			})
-			footRow(c, icSettings, icSettingsOn, locales.SidebarSettings(), a.page == pageSettings, func() { a.page = pageSettings })
+			footRow(c, icPlug, icPlugOn, locales.SettingsSectionAgents(), a.page == pageSettings && a.set.sec == secAgents, func() {
+				a.page = pageSettings
+				a.set.sec = secAgents
+			})
 			// Stop all shows once Pinky lists a phone: before that it has
 			// nothing to stop. Its shortcut works either way.
 			if len(a.devices) == 0 {
@@ -152,7 +155,7 @@ func (a *app) sidebar(c *mg.Context) {
 // sidebarPhones are the sidebar's rows of phones, after All phones when
 // there are two or more. They scroll when there are more than the window
 // shows, between the brand and Add phone, which stay in view with
-// Activity, Settings and Stop all. The selected phone's row comes into
+// Activity, Agents and Stop all. The selected phone's row comes into
 // view when the selection changes, as by a tile of All phones.
 func (a *app) sidebarPhones(c *mg.Context) {
 	p := pal(c)
@@ -261,7 +264,7 @@ func navInk(c *mg.Context, row mg.Element, on bool) mg.Color {
 	return p.ink2
 }
 
-// footRow is a row at the foot of the sidebar: Activity, Settings. Its
+// footRow is a row at the foot of the sidebar: Activity, Agents. Its
 // icon is icOn while the row is selected.
 func footRow(c *mg.Context, ic, icOn *mg.SVG, text string, on bool, click func()) {
 	row := phoneRow(c, on).Height(32).Label(text)

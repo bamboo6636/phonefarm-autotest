@@ -70,7 +70,7 @@ func (g *gitHub) serveAPI(w http.ResponseWriter, r *http.Request) {
 	g.apiCalls = append(g.apiCalls, r.URL.Path)
 	g.mu.Unlock()
 	if !strings.HasPrefix(r.UserAgent(), "Pinky/") {
-		g.t.Errorf("API request without Pinky's User-Agent: %q", r.UserAgent())
+		g.t.Errorf("API request without AutoQVT's User-Agent: %q", r.UserAgent())
 	}
 	release := fmt.Sprintf(`{"tag_name": "v%s", "assets": [
 		{"name": "latest.json", "url": "%s/repos/DIYgod/pinky/releases/assets/1"},
@@ -87,7 +87,7 @@ func (g *gitHub) serveAPI(w http.ResponseWriter, r *http.Request) {
 			io.WriteString(w, `{"name": "not the file"}`)
 			return
 		}
-		name := map[string]string{"1": "latest.json", "2": "Pinky.zip"}[filepath.Base(r.URL.Path)]
+		name := map[string]string{"1": "latest.json", "2": "AutoQVT.zip"}[filepath.Base(r.URL.Path)]
 		http.Redirect(w, r, g.files.URL+"/"+name, http.StatusFound)
 	default:
 		http.NotFound(w, r)
@@ -235,7 +235,7 @@ func TestPackageFromAPIIsChecked(t *testing.T) {
 	}
 	g.failLinks(http.StatusServiceUnavailable)
 	g.mu.Lock()
-	g.pkg = []byte("a zip of Pinky.apq") // the same size, another checksum
+	g.pkg = []byte("a zip of AutoQVT.apq") // the same size, another checksum
 	g.mu.Unlock()
 	if _, err := u.Prepare(context.Background(), *r, nil); !errors.Is(err, ErrChecksum) {
 		t.Errorf("a package that does not match latest.json: %v", err)

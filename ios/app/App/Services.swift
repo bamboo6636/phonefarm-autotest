@@ -144,12 +144,12 @@ struct CheckResult: Decodable, Equatable {
         case "no_tools":
             // An HTTP status: the service refused the request, the model never answered.
             if (status ?? 0) != 0 {
-                return String(localized: "The service says this model can't use tools. Pinky works through tools, so choose a model that uses them.", comment: "A check of the model: the service refused the request, saying the model does not support tools")
+                return String(localized: "The service says this model can't use tools. AutoQVT works through tools, so choose a model that uses them.", comment: "A check of the model: the service refused the request, saying the model does not support tools")
             }
-            return String(localized: "The model answered but didn't use a tool. Pinky works through tools, so choose a model that uses them.")
+            return String(localized: "The model answered but didn't use a tool. AutoQVT works through tools, so choose a model that uses them.")
         case "tools_api": return String(localized: "The service lets this model use tools only through OpenAI's Responses API, or with its reasoning turned off, and this address has no Responses API. Choose another model, or an address that offers the Responses API.", comment: "A check of the model: the service takes its tools only through the Responses API, which the address does not have. 'Responses API' is the API's name: keep it in English.")
-        case "unreachable": return String(localized: "Pinky couldn't reach the API address. Check it, and that the service or server is running.")
-        case "bad_answer": return String(localized: "The address answered, but not as an API Pinky knows. Check the API address.")
+        case "unreachable": return String(localized: "AutoQVT couldn't reach the API address. Check it, and that the service or server is running.")
+        case "bad_answer": return String(localized: "The address answered, but not as an API AutoQVT knows. Check the API address.")
         default: return String(localized: "The service refused the request.")
         }
     }

@@ -78,7 +78,7 @@ struct TitleWithMark: ViewModifier {
                 ToolbarItem(placement: .largeTitle) {
                     HStack(spacing: 10) {
                         PinkyMark(size: 34)
-                        Text(verbatim: "Pinky").font(.largeTitle.bold())
+                        Text(verbatim: "AutoQVT").font(.largeTitle.bold())
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine)

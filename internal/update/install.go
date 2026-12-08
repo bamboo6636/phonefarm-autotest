@@ -52,7 +52,7 @@ type StartOptions struct {
 }
 
 // ErrSignature means a downloaded Pinky.app is not signed by Pinky's team.
-var ErrSignature = errors.New("the update is not signed by Pinky's developer")
+var ErrSignature = errors.New("the update is not signed by AutoQVT's developer")
 
 // ErrNotarized means a downloaded Pinky.app, signed by Pinky's team, has
 // no notarization ticket from Apple.
@@ -65,7 +65,7 @@ type Swapped struct {
 	From, To string
 	// Failed means the new version did not start and the helper put this
 	// one back; Why says what went wrong, when the helper said, completing
-	// "Pinky <To> …": "didn't start".
+	// "AutoQVT <To> …": "didn't start".
 	Failed bool
 	Why    string
 	dir    string

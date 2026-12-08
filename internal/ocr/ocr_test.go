@@ -71,7 +71,7 @@ func TestExtrasSlips(t *testing.T) {
 	}{
 		{el(screen.RoleButton, "Choose File, no file selected", 24, 555, 798, 63), "no file selectea", mid, true},
 		{el(screen.RoleTab, "Shared", 447, 2280, 276, 159), "Sharea", mid, true},
-		{el(screen.RoleButton, "Pinky Helper", 849, 489, 282, 273), "Pinky Heiper", mid, true},
+		{el(screen.RoleButton, "AutoQVT Helper", 849, 489, 282, 273), "AutoQVT Heiper", mid, true},
 		{el(screen.RoleText, "All Shortcuts", 45, 312, 621, 126), "AlI Shortcuts", screen.Rect{X: 47, Y: 335, W: 616, H: 88}, true},
 		{el(screen.RoleOther, "Improved Shared Albums, Share photos and videos in their original resolution", 114, 513, 942, 327), "Improvea Sharea Albums", mid, true},
 		{el(screen.RoleInput, "Search", 48, 459, 1074, 132), "Q Search", screen.Rect{X: 88, Y: 495, W: 247, H: 57}, true},
@@ -194,7 +194,7 @@ func TestRecognize(t *testing.T) {
 	// English alone: with Chinese first (Languages), Vision reads some
 	// fonts' "d" as "a" (see TestRecognizeChinese).
 	en := Options{Languages: []string{"en-US"}}
-	img := textImage(t, 1080, 600, "Pinky reads this line", "Order 42 now")
+	img := textImage(t, 1080, 600, "AutoQVT reads this line", "Order 42 now")
 	check := func(name string, lines []Line, err error) {
 		t.Helper()
 		if err != nil {
@@ -205,7 +205,7 @@ func TestRecognize(t *testing.T) {
 		for _, l := range lines {
 			got = append(got, l.Text)
 			switch {
-			case strings.Contains(l.Text, "Pinky reads this line"):
+			case strings.Contains(l.Text, "AutoQVT reads this line"):
 				found++
 				// Drawn from x 60, baseline y 160 of 600: the box's top is
 				// above the baseline and its middle a little above too.
@@ -235,7 +235,7 @@ func TestRecognize(t *testing.T) {
 	t.Logf("from a PNG: %v", time.Since(start))
 
 	// A part of a larger picture, as a frame cropped to the screen.
-	big := textImage(t, 1200, 700, "Pinky reads this line", "Order 42 now")
+	big := textImage(t, 1200, 700, "AutoQVT reads this line", "Order 42 now")
 	sub := big.SubImage(image.Rect(0, 0, 1080, 600))
 	lines, err = RecognizeImage(sub, en)
 	check("RecognizeImage of a sub-image", lines, err)

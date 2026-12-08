@@ -762,7 +762,7 @@ func (a *app) updateDialogs(c *mg.Context) {
 	if s.notesOpen && s.rel != nil {
 		r := s.rel
 		sheet(c.Key("release-notes"), &s.notesOpen, func() {
-			a.notesDialog(c, "Pinky "+r.Version, releaseDay(r.Version, r.Date), r.NotesIn(i18n.Locale()), func() {
+			a.notesDialog(c, "AutoQVT "+r.Version, releaseDay(r.Version, r.Date), r.NotesIn(i18n.Locale()), func() {
 				if s.phase == updIdle || s.phase == updFailed {
 					if button(c, locales.UpdateNowButton(), btnOpt{kind: btnPrimary}).Clicked() {
 						s.notesOpen = false
@@ -866,7 +866,7 @@ func (a *app) settingsUpdates(c *mg.Context) {
 	u := a.opt.Updates
 	if u == nil {
 		if a.opt.Version != "" {
-			mg.Text(c, "Pinky "+a.opt.Version).FontSize(fsCaption).TextColor(p.ink3)
+			mg.Text(c, "AutoQVT "+a.opt.Version).FontSize(fsCaption).TextColor(p.ink3)
 		}
 		return
 	}
@@ -876,7 +876,7 @@ func (a *app) settingsUpdates(c *mg.Context) {
 		group(c).Children(func() {
 			a.toggleRow(c, "auto-update", locales.UpdateSettingsAuto(),
 				locales.UpdateSettingsAutoDesc(), false, &a.settings.AutoUpdate)
-			settingRow(c, "Pinky "+nonEmpty(a.opt.Version, update.DevVersion), a.updateLine(), false, func() {
+			settingRow(c, "AutoQVT "+nonEmpty(a.opt.Version, update.DevVersion), a.updateLine(), false, func() {
 				b := button(c, locales.UpdateCheckNow(), btnOpt{})
 				if s.checking {
 					b.Disabled(true)

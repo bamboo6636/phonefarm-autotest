@@ -496,8 +496,8 @@ func (h *hidSession) ensureKeyboard(ctx context.Context) (uint64, error) {
 	}
 	usagePage, usage := int64(1), int64(6)
 	storage := map[string]any{
-		"Manufacturer":     map[string]any{"string": "Pinky"},
-		"Product":          map[string]any{"string": "Pinky virtual keyboard"},
+		"Manufacturer":     map[string]any{"string": "AutoQVT"},
+		"Product":          map[string]any{"string": "AutoQVT virtual keyboard"},
 		"ProductID":        map[string]any{"int": int64(0x0250)},
 		"VendorID":         map[string]any{"int": int64(0x05AC)},
 		"PrimaryUsage":     map[string]any{"int": usage},
@@ -522,7 +522,7 @@ func (h *hidSession) ensureKeyboard(ctx context.Context) (uint64, error) {
 					"DeviceUsagePairs":                   []any{map[string]any{"DeviceUsage": usage, "DeviceUsagePage": usagePage}},
 					"PrimaryUsage":                       uint64(usage),
 					"PrimaryUsagePage":                   uint64(usagePage),
-					"Product":                            "Pinky virtual keyboard",
+					"Product":                            "AutoQVT virtual keyboard",
 					"ProductID":                          int64(0x0250),
 					"VendorID":                           int64(0x05AC),
 					"_CoreDevice_codablePropertyStorage": storage,

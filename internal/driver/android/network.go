@@ -125,7 +125,7 @@ func (s *netStore) loadLocked() {
 	b, err := os.ReadFile(s.path)
 	if err != nil {
 		if !errors.Is(err, os.ErrNotExist) {
-			s.logf("android: reading the phones Pinky reaches over the network: %v", err)
+			s.logf("android: reading the phones AutoQVT reaches over the network: %v", err)
 		}
 		return
 	}
@@ -992,12 +992,12 @@ func (t *netLink) why(n netPhone) (setup, detail string) {
 		return driver.SetupNetworkOff, "Its adb stopped listening on the network, as it does when the phone restarts: plug it in once and turn its Wi-Fi connection on again"
 	}
 	if n.LAN == "" && n.Manual {
-		return driver.SetupNetworkAway, "Not reachable at the tailnet address entered by hand now; Pinky tries again by itself"
+		return driver.SetupNetworkAway, "Not reachable at the tailnet address entered by hand now; AutoQVT tries again by itself"
 	}
 	if n.LAN == "" {
-		return driver.SetupNetworkAway, "Not reachable through Tailscale now; Pinky connects again by itself once Tailscale says the phone is online"
+		return driver.SetupNetworkAway, "Not reachable through Tailscale now; AutoQVT connects again by itself once Tailscale says the phone is online"
 	}
-	return driver.SetupNetworkAway, "Not on this network now; Pinky connects again by itself once the phone is back"
+	return driver.SetupNetworkAway, "Not on this network now; AutoQVT connects again by itself once the phone is back"
 }
 
 // note logs a message under a key when it differs from the last one; ""

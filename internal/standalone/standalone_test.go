@@ -135,7 +135,7 @@ type harness struct {
 func newHarness(t *testing.T, tune ...func(*Options)) *harness {
 	t.Helper()
 	dev := demo.NewDevice("pixel", "Pixel 9", driver.Android)
-	dev.AddApp("app.pinky.companion", "Pinky")
+	dev.AddApp("app.pinky.companion", "AutoQVT")
 	h := &harness{dev: dev, api: &model{}}
 	srv := httptest.NewServer(h.api)
 	h.url = srv.URL
@@ -281,7 +281,7 @@ func TestTaskThroughTheControlSocket(t *testing.T) {
 			if !strings.HasPrefix(last, "settled") {
 				t.Errorf("after the approval:\n%s", last)
 			}
-			return call("t2", "phone_launch", map[string]any{"app": "Pinky"})
+			return call("t2", "phone_launch", map[string]any{"app": "AutoQVT"})
 		},
 		func(last string, _ *http.Request) map[string]any {
 			if !strings.HasPrefix(last, "blocked_by_policy") {
@@ -335,7 +335,7 @@ func TestTaskThroughTheControlSocket(t *testing.T) {
 		blocked = blocked || s.Status == "blocked_by_policy"
 	}
 	if !blocked {
-		t.Fatalf("opening Pinky was not blocked: %+v", st.Task.Steps)
+		t.Fatalf("opening AutoQVT was not blocked: %+v", st.Task.Steps)
 	}
 	eventually(t, "the key is gone with the task", func() bool { return h.key() == "" })
 

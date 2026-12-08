@@ -89,7 +89,7 @@ func newCAFor(life time.Duration) (*CA, error) {
 	now := time.Now()
 	tmpl := &x509.Certificate{
 		SerialNumber: serial,
-		Subject:      pkix.Name{CommonName: "Pinky Traffic CA " + tag, Organization: []string{"Pinky"}},
+		Subject:      pkix.Name{CommonName: "AutoQVT Traffic CA " + tag, Organization: []string{"AutoQVT"}},
 		NotBefore:    now.Add(-time.Hour),
 		NotAfter:     now.Add(life),
 		KeyUsage:     x509.KeyUsageCertSign | x509.KeyUsageCRLSign | x509.KeyUsageDigitalSignature,

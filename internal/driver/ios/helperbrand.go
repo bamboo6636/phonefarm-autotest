@@ -26,7 +26,7 @@ import (
 // "WebDriverAgen…" with Appium's logo, or a blank icon. Nothing in the
 // project names the runner otherwise: its Info.plist is the template's.
 //
-// So Pinky brands the built app afterwards: a display name, "Pinky Helper",
+// So Pinky brands the built app afterwards: a display name, "AutoQVT Helper",
 // with Chinese and Japanese ones in InfoPlist.strings for phones in those
 // languages, and Pinky's icon, compiled by Xcode's actool into the app as
 // Xcode does for an app. The bundle id, CFBundleName and the executable
@@ -37,14 +37,14 @@ import (
 // it is.
 
 // helperDisplayName is the helper's name on the phone.
-const helperDisplayName = "Pinky Helper"
+const helperDisplayName = "AutoQVT Helper"
 
 // helperNames are its names in the other languages Pinky speaks, by the
-// phone's language. "Pinky 助手" is shorter than the app's 「Pinky 辅助应用」
+// phone's language. "AutoQVT 助手" is shorter than the app's 「Pinky 辅助应用」
 // and fits under the icon; Japanese uses the app's own ヘルパー.
 var helperNames = map[string]string{
-	"zh-Hans": "Pinky 助手",
-	"ja":      "Pinky ヘルパー",
+	"zh-Hans": "AutoQVT 助手",
+	"ja":      "AutoQVT ヘルパー",
 }
 
 // brandKey marks a branded runner in its Info.plist with brandVersion.
@@ -171,7 +171,7 @@ func actoolArgs(info map[string]any, catalog, out, partial string) []string {
 // iconCatalog writes an asset catalog holding icon as the app icon, a
 // single 1024-pixel one from which actool makes every size.
 func iconCatalog(dir string, icon []byte) (string, error) {
-	cat := filepath.Join(dir, "Pinky.xcassets")
+	cat := filepath.Join(dir, "AutoQVT.xcassets")
 	set := filepath.Join(cat, "AppIcon.appiconset")
 	if err := os.MkdirAll(set, 0o755); err != nil {
 		return "", err
@@ -224,7 +224,7 @@ func brandRunnerMode(ctx context.Context, x xcode, app string, legacy bool) (boo
 		return false, nil
 	}
 	if len(assets.IOSIcon) == 0 {
-		return false, errors.New("this Pinky has no icon for its iPhone app")
+		return false, errors.New("this AutoQVT has no icon for its iPhone app")
 	}
 	tmp, err := os.MkdirTemp("", "pinky-helper-icon-")
 	if err != nil {
@@ -244,7 +244,7 @@ func brandRunnerMode(ctx context.Context, x xcode, app string, legacy bool) (boo
 	cmd.Env = x.env()
 	if b, err := cmd.CombinedOutput(); err != nil {
 		if !legacy || !strings.Contains(string(b), "No available simulator runtimes") {
-			return false, fmt.Errorf("compiling the icon of Pinky on the iPhone with actool: %v: %s", err, strings.TrimSpace(string(b)))
+			return false, fmt.Errorf("compiling the icon of AutoQVT on the iPhone with actool: %v: %s", err, strings.TrimSpace(string(b)))
 		}
 		if _, pngErr := os.Stat(filepath.Join(out, "AppIcon60x60@2x.png")); pngErr != nil {
 			return false, fmt.Errorf("actool made no legacy iPhone icon: %w", pngErr)

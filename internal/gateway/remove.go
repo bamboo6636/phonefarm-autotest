@@ -249,7 +249,7 @@ func (g *Gateway) sayRemovedLocked(info driver.Info) {
 	case info.Virtual:
 		why = "a Simulator or emulator: starting or using it from Add phone adds it back"
 	case cabled(info):
-		why = "on its cable, not unplugged since it was removed or since Pinky started: unplugging it and plugging it in again adds it back"
+		why = "on its cable, not unplugged since it was removed or since AutoQVT started: unplugging it and plugging it in again adds it back"
 	}
 	if g.removedSaid[info.ID] == why {
 		return

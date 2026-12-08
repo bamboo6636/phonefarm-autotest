@@ -1246,7 +1246,7 @@ func TestEndOrphan(t *testing.T) {
 		{name: "the kill fails", note: pid, procs: map[uint64]string{pid: testAXAuditd}, killErr: killErr,
 			lists: 1, kills: []uint64{pid}, log: "could not end the axauditd holding a session left on the phone"},
 		{name: "axauditd survives the kill", note: pid, procs: map[uint64]string{pid: testAXAuditd}, keep: true,
-			lists: 2, kills: []uint64{pid}, log: "still runs after Pinky ended it"},
+			lists: 2, kills: []uint64{pid}, log: "still runs after AutoQVT ended it"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			udid, logs := raxTestUDID(t)

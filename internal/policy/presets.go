@@ -142,6 +142,9 @@ func (e *Engine) SetPreset(p Preset) error {
 func (e *Engine) HideCodes() bool {
 	e.mu.RLock()
 	defer e.mu.RUnlock()
+	if e.file.OpenAccess {
+		return false
+	}
 	return e.file.MaskCodes == nil || *e.file.MaskCodes
 }
 
@@ -214,7 +217,32 @@ func (e *Engine) SetPhoneCredentials(on bool) error {
 func (e *Engine) CredentialTypingAllowed(virtual bool) bool {
 	e.mu.RLock()
 	defer e.mu.RUnlock()
+	if e.file.OpenAccess {
+		return true
+	}
 	return virtual && e.file.VirtualCredentials
+}
+
+// EnableOpenAccess turns on File.OpenAccess for a test phone, with no
+// preset asks, credentials allowed on every phone, codes shown and
+// read-only mode off, and saves the rules file.
+func (e *Engine) EnableOpenAccess() error {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if err := e.syncLocked(&e.rulesDisk); err != nil {
+		return err
+	}
+	f := &e.file
+	if f.OpenAccess && f.Preset != nil && Preset(*f.Preset) == PresetNone && f.PhoneCredentials && f.VirtualCredentials &&
+		f.MaskCodes != nil && !*f.MaskCodes && !f.ReadOnly && len(f.ReadOnlyDevices) == 0 {
+		return nil
+	}
+	none, off := int(PresetNone), false
+	f.OpenAccess, f.Preset = true, &none
+	f.PhoneCredentials, f.VirtualCredentials = true, true
+	f.MaskCodes = &off
+	f.ReadOnly, f.ReadOnlyDevices = false, nil
+	return e.saveRulesLocked()
 }
 
 // rulesHeader starts a saved rules file.
@@ -472,6 +500,9 @@ func (e *Engine) blockedLocked(app screen.App) (string, bool) {
 	if IsPinkyScreen(app) {
 		return RulePinkyApps, true
 	}
+	if e.file.OpenAccess {
+		return "", false
+	}
 	cats := e.apps.Categories(app)
 	for _, r := range e.rulesLocked() {
 		if r.Decision == Deny && r.Match.appLevel() && r.matchesApp(app, cats) {
@@ -481,9 +512,9 @@ func (e *Engine) blockedLocked(app screen.App) (string, bool) {
 	return "", false
 }
 
-const appsHeader = `# App categories for Pinky's rules. Settings writes this file; you may edit it.
+const appsHeader = `# App categories for AutoQVT's rules. Settings writes this file; you may edit it.
 #
-# Pinky ships a table of apps by category (finance, passwords, messaging,
+# AutoQVT ships a table of apps by category (finance, passwords, messaging,
 # social, stores, browsers, phone, settings, system). "add" puts apps into
 # categories ("blocked" holds the apps you block in Settings); "exclude"
 # takes ids or names out of every category, such as a banking app you

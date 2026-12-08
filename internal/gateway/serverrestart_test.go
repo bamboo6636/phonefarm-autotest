@@ -22,7 +22,7 @@ type cutOffProvider struct {
 	fail     error
 }
 
-const cutOffDetail = "The adb server cannot reach the phone on the network, though Pinky can: another program started it. Restart it from the phone's page in Pinky"
+const cutOffDetail = "The adb server cannot reach the phone on the network, though AutoQVT can: another program started it. Restart it from the phone's page in AutoQVT"
 
 func (p *cutOffProvider) List(ctx context.Context) ([]driver.Info, error) {
 	if p.cut.Load() {

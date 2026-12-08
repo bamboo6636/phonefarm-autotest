@@ -40,7 +40,7 @@ func TestSeenAfterRestart(t *testing.T) {
 		t.Errorf("the Mi after a restart: %+v", v)
 	}
 	if v.LastSeen.Before(quit) || v.LastSeen.After(time.Now()) {
-		t.Errorf("the Mi was last seen %v, want when Pinky quit, %v", v.LastSeen, quit)
+		t.Errorf("the Mi was last seen %v, want when AutoQVT quit, %v", v.LastSeen, quit)
 	}
 	if v, _ := viewOf(g, "pixel"); !v.LastSeen.IsZero() {
 		t.Errorf("the Pixel, connected, says it was last seen %v", v.LastSeen)

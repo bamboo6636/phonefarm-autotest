@@ -117,7 +117,7 @@ func halfClose(c net.Conn) {
 var errAgentGone = errors.New("the agent ended the session")
 
 // errQuit means the gateway went away without restarting for an update.
-var errQuit = errors.New("Pinky quit")
+var errQuit = errors.New("AutoQVT quit")
 
 func (s *shimSession) setConn(c net.Conn) {
 	s.mu.Lock()
@@ -281,7 +281,7 @@ func (s *shimSession) reconnect() (net.Conn, *bufio.Reader, error) {
 			return conn, br, nil
 		}
 		if time.Now().After(deadline) {
-			return nil, nil, fmt.Errorf("Pinky did not come back within %s of restarting for an update", s.wait)
+			return nil, nil, fmt.Errorf("AutoQVT did not come back within %s of restarting for an update", s.wait)
 		}
 		time.Sleep(250 * time.Millisecond)
 	}
@@ -358,10 +358,10 @@ func (s *shimSession) connectOnce() (net.Conn, *bufio.Reader, bool) {
 
 // What the shim answers while Pinky is away.
 const (
-	notRunning = "Pinky is not running on this computer, so nothing was done. Ask the person to open Pinky; " +
+	notRunning = "AutoQVT is not running on this computer, so nothing was done. Ask the person to open AutoQVT; " +
 		"this connection picks it up by itself. Then call phone_connect again."
-	quitDuring = "Pinky quit during this call, which may or may not have acted on the phone. Ask the person to open " +
-		"Pinky again; this connection picks it up by itself. Then call phone_connect and observe before anything else."
+	quitDuring = "AutoQVT quit during this call, which may or may not have acted on the phone. Ask the person to open " +
+		"AutoQVT again; this connection picks it up by itself. Then call phone_connect and observe before anything else."
 )
 
 // awayAnswer is the shim's own answer to a request while Pinky is away: an
@@ -444,7 +444,7 @@ func (s *shimSession) settlePending(conn net.Conn) {
 	}
 	s.mu.Unlock()
 	for _, id := range failed {
-		s.write([]byte(`{"jsonrpc":"2.0","id":` + id + `,"error":{"code":-32603,"message":"Pinky restarted to update itself; call the tool again"}}` + "\n"))
+		s.write([]byte(`{"jsonrpc":"2.0","id":` + id + `,"error":{"code":-32603,"message":"AutoQVT restarted to update itself; call the tool again"}}` + "\n"))
 	}
 	for _, line := range resend {
 		conn.Write(line)

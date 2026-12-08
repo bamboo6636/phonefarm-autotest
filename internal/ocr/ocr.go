@@ -103,7 +103,7 @@ func RecognizeImage(img image.Image, opt Options) ([]Line, error) {
 	return recognizeImage(img, opt)
 }
 
-// warmPicture is a small picture of "Pinky 拼读 42": English, Chinese and
+// warmPicture is a small picture of "AutoQVT 拼读 42": English, Chinese and
 // digits, so that a recognition of it loads what reading a screen needs.
 //
 //go:embed warm.png

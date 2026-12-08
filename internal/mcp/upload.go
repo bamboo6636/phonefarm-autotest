@@ -151,7 +151,7 @@ func (s *Server) newUploadLink(ctx context.Context, req *sdk.CallToolRequest, gs
 	return render(&gateway.Result{Status: gateway.StatusSettled, DeviceName: res.DeviceName, Message: fmt.Sprintf(
 		"Send the file to this link%s within %s, once, as the request body (up to %s), from your own shell:\n"+
 			"curl --upload-file <your file> '%s'\n"+
-			"Pinky saves it as %s in its folder for the phone, on its own computer, and answers with how it went. %s",
+			"AutoQVT saves it as %s in its folder for the phone, on its own computer, and answers with how it went. %s",
 		where, approxMinutes(uploadTTL), gateway.SizeText(gateway.MaxUpload), url, name, res.Message)})
 }
 
@@ -201,7 +201,7 @@ func (s *Server) serveUpload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.ContentLength > gateway.MaxUpload {
-		reply(http.StatusRequestEntityTooLarge, fmt.Sprintf("The file is larger than %s, more than Pinky takes. Nothing was saved.", gateway.SizeText(gateway.MaxUpload)))
+		reply(http.StatusRequestEntityTooLarge, fmt.Sprintf("The file is larger than %s, more than AutoQVT takes. Nothing was saved.", gateway.SizeText(gateway.MaxUpload)))
 		return
 	}
 	u := s.takeUpload(strings.TrimPrefix(r.URL.Path, UploadPath))

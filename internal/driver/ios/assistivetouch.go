@@ -522,7 +522,7 @@ func (a atShown) outside(lines []ocrLine, w, h int) []ocrLine {
 // there too. It names no step that commits anything
 // (policy.mentionsCommit), so the policy does not take it for a question.
 func atMenuText(r screen.Rect) string {
-	return fmt.Sprintf("AssistiveTouch's menu is open over %d,%d to %d,%d. Pinky neither lists nor taps its items; to close it, tap a blank part of the screen outside it, as the tap may also reach what lies there.",
+	return fmt.Sprintf("AssistiveTouch's menu is open over %d,%d to %d,%d. AutoQVT neither lists nor taps its items; to close it, tap a blank part of the screen outside it, as the tap may also reach what lies there.",
 		r.X, r.Y, r.X+r.W, r.Y+r.H)
 }
 

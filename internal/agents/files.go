@@ -162,7 +162,7 @@ func installSkill(dir, text string) error {
 	case skillCurrent:
 		return nil
 	case skillOther:
-		return fmt.Errorf("%s is not Pinky's; it stays as it is", skillFile(dir))
+		return fmt.Errorf("%s is not AutoQVT's; it stays as it is", skillFile(dir))
 	}
 	return writeFile(skillFile(dir), []byte(text))
 }

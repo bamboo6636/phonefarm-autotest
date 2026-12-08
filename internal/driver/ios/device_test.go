@@ -414,7 +414,7 @@ func TestDeviceType(t *testing.T) {
 		map[string]any{
 			"types": []any{"public.utf8-plain-text", "public.html"},
 			"data": map[string]any{
-				"public.utf8-plain-text": map[string]any{"data": []byte("Pinky test clipboard")},
+				"public.utf8-plain-text": map[string]any{"data": []byte("AutoQVT test clipboard")},
 				"public.html":            map[string]any{"data": []byte("<b>Pinky</b> test clipboard")},
 			},
 		},

@@ -173,7 +173,7 @@ final class AppModel: ObservableObject {
             proto.providerBundleIdentifier = Pinky.tunnel
             proto.serverAddress = String(localized: "This iPhone", comment: "The VPN's server, in Settings › VPN")
             m.protocolConfiguration = proto
-            m.localizedDescription = "Pinky"
+            m.localizedDescription = "AutoQVT"
             m.isEnabled = true
             try await m.saveToPreferences()
             try await m.loadFromPreferences()
@@ -318,7 +318,7 @@ final class AppModel: ObservableObject {
         if demo { return Demo.reply(req) }
         #endif
         guard let out = await send(req) else { return CoreReply(ok: false, error: L.reason("vpn_off"), code: "no_device") }
-        return (try? JSONDecoder().decode(CoreReply.self, from: out)) ?? CoreReply(ok: false, error: "no reply from Pinky's core")
+        return (try? JSONDecoder().decode(CoreReply.self, from: out)) ?? CoreReply(ok: false, error: "no reply from AutoQVT's core")
     }
 
     /// A request's answer as the core wrote it; nil when the VPN that
@@ -589,7 +589,7 @@ final class AppModel: ObservableObject {
         }
         #endif
         guard let out = await send(req) else { return .failed(L.reason("vpn_off")) }
-        guard let r = try? JSONDecoder().decode(CheckReply.self, from: out) else { return .failed("no reply from Pinky's core") }
+        guard let r = try? JSONDecoder().decode(CheckReply.self, from: out) else { return .failed("no reply from AutoQVT's core") }
         if r.ok, let c = r.check { return .result(c) }
         return .failed(L.refused(r.code, r.error))
     }

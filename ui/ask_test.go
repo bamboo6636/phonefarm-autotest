@@ -210,6 +210,7 @@ func (f *fakePilot) stops() []string {
 func newAskApp(t *testing.T, idle, keyed bool) (*testApp, *fakePilot, *mg.Tester) {
 	t.Helper()
 	ta := newTestApp(t, fakeapi.OnePhone)
+	ta.showAsk = true
 	fp := newFakePilot()
 	ta.app.opt.Pilot = fp
 	ta.waitFor(t, "the phone", func() bool { return len(ta.devices) == 1 })
@@ -257,39 +258,10 @@ func TestAskPinkySetupAndKey(t *testing.T) {
 	if hasText(tt, "Start") {
 		t.Errorf("Start shows without a key: %q", tt.Texts())
 	}
-	if err := tt.Click("Add an API key in Settings › Agents"); err != nil {
-		t.Fatal(err)
-	}
-	tt.Frame()
-	if ta.page != pageSettings || ta.set.sec != secAgents {
-		t.Fatalf("the setup link opened page %v, section %v", ta.page, ta.set.sec)
-	}
-	ta.waitFor(t, "Add an API key", func() bool {
-		tt.Frame()
-		_, ok := tt.Access("Add an API key")
-		return ok
-	})
-	if err := tt.Click("Add an API key"); err != nil {
-		t.Fatal(err)
-	}
-	tt.Frame()
-	tt.Type("sk-ant-secret")
-	tt.Frame()
-	if hasText(tt, "sk-ant-secret") {
-		t.Errorf("the key shows as typed: %q", tt.Texts())
-	}
-	tt.Key(0, mg.KeyEnter)
-	frameUntil(t, ta, tt, "Saved")
-	key, err := secret.Get(context.Background(), ta.secrets(), secret.ModelKeyAccount(pilot.Anthropic))
-	if err != nil || key != "sk-ant-secret" {
-		t.Fatalf("keychain has %q, %v", key, err)
-	}
-	if ta.ask.value != "" {
-		t.Errorf("the key stayed in the client's state")
-	}
-
-	// Back on the phone, the box offers to start.
-	ta.page = pagePhones
+	// The Agents page no longer shows the key form, so the key is saved
+	// the way the form did, and the box on the phone offers to start.
+	saveTestKey(t, ta, pilot.Anthropic)
+	ta.forgetKey(pilot.Anthropic)
 	frameUntil(t, ta, tt, "Start")
 	for _, want := range []string{"Claude Opus 5.5", "Up to US$2.00 a task"} {
 		if !hasText(tt, want) {
@@ -300,6 +272,7 @@ func TestAskPinkySetupAndKey(t *testing.T) {
 	// An OpenAI-compatible service needs a model too.
 	saveTestKey(t, ta, pilot.OpenAI)
 	ta.settings.PilotService = pilot.CustomOpenAI
+	ta.forgetKey(pilot.OpenAI)
 	frameUntil(t, ta, tt, "Choose a model in Settings › Agents")
 }
 
@@ -308,7 +281,7 @@ func TestAskPinkyStartAndStop(t *testing.T) {
 	ta.settings.PilotMaxSteps = 50
 	id := ta.devices[0].Info.ID
 	frameUntil(t, ta, tt, "Start")
-	if err := tt.Click("Task for Pinky"); err != nil {
+	if err := tt.Click("Task for AutoQVT"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Check the battery level")
@@ -328,12 +301,12 @@ func TestAskPinkyStartAndStop(t *testing.T) {
 	if ta.ask.draft != "" {
 		t.Errorf("the field kept %q", ta.ask.draft)
 	}
-	for _, want := range []string{"Pinky is working on it", "3 steps · US$0.12"} {
+	for _, want := range []string{"AutoQVT is working on it", "3 steps · US$0.12"} {
 		if !hasText(tt, want) {
 			t.Errorf("no %q in %q", want, tt.Texts())
 		}
 	}
-	if err := tt.Click("Stop Pinky's task"); err != nil {
+	if err := tt.Click("Stop AutoQVT's task"); err != nil {
 		t.Fatal(err)
 	}
 	ta.waitFor(t, "the pilot to stop", func() bool { return len(fp.stops()) == 1 })
@@ -362,7 +335,7 @@ func TestAskPinkyAboutTheScreen(t *testing.T) {
 	fp.Stop(ta.devices[0].Info.ID)
 	fp.Dismiss(ta.devices[0].Info.ID)
 	frameUntil(t, ta, tt, "About the screen")
-	if err := tt.Click("Task for Pinky"); err != nil {
+	if err := tt.Click("Task for AutoQVT"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Which order is the cheapest?")
@@ -385,7 +358,7 @@ func TestAskPinkyStopAllStopsIt(t *testing.T) {
 	if err := fp.Start(ta.settings.PilotConfig(), id, "Open Clock"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "AutoQVT is working on it")
 	ta.stopAll()
 	ta.waitFor(t, "Stop all to reach the pilot", func() bool { return len(fp.stops()) == 1 })
 }
@@ -405,7 +378,7 @@ func TestAskPinkyOff(t *testing.T) {
 	frameUntil(t, ta, tt, "Start")
 	ta.settings.AskPinky = false
 	tt.Frame()
-	if hasText(tt, "Task for Pinky") || hasText(tt, "Ask Pinky") {
+	if hasText(tt, "Task for AutoQVT") || hasText(tt, "Ask AutoQVT") {
 		t.Errorf("the box shows while off: %q", tt.Texts())
 	}
 }
@@ -440,9 +413,9 @@ func TestCheckText(t *testing.T) {
 		text, detail string
 	}{
 		{pilot.CheckResult{Problem: pilot.CheckNoTools, Detail: "Ready!"},
-			"The model answered but didn't use a tool. Pinky works through tools, so choose a model that uses them.", ""},
+			"The model answered but didn't use a tool. AutoQVT works through tools, so choose a model that uses them.", ""},
 		{pilot.CheckResult{Problem: pilot.CheckNoTools, Status: 400, Detail: "this model does not support tools"},
-			"The service says this model can't use tools. Pinky works through tools, so choose a model that uses them.",
+			"The service says this model can't use tools. AutoQVT works through tools, so choose a model that uses them.",
 			"HTTP 400 · this model does not support tools"},
 		{pilot.CheckResult{Problem: pilot.CheckToolsAPI, Status: 400, Detail: said},
 			"The service lets this model use tools only through OpenAI's Responses API, or with its reasoning turned off, and this address has no Responses API. Choose another model, or an address that offers the Responses API.",
@@ -468,6 +441,7 @@ func TestCheckText(t *testing.T) {
 // The box's phone on All phones is the one chosen in it.
 func TestAskPinkyAllPhones(t *testing.T) {
 	ta := newTestApp(t, fakeapi.ThreePhones)
+	ta.showAsk = true
 	fp := newFakePilot()
 	ta.app.opt.Pilot = fp
 	saveTestKey(t, ta, pilot.Anthropic)
@@ -510,7 +484,7 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	ta, fp, tt := newAskApp(t, true, true)
 	id := ta.devices[0].Info.ID
 	frameUntil(t, ta, tt, "Start")
-	if err := tt.Click("Task for Pinky"); err != nil {
+	if err := tt.Click("Task for AutoQVT"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Pick a color")
@@ -518,11 +492,11 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	if err := tt.Click("Start"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "AutoQVT is working on it")
 
 	// A message while it works waits, with Edit and Withdraw, until Pinky
 	// reads it.
-	if err := tt.Click("Message for Pinky"); err != nil {
+	if err := tt.Click("Message for AutoQVT"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Use the red one")
@@ -530,7 +504,7 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	if err := tt.Click("Send"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky reads this at its next step")
+	frameUntil(t, ta, tt, "AutoQVT reads this at its next step")
 	if err := tt.Click("Edit"); err != nil {
 		t.Fatal(err)
 	}
@@ -553,12 +527,12 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	}
 
 	// Once it stopped, Continue goes on with the same task.
-	if err := tt.Click("Stop Pinky's task"); err != nil {
+	if err := tt.Click("Stop AutoQVT's task"); err != nil {
 		t.Fatal(err)
 	}
 	ta.waitFor(t, "the pilot to stop", func() bool { return len(fp.stops()) == 1 })
-	frameUntil(t, ta, tt, "Next message for Pinky")
-	if err := tt.Click("Next message for Pinky"); err != nil {
+	frameUntil(t, ta, tt, "Next message for AutoQVT")
+	if err := tt.Click("Next message for AutoQVT"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Now the green one")
@@ -566,7 +540,7 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	if err := tt.Click("Continue"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "AutoQVT is working on it")
 	if len(fp.cont) != 1 || fp.cont[0] != "Now the green one" {
 		t.Fatalf("continued with %q", fp.cont)
 	}
@@ -621,7 +595,7 @@ func TestAskPinkyQuote(t *testing.T) {
 	quoted := func() []string {
 		var out []string
 		for _, s := range tt.Texts() {
-			if q, ok := strings.CutPrefix(s, "Quoted from Pinky's reply: "); ok {
+			if q, ok := strings.CutPrefix(s, "Quoted from AutoQVT's reply: "); ok {
 				out = append(out, q)
 			}
 		}
@@ -647,7 +621,7 @@ func TestAskPinkyQuote(t *testing.T) {
 	if q := quoted(); !slices.Equal(q, []string{reply}) {
 		t.Fatalf("quoted %q", q)
 	}
-	if !tt.Focused("Next message for Pinky") {
+	if !tt.Focused("Next message for AutoQVT") {
 		t.Error("Continue's field is not focused after Quote")
 	}
 	if _, ok := tt.Access("Remove quote “" + reply + "”"); !ok {
@@ -696,7 +670,7 @@ func TestAskPinkyQuote(t *testing.T) {
 	if err := tt.Click("Continue"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "AutoQVT is working on it")
 	if texts, quotes := fp.continued(); !slices.Equal(texts, []string{""}) || len(quotes) != 1 || !slices.Equal(quotes[0], []string{reply}) {
 		t.Fatalf("continued with %q and %q", texts, quotes)
 	}
@@ -717,7 +691,7 @@ func TestAskPinkyQuote(t *testing.T) {
 	if err := tt.Click("Continue"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "AutoQVT is working on it")
 	if texts, quotes := fp.continued(); len(texts) != 2 || texts[1] != "Is that enough for today?" || !slices.Equal(quotes[1], []string{reply}) {
 		t.Fatalf("continued with %q and %q", texts, quotes)
 	}
@@ -752,7 +726,7 @@ func TestAskPinkyQuote(t *testing.T) {
 		t.Fatalf("another task shows the last one's quotes: %q", quoted())
 	}
 	selectAndQuote()
-	if err := tt.Click("Task for Pinky"); err != nil {
+	if err := tt.Click("Task for AutoQVT"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Check the storage")
@@ -795,15 +769,15 @@ func TestAskPinkyQuote(t *testing.T) {
 func TestQuotedStep(t *testing.T) {
 	ta := newTestApp(t, fakeapi.OnePhone)
 	const q1, q2 = "Battery at 82%, charging.", "Low Power Mode is off."
-	tv := gateway.TaskView{ID: "t1", Title: "Check the battery level", State: gateway.TaskDone, Agent: "Pinky",
+	tv := gateway.TaskView{ID: "t1", Title: "Check the battery level", State: gateway.TaskDone, Agent: "AutoQVT",
 		Started: time.Now().Add(-time.Minute), Steps: []gateway.StepView{
 			{Index: 1, Tool: "phone_observe", Text: "Looked at the screen", Status: "settled"},
 			{Index: 2, Tool: gateway.PersonStep, Text: "You said: “Is that enough?”", Status: "settled", Quotes: []string{q1}},
-			{Index: 3, Tool: gateway.PersonStep, Text: "You quoted Pinky's reply", Status: "settled", Quotes: []string{q1, q2}},
+			{Index: 3, Tool: gateway.PersonStep, Text: "You quoted AutoQVT's reply", Status: "settled", Quotes: []string{q1, q2}},
 		}}
 	above := func(t *testing.T, tt *mg.Tester, quote, text string) {
 		t.Helper()
-		qr, ok := tt.Find("Quoted from Pinky's reply: " + quote)
+		qr, ok := tt.Find("Quoted from AutoQVT's reply: " + quote)
 		tr, ok2 := tt.Find(text)
 		if !ok || !ok2 {
 			t.Fatalf("no %q or %q in %q", quote, text, tt.Texts())
@@ -823,8 +797,8 @@ func TestQuotedStep(t *testing.T) {
 			tt := mg.NewTester(c.view, 900, 900)
 			tt.Frame()
 			above(t, tt, q1, "You said: “Is that enough?”")
-			above(t, tt, q2, "You quoted Pinky's reply")
-			if n := strings.Count(strings.Join(tt.Texts(), "\n"), "Quoted from Pinky's reply: "+q1); n != 2 {
+			above(t, tt, q2, "You quoted AutoQVT's reply")
+			if n := strings.Count(strings.Join(tt.Texts(), "\n"), "Quoted from AutoQVT's reply: "+q1); n != 2 {
 				t.Errorf("%q quoted %d times, want 2: %q", q1, n, tt.Texts())
 			}
 		})
@@ -887,35 +861,6 @@ func TestAskPinkyServices(t *testing.T) {
 	frameUntil(t, ta, tt, "Today: 41,000 tokens · US$0.012")
 	if !hasText(tt, "deepseek-flash · DeepSeek") {
 		t.Errorf("no model line: %q", tt.Texts())
-	}
-
-	// Settings: the service, its suggested model, the check and usage.
-	ta.openAskSettings()
-	frameUntil(t, ta, tt, "Usage")
-	for _, want := range []string{"DeepSeek", "deepseek-flash", "https://api.deepseek.com", "Last 7 days", "3 requests · 41,000 tokens · US$0.012"} {
-		if !hasText(tt, want) {
-			t.Errorf("no %q: %q", want, tt.Texts())
-		}
-	}
-	if err := tt.Click("Check the model now"); err != nil {
-		t.Fatal(err)
-	}
-	frameUntil(t, ta, tt, "The model answered and used a tool, in 1.2 s.")
-	if c := cp.checks(); len(c) != 1 || c[0].Service != "deepseek" || c[0].KeyName() != "deepseek" {
-		t.Fatalf("checked %+v", c)
-	}
-
-	// Another model, typed: saved for the service, and checked at once.
-	ta.ask.editing, ta.ask.value = askEditModel, ""
-	tt.Frame()
-	tt.Type("bad-model")
-	tt.Key(0, mg.KeyEnter)
-	frameUntil(t, ta, tt, "The service doesn't know this model or address. Check the model's name and the API address.")
-	if !hasText(tt, "The service said: HTTP 404 · no such model") {
-		t.Errorf("no detail: %q", tt.Texts())
-	}
-	if ta.settings.PilotModels["deepseek"] != "bad-model" || ta.settings.PilotConfig().Model != "bad-model" {
-		t.Errorf("settings: %+v", ta.settings.PilotModels)
 	}
 }
 

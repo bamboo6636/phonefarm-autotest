@@ -125,7 +125,7 @@ func (s *Session) setupWith(id Identity, pin string, info map[string]any) (Ident
 			"altIRK":                      make([]byte, 16),
 			"btAddr":                      "00:00:00:00:00:00",
 			"mac":                         make([]byte, 6),
-			"model":                       "Pinky",
+			"model":                       "AutoQVT",
 			"name":                        hostName,
 			"remotepairing_serial_number": id.Identifier,
 		}

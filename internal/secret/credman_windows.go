@@ -118,7 +118,7 @@ func (s credStore) Save(account, secret string) error {
 	if err != nil {
 		return err
 	}
-	comment, _ := windows.UTF16PtrFromString("Pinky")
+	comment, _ := windows.UTF16PtrFromString("AutoQVT")
 	blob := []byte(secret)
 	c := credentialW{
 		Type:               credTypeGeneric,

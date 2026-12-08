@@ -13,7 +13,7 @@ import (
 // its test host: the app PINKY_RUNNERHOST names, which carries
 // WebDriverAgentRunner.xctest in its PlugIns and is not an .xctrunner. It
 // answers whether Pinky's iPhone app can be the helper too
-// (docs/notes/iphone-app.md, "Pinky Helper inside the app"). The runner's
+// (docs/notes/iphone-app.md, "AutoQVT Helper inside the app"). The runner's
 // log goes to stderr.
 //
 //	PINKY_DEVICE=<udid> PINKY_RUNNERHOST=<bundle id> go test -tags device -run TestRunnerHostProbe -v ./internal/driver/ios

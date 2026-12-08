@@ -36,8 +36,8 @@ func bundledCompanion() (string, int, error) {
 // line the command cannot use ends with.
 const companionUsage = `Usage: pinkyctl companion install [-replace] [phone id or name]
 
-Installs or updates Pinky on an Android phone, Pinky's app for Android
-phones, which reads the screen much faster than uiautomator. Pinky never
+Installs or updates AutoQVT on an Android phone, AutoQVT's app for Android
+phones, which reads the screen much faster than uiautomator. AutoQVT never
 installs it on its own; with Update automatically on, the app updates an
 installed one while the phone is free.
 
@@ -46,7 +46,7 @@ from the source. -replace removes it, which deletes its data on the phone
 (saved API keys, scheduled tasks, Activity, Memory and settings), and
 installs this one, once the phone took this one over USB. It removes
 nothing where that build is newer than this one: Android refuses an older
-build before anything else, so Pinky can't check that this one would
+build before anything else, so AutoQVT can't check that this one would
 install. Uninstall that one on the phone, then run this again.
 `
 
@@ -141,7 +141,7 @@ func runCompanion(args []string) error {
 			fmt.Printf("%s already has this build of Pinky, and its service comes on.\n", info.Name)
 		}
 	}
-	fmt.Println("Pinky turns the service on only while an agent works on the phone, and off again afterwards.")
+	fmt.Println("AutoQVT turns the service on only while an agent works on the phone, and off again afterwards.")
 	return nil
 }
 
@@ -152,13 +152,13 @@ func runCompanion(args []string) error {
 func replaceOutcome(res driver.CompanionReplace, phone string) string {
 	switch {
 	case res.Replaced:
-		return fmt.Sprintf("Replaced Pinky on %s, which was signed with another key, which deleted its data on the phone, and checked that its service comes on.", phone)
+		return fmt.Sprintf("Replaced AutoQVT on %s, which was signed with another key, which deleted its data on the phone, and checked that its service comes on.", phone)
 	case res.From == "":
-		return fmt.Sprintf("Installed Pinky on %s and checked that its service comes on.", phone)
+		return fmt.Sprintf("Installed AutoQVT on %s and checked that its service comes on.", phone)
 	case res.To == res.From:
-		return fmt.Sprintf("%s already has this build of Pinky, and its service comes on. Nothing was removed: its data on the phone is kept.", phone)
+		return fmt.Sprintf("%s already has this build of AutoQVT, and its service comes on. Nothing was removed: its data on the phone is kept.", phone)
 	}
-	return fmt.Sprintf("Updated Pinky on %s in place, as it needed no reinstall, so its data on the phone is kept, and checked that its service comes on.", phone)
+	return fmt.Sprintf("Updated AutoQVT on %s in place, as it needed no reinstall, so its data on the phone is kept, and checked that its service comes on.", phone)
 }
 
 // companionInstallError adds to the error of an install on phone, with
@@ -170,8 +170,8 @@ func companionInstallError(err error, phone string, replace bool) error {
 	switch {
 	case errors.Is(err, driver.ErrNewerElsewhere):
 		return fmt.Errorf("%w\n\n%s has a newer Pinky, signed with another key, as a build from newer source can be. "+
-			"Android won't replace it with an older build, so Pinky can't check that this one would install, and removed nothing. "+
-			"To switch to this build, uninstall Pinky on the phone, which deletes its data there "+
+			"Android won't replace it with an older build, so AutoQVT can't check that this one would install, and removed nothing. "+
+			"To switch to this build, uninstall AutoQVT on the phone, which deletes its data there "+
 			"(saved API keys, scheduled tasks, Activity, Memory and settings), then run this again.", err, phone)
 	case errors.Is(err, driver.ErrNeedsReplace) && !replace:
 		return fmt.Errorf("%w; run it again with -replace to remove it, which deletes its data on the phone, and install this one", err)

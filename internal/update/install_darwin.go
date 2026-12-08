@@ -160,7 +160,7 @@ func (s *stagedBundle) unpack(ctx context.Context, file string) error {
 		return err
 	}
 	if info.ID != BundleID {
-		return fmt.Errorf("the update is %q, not Pinky (%s)", info.ID, BundleID)
+		return fmt.Errorf("the update is %q, not AutoQVT (%s)", info.ID, BundleID)
 	}
 	if Compare(info.Version, s.version) != 0 || !IsRelease(info.Version) {
 		return fmt.Errorf("the update's app is version %q, the release says %s", info.Version, s.version)
@@ -258,7 +258,7 @@ func (s *stagedBundle) Swap(opt StartOptions) error {
 		return fmt.Errorf("start the update helper: %w", err)
 	}
 	if b.Logger != nil {
-		b.Logger.Info("update: staged; swapping once Pinky exits", "from", from, "to", s.version, "work", s.work, "helper", cmd.Process.Pid)
+		b.Logger.Info("update: staged; swapping once AutoQVT exits", "from", from, "to", s.version, "work", s.work, "helper", cmd.Process.Pid)
 	}
 	return cmd.Process.Release()
 }
@@ -301,7 +301,7 @@ func (s *stagedBundle) SwapNow() error {
 // launches, is moved to work/failed.app and the old one put back and
 // started again. Whenever the update does not happen, the helper leaves
 // rolled-back in the work folder, with why ("didn't start", completing
-// "Pinky <version> …"), so the old version knows and does not try the same
+// "AutoQVT <version> …"), so the old version knows and does not try the same
 // version again by itself. It never removes a bundle that is not
 // in place elsewhere: if the old one cannot be put back, both stay in the
 // work folder and the log says where.

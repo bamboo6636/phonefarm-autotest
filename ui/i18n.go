@@ -1,6 +1,9 @@
 package ui
 
 import (
+	"os"
+	"path/filepath"
+
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/i18n"
 	mg "github.com/egoist/mygo/ui"
@@ -58,6 +61,19 @@ var (
 	langPickedSet bool
 )
 
+// defaultLocale is the language the app starts in until the person picks
+// another, or asks to follow the system, in Settings › Advanced › Language.
+const defaultLocale = "vi"
+
+// localeFollowFile remembers a choice of System. MyGo stores that the same
+// way as "never chosen" (no saved tag), so the file tells them apart and
+// the next launch does not put Vietnamese back.
+const localeFollowFile = "locale-follow-system"
+
+// localePersist is set for the real app. Tests replace the locale and must
+// not write this file or force Vietnamese.
+var localePersist bool
+
 // languageChoices are the language select's tags, "" for the system's,
 // and their labels, each language named in itself.
 func languageChoices() (tags, labels []string) {
@@ -91,6 +107,53 @@ func languageNow() string {
 func pickLanguage(tag string) {
 	langPicked, langPickedSet = tag, true
 	setAppLocale(tag)
+	if localePersist {
+		rememberLocaleChoice(tag)
+	}
+}
+
+// applyDefaultLocale shows Vietnamese when this launch has no saved
+// language and the person has not chosen to follow the system.
+func applyDefaultLocale() {
+	if !localePersist || os.Getenv("MYGO_LOCALE") != "" {
+		return
+	}
+	if mygo.App.ChosenLocale() != "" || localeFollowsSystem() {
+		return
+	}
+	setAppLocale(defaultLocale)
+}
+
+func localeChoicePath() (string, error) {
+	dir, err := mygo.App.Path(mygo.PathUserData)
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(dir, localeFollowFile), nil
+}
+
+func localeFollowsSystem() bool {
+	path, err := localeChoicePath()
+	if err != nil {
+		return false
+	}
+	_, err = os.Stat(path)
+	return err == nil
+}
+
+func rememberLocaleChoice(tag string) {
+	path, err := localeChoicePath()
+	if err != nil {
+		return
+	}
+	if tag != "" {
+		_ = os.Remove(path)
+		return
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return
+	}
+	_ = os.WriteFile(path, []byte("system\n"), 0o644)
 }
 
 // languageRow is Settings › Advanced › Language.

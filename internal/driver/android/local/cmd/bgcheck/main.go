@@ -28,7 +28,7 @@ var (
 	keyDir = flag.String("key", "", "directory holding the paired key (adbkey.pem)")
 	port   = flag.Int("port", 0, "Wireless debugging's port")
 	app    = flag.String("app", "com.android.settings", "app to start on the display")
-	dev    = flag.Bool("dev", false, "use the development build of Pinky's app")
+	dev    = flag.Bool("dev", false, "use the development build of AutoQVT's app")
 )
 
 func main() {
@@ -53,7 +53,7 @@ func run(ctx context.Context) error {
 	if *dev {
 		pinky = companion.Dev
 	}
-	m := wadb.NewManager(*keyDir, "Pinky", nil)
+	m := wadb.NewManager(*keyDir, "AutoQVT", nil)
 	if err := m.SetPort(*port); err != nil {
 		return err
 	}

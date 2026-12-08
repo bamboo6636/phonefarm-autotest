@@ -90,7 +90,7 @@ func TestBackgroundEndsByItself(t *testing.T) {
 	end(l, errors.New("android: background display closed"))
 	wait(done)
 	if e := b.Ended(); e != nil {
-		t.Fatalf("a display Pinky closed: Ended = %v", e)
+		t.Fatalf("a display AutoQVT closed: Ended = %v", e)
 	}
 
 	p.mu.Lock()

@@ -88,7 +88,7 @@ func TestStopIdleServer(t *testing.T) {
 		time.Sleep(100 * time.Millisecond)
 	}
 	if err != nil {
-		t.Fatalf("StopIdleServer with only Pinky connected: %v", err)
+		t.Fatalf("StopIdleServer with only AutoQVT connected: %v", err)
 	}
 	if c.alive(ctx) {
 		t.Fatal("after StopIdleServer, the server answers")

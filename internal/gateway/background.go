@@ -216,7 +216,7 @@ func (g *Gateway) openBackground(ctx context.Context, l *lease, b driver.Backgro
 	defer g.mu.Unlock()
 	if err != nil {
 		l.bgOff = true
-		l.bgNote = joinNote(l.bgNote, fmt.Sprintf("Pinky could not open a background display on %s (%v), so the task runs on the phone's own screen.", d.name(), err))
+		l.bgNote = joinNote(l.bgNote, fmt.Sprintf("AutoQVT could not open a background display on %s (%v), so the task runs on the phone's own screen.", d.name(), err))
 		g.log.Warn("background display", "device", d.id, "err", err)
 		// A recording of the display that closed (or went with the
 		// phone) goes on with the phone's own screen.
@@ -427,7 +427,7 @@ const moveAppsTimeout = 15 * time.Second
 const (
 	handoffMovedNote = "For the handoff, the apps open on the background display moved to the phone's own screen, " +
 		"where the person can reach them and where the task continues."
-	handoffStuckNote = "Pinky could not move the apps open on the background display to the phone's own screen for the handoff (%v), " +
+	handoffStuckNote = "AutoQVT could not move the apps open on the background display to the phone's own screen for the handoff (%v), " +
 		"so the app may still be on that display, where the person cannot reach it. If they need it, once the handoff ends " +
 		"call phone_connect again with the same task and own_screen: true, open the app on the phone's own screen and hand off again."
 )

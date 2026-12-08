@@ -382,7 +382,7 @@ func (d *Device) installCompanionAPK(ctx context.Context, c *companion.Client, a
 		// Not a reason to stop: the person is at the phone, having just
 		// confirmed, and the check is whether the install below passes.
 		if asks, why := installAsks(ctx, d.companionRunner()); asks {
-			d.cfg.logf("android: %s: %s; the phone may ask the person to allow the install, before Pinky removes anything", d.info.ID, why)
+			d.cfg.logf("android: %s: %s; the phone may ask the person to allow the install, before AutoQVT removes anything", d.info.ID, why)
 		}
 	}
 	// The app's process goes away during the install: close the driver's
@@ -642,10 +642,10 @@ const (
 	ranUpdated     = "updated in place, keeping its data"
 	ranReplaced    = "replaced: removed the installed build, signed with another key, and its data with it, and installed the bundled one"
 	ranLeft        = "left as it is: signed with another key, so only a reinstall, which deletes its data, replaces it"
-	ranNewer       = "left as it is: a newer build signed with another key, which Android does not replace with an older one, so Pinky removes nothing"
+	ranNewer       = "left as it is: a newer build signed with another key, which Android does not replace with an older one, so AutoQVT removes nothing"
 	ranRemoved     = "removed the installed build, and its data with it, and the bundled one did not install"
 	ranUpToDate    = "nothing to install: the phone has this build or a newer one"
-	ranNoAPK       = "nothing installed: Pinky has no bundled build to install"
+	ranNoAPK       = "nothing installed: AutoQVT has no bundled build to install"
 	ranNeedsPerson = "not tried: the phone may ask the person to allow the install"
 	ranBusy        = "not tried: the driver is using the app"
 )

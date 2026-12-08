@@ -50,7 +50,7 @@ func start(dataDir, pkg, companionSocket, coreSocket, version string, logw io.Wr
 	slog.SetDefault(log)
 	app, ok := companion.AppFor(pkg)
 	if !ok {
-		return fmt.Errorf("not Pinky's app: %s", pkg)
+		return fmt.Errorf("not AutoQVT's app: %s", pkg)
 	}
 	app.Socket = companionSocket
 	ln, err := net.Listen("unix", "@"+coreSocket)

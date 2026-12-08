@@ -177,7 +177,7 @@ type StepView struct {
 	// (Gateway.PersonSaidQuoting); nil on every other step. The client
 	// shows them with the step, in a quote's style. Text reads right
 	// without them: "You said: “…”" with the person's own words only, or
-	// "You quoted Pinky's reply" when they wrote nothing else. Args keeps
+	// "You quoted AutoQVT's reply" when they wrote nothing else. Args keeps
 	// them too, as "quotes", so they come back from the history.
 	Quotes []string `json:",omitempty"`
 }

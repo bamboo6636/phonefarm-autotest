@@ -128,7 +128,7 @@ func TestDeviceFilterMayUse(t *testing.T) {
 	ps := realProviders(slog.New(slog.DiscardHandler))
 	u, ok := ps[0].(interface{ MayUse(id string) bool })
 	if !ok {
-		t.Fatalf("%T does not say which phones Pinky may use", ps[0])
+		t.Fatalf("%T does not say which phones AutoQVT may use", ps[0])
 	}
 	if !u.MayUse("usb-phone") || u.MayUse("other-phone") || u.MayUse("qr-phone") {
 		t.Error("MayUse is not PINKY_DEVICES")
@@ -142,7 +142,7 @@ func TestDeviceFilterMayUse(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !u.MayUse("qr-phone") {
-		t.Error("Pinky may not use the phone the person paired")
+		t.Error("AutoQVT may not use the phone the person paired")
 	}
 }
 

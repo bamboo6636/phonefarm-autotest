@@ -572,7 +572,7 @@ func TestCompanionWaitsForTheAppToAnswerAgain(t *testing.T) {
 		again bool                              // it answers again once the driver asked it
 		log   string                            // what the driver says once it decided
 	}{
-		{"starting again", gone, true, "android: phone: Pinky on the phone keeps the companion on (on-phone mode); leaving its service on"},
+		{"starting again", gone, true, "android: phone: AutoQVT on the phone keeps the companion on (on-phone mode); leaving its service on"},
 		{"gone", gone, false, "android: phone: the companion did not answer within 1.5s"},
 		{"hung", hang, false, "android: phone: the companion did not answer within 1.5s"},
 	} {
@@ -658,7 +658,7 @@ func (r refusingRunner) Shell(ctx context.Context, cmd string) (string, error) {
 // removes it only when the phone refuses the new build for its key alone;
 // it keeps the person's other accessibility services.
 func TestReplaceCompanionTheOldPublicKey(t *testing.T) {
-	release := []byte("Pinky's release certificate")
+	release := []byte("AutoQVT's release certificate")
 	newSigner := companion.SignerName(release)
 	apk := companiontest.APK(t, companion.Release.Package, "2026.1108.9", 480, release)
 
@@ -740,7 +740,7 @@ func TestCompanionStateOtherKey(t *testing.T) {
 	apk := companiontest.APK(t, companion.Release.Package, "2026.1108.12", 500, []byte("release"))
 	p := newQuietPhone(t)
 	p.code = 500
-	p.signWith([]byte("the key of someone who built Pinky from the source"))
+	p.signWith([]byte("the key of someone who built AutoQVT from the source"))
 	d, _ := quietDevice(t, p, apk)
 	if st, err := d.CompanionState(context.Background()); err != nil || st != driver.CompanionSignedElsewhere {
 		t.Errorf("state = %q, %v; want signed_elsewhere", st, err)
@@ -836,7 +836,7 @@ func TestReplaceCompanionRefusedBeforeRemoving(t *testing.T) {
 	for _, c := range []struct{ name, checks, refusal, log string }{
 		{"over USB", "", "Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]", ""},
 		{"Play Protect", "gms=1\nadb=null\nverifier=null\n", "Failure [INSTALL_FAILED_VERIFICATION_FAILURE]",
-			"android: phone: Google Play Protect checks installs over USB on this phone; the phone may ask the person to allow the install, before Pinky removes anything"},
+			"android: phone: Google Play Protect checks installs over USB on this phone; the phone may ask the person to allow the install, before AutoQVT removes anything"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			apk := companiontest.APK(t, companion.Release.Package, "2026.1108.9", 480, []byte("release"))

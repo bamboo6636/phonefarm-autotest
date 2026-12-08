@@ -85,7 +85,7 @@ func TestUntouchedDefaultsTakeTheNewPreset(t *testing.T) {
 
 	// A hand edit of an earlier default, even of a comment, keeps it.
 	for name, edit := range map[string][]byte{
-		"a comment":  bytes.Replace(old, []byte("# Pinky policy rules."), []byte("# My rules."), 1),
+		"a comment":  bytes.Replace(old, []byte("# AutoQVT policy rules."), []byte("# My rules."), 1),
 		"a new rule": append(append([]byte(nil), old...), []byte("  - name: No Chatter\n    match: { app: Chatter }\n    decision: deny\n")...),
 	} {
 		e, after := loadFile(t, edit)

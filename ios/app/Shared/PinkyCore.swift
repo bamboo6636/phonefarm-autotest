@@ -75,7 +75,7 @@ enum PinkyCore {
     /// History and rules, in this process's own container.
     private static func dataDir() -> String {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let dir = base.appendingPathComponent("Pinky", isDirectory: true)
+        let dir = base.appendingPathComponent("AutoQVT", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.path
     }

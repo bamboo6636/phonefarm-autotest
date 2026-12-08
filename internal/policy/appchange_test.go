@@ -56,11 +56,11 @@ func TestAppChangeRefuses(t *testing.T) {
 		app  screen.App
 		rule string
 	}{
-		{screen.App{ID: "app.pinky.companion", Name: "Pinky"}, RulePinkyApps},
+		{screen.App{ID: "app.pinky.companion", Name: "AutoQVT"}, RulePinkyApps},
 		{screen.App{ID: "app.pinky.companion.dev"}, RulePinkyApps},
 		{screen.App{ID: "app.pinky.companion@10"}, RulePinkyApps},
 		{screen.App{ID: "com.diygod.WebDriverAgentRunner.xctrunner", Name: "WebDriverAgentRunner-Runner"}, RulePinkyApps},
-		{screen.App{ID: "cc.diygod.iphoneuse.wda.xctrunner", Name: "Pinky Helper"}, RulePinkyApps},
+		{screen.App{ID: "cc.diygod.iphoneuse.wda.xctrunner", Name: "AutoQVT Helper"}, RulePinkyApps},
 		{launcher, RuleSystemApps},
 		{chase, RuleFinance},
 		{screen.App{ID: "com.example.vault", Name: "Vault"}, RulePasswords},
@@ -168,7 +168,7 @@ func TestAppChangeReadOnlyDevBuild(t *testing.T) {
 		app  screen.App
 		rule string
 	}{
-		{screen.App{ID: "app.pinky.companion.dev", Name: "Pinky"}, RulePinkyApps},
+		{screen.App{ID: "app.pinky.companion.dev", Name: "AutoQVT"}, RulePinkyApps},
 		{screen.App{ID: "com.example.UITests.xctrunner"}, RulePinkyApps},
 		{launcher, RuleSystemApps},
 		{chase, RuleFinance},

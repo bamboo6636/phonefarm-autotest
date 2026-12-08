@@ -38,7 +38,7 @@ struct SettingsView: View {
                 Section {
                     NavigationLink("Memory") { MemoryView() }
                 } footer: {
-                    Text("What Pinky remembers between tasks")
+                    Text("What AutoQVT remembers between tasks")
                 }
                 usageSection
                 askSection
@@ -173,7 +173,7 @@ struct SettingsView: View {
     private func modelDesc(_ s: ModelService) -> LocalizedStringKey {
         if s.id == TaskSettings.anthropic { return "Opus is the most capable; Sonnet and Haiku cost less." }
         if !s.suggested.isEmpty {
-            return "Models that read images and use tools, as Pinky needs. Choose Other… for another model of the service."
+            return "Models that read images and use tools, as AutoQVT needs. Choose Other… for another model of the service."
         }
         if s.isLocal { return "The name of a model the server runs. It must read images and use tools." }
         return "The model's name as the service gives it. It must read images and use tools."
@@ -230,7 +230,7 @@ struct SettingsView: View {
                 }
             }
         } footer: {
-            Text("Sends the model one tiny request to see that it answers and uses tools. Pinky does it when you save a key, model or address.")
+            Text("Sends the model one tiny request to see that it answers and uses tools. AutoQVT does it when you save a key, model or address.")
         }
     }
 
@@ -273,7 +273,7 @@ struct SettingsView: View {
                 if priced {
                     Text("Counted from what the service reports, at the prices it publishes.")
                 } else {
-                    Text("Pinky doesn't know this model's prices, so it counts a million tokens as US$1.")
+                    Text("AutoQVT doesn't know this model's prices, so it counts a million tokens as US$1.")
                 }
             }
         }
@@ -292,7 +292,7 @@ struct SettingsView: View {
         } header: {
             Text("Usage")
         } footer: {
-            Text("The tokens Pinky's own agent used, as the services reported them, and what they cost where Pinky knows the prices. Kept on this iPhone only.")
+            Text("The tokens AutoQVT's own agent used, as the services reported them, and what they cost where AutoQVT knows the prices. Kept on this iPhone only.")
         }
         let days = usageDays(rows)
         if !days.isEmpty {
@@ -353,9 +353,9 @@ struct SettingsView: View {
                 .disabled(m.state == nil)
             }
         } header: {
-            Text("When should Pinky ask you?")
+            Text("When should AutoQVT ask you?")
         } footer: {
-            if m.state == nil { Text(m.inApp ? LocalizedStringKey("Turn on LocalDevVPN to change this.") : "Turn on Pinky's VPN to change this.") }
+            if m.state == nil { Text(m.inApp ? LocalizedStringKey("Turn on LocalDevVPN to change this.") : "Turn on AutoQVT's VPN to change this.") }
         }
     }
 
@@ -370,7 +370,7 @@ struct SettingsView: View {
             } else {
                 LabeledContent("VPN", value: vpnText)
             }
-            LabeledContent("Pinky's core runs in", value: m.inApp ? String(localized: "This app") : String(localized: "The VPN"))
+            LabeledContent("AutoQVT's core runs in", value: m.inApp ? String(localized: "This app") : String(localized: "The VPN"))
             if m.inApp && m.vpn == .off {
                 Link("Get LocalDevVPN in the App Store", destination: LocalDevVPN.store)
             }
@@ -387,7 +387,7 @@ struct SettingsView: View {
             if m.inApp {
                 Text("Pinky reaches this iPhone through LocalDevVPN, with Tunnel IP \(LocalDevVPN.tunnelIP) and Device IP \(LocalDevVPN.deviceIP) in its Settings › Network Configuration.")
             } else {
-                Text("Pinky reaches this iPhone through a VPN that never leaves the phone.")
+                Text("AutoQVT reaches this iPhone through a VPN that never leaves the phone.")
             }
         }
     }

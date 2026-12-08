@@ -54,7 +54,7 @@ enum LocalDevVPN {
     static func reason(_ r: String?) -> String {
         switch r {
         case "vpn_off":
-            String(localized: "LocalDevVPN is off. Turn it on in LocalDevVPN to let Pinky reach this iPhone.",
+            String(localized: "LocalDevVPN is off. Turn it on in LocalDevVPN to let AutoQVT reach this iPhone.",
                    comment: "Phone not ready, in the build that relies on the App Store app LocalDevVPN")
         case "failed":
             String(localized: "Pinky cannot reach this iPhone. Check that LocalDevVPN is connected, with Tunnel IP \(tunnelIP).",

@@ -273,7 +273,7 @@ func TestSettleViewLaunched(t *testing.T) {
 	}
 	d.lastLaunch.Store(now.Add(-3 * time.Second).UnixNano())
 	if v := d.settleView(m, now, now.Add(-time.Second)); !v.launched.Equal(now.Add(-3 * time.Second)) {
-		t.Errorf("launched %v, want Pinky's launch 3 s ago", v.launched)
+		t.Errorf("launched %v, want AutoQVT's launch 3 s ago", v.launched)
 	}
 	a.fronted.Store(now.Add(-time.Second).UnixNano())
 	d.ax = a
@@ -282,7 +282,7 @@ func TestSettleViewLaunched(t *testing.T) {
 	}
 	d.lastLaunch.Store(now.Add(-500 * time.Millisecond).UnixNano())
 	if v := d.settleView(m, now, now.Add(-time.Second)); !v.launched.Equal(now.Add(-500 * time.Millisecond)) {
-		t.Errorf("launched %v, want Pinky's launch 0.5 s ago", v.launched)
+		t.Errorf("launched %v, want AutoQVT's launch 0.5 s ago", v.launched)
 	}
 }
 

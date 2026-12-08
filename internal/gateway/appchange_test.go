@@ -134,7 +134,7 @@ func TestPhoneAppInstall(t *testing.T) {
 	done := make(chan *Result, 1)
 	go func() { done <- s.App(ctx, install) }()
 	n := waitNeedKind(t, g, NeedApproval)
-	if n.Rule != policy.RuleInstall || n.Title != "Install “Pinky Test” 1.0 (1) on Pixel 9?" || n.App != "Pinky Test" ||
+	if n.Rule != policy.RuleInstall || n.Title != "Install “AutoQVT Test” 1.0 (1) on Pixel 9?" || n.App != "AutoQVT Test" ||
 		n.Detail != "Claude Code · app.pinky.testapp · signed by Pinky Test (292579aa) · from “build/app-debug.apk”" {
 		t.Fatalf("approval %+v", n)
 	}
@@ -158,7 +158,7 @@ func TestPhoneAppInstall(t *testing.T) {
 	res := <-done
 	mustStatus(t, res, StatusSettled)
 	if !installed(t, x, "app.pinky.testapp") || len(res.Apps) != 1 || res.Apps[0].ID != "app.pinky.testapp" ||
-		!strings.Contains(res.Message, "Installed “Pinky Test” 1.0 (1)") {
+		!strings.Contains(res.Message, "Installed “AutoQVT Test” 1.0 (1)") {
 		t.Fatalf("install: %+v", res)
 	}
 	if x := g.policy.Exemptions(); len(x) != 0 {
@@ -166,19 +166,19 @@ func TestPhoneAppInstall(t *testing.T) {
 	}
 	res = s.App(ctx, install)
 	mustStatus(t, res, StatusSettled)
-	if !strings.Contains(res.Message, "Updated “Pinky Test”") {
+	if !strings.Contains(res.Message, "Updated “AutoQVT Test”") {
 		t.Fatalf("update: %+v", res)
 	}
 
 	// The same id by another signer asks again.
 	x.mu.Lock()
-	x.pkgs = map[string]driver.Package{"other signer": {ID: "app.pinky.testapp", Name: "Pinky Test", Version: "2.0 (2)",
+	x.pkgs = map[string]driver.Package{"other signer": {ID: "app.pinky.testapp", Name: "AutoQVT Test", Version: "2.0 (2)",
 		Signer: "Someone Else (abcdef12)", SignerKey: "abcdef12"}}
 	x.mu.Unlock()
 	putFile(t, g, "other.apk", "other signer")
 	go func() { done <- s.App(ctx, AppRequest{Action: "install", Paths: []string{"other.apk"}}) }()
 	n = waitNeedKind(t, g, NeedApproval)
-	if n.Title != "Update “Pinky Test” to 2.0 (2) on Pixel 9?" || !strings.Contains(n.Detail, "signed by Someone Else (abcdef12)") ||
+	if n.Title != "Update “AutoQVT Test” to 2.0 (2) on Pixel 9?" || !strings.Contains(n.Detail, "signed by Someone Else (abcdef12)") ||
 		!strings.Contains(n.Detail, "replaces 1.0") {
 		t.Fatalf("another signer: %+v", n)
 	}
@@ -188,12 +188,12 @@ func TestPhoneAppInstall(t *testing.T) {
 	mustStatus(t, <-done, StatusSettled)
 
 	want := []string{
-		"Waiting for you: Install “Pinky Test” 1.0 (1) on Pixel 9 [approval_denied]",
-		"Waiting for you: Install “Pinky Test” 1.0 (1) on Pixel 9 [allowed]",
+		"Waiting for you: Install “AutoQVT Test” 1.0 (1) on Pixel 9 [approval_denied]",
+		"Waiting for you: Install “AutoQVT Test” 1.0 (1) on Pixel 9 [allowed]",
 		"Installed “Pinky Test” 1.0 (1) from “build/app-debug.apk” [settled]",
 		"Updated “Pinky Test” to 1.0 (1) from “build/app-debug.apk” [settled]",
-		"Waiting for you: Update “Pinky Test” to 2.0 (2) on Pixel 9 [allowed]",
-		"Updated “Pinky Test” to 2.0 (2) from “other.apk” [settled]",
+		"Waiting for you: Update “AutoQVT Test” to 2.0 (2) on Pixel 9 [allowed]",
+		"Updated “AutoQVT Test” to 2.0 (2) from “other.apk” [settled]",
 	}
 	if got := appSteps(g, s); strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Fatalf("steps:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -291,7 +291,7 @@ func TestPhoneAppRefuses(t *testing.T) {
 	ctx := context.Background()
 	x := newExtraDev("pixel", "Pixel 9")
 	x.pkgs = map[string]driver.Package{
-		"companion": {ID: "app.pinky.companion", Name: "Pinky", Version: "9"},
+		"companion": {ID: "app.pinky.companion", Name: "AutoQVT", Version: "9"},
 		"settings":  {ID: "com.android.settings", Name: "Settings", Version: "99"},
 		"chase":     {ID: "com.chase.sig.android", Name: "Chase", Version: "5.0"},
 	}
@@ -322,7 +322,7 @@ func TestPhoneAppRefuses(t *testing.T) {
 	}
 	steps := appSteps(g, s)
 	if steps[0] != "Blocked by “System apps”: stop “Settings” [blocked_by_policy]" ||
-		steps[4] != "Blocked by “Pinky's own apps”: install “Pinky” 9 [blocked_by_policy]" {
+		steps[4] != "Blocked by “AutoQVT's own apps”: install “AutoQVT” 9 [blocked_by_policy]" {
 		t.Fatalf("steps %q", steps)
 	}
 

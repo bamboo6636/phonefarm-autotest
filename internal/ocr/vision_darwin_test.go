@@ -54,7 +54,7 @@ func TestReadableLanguages(t *testing.T) {
 		lang, _, _ := strings.Cut(tag, "-")
 		for _, l := range listed {
 			if code, _, _ := strings.Cut(l, "-"); strings.EqualFold(code, lang) {
-				t.Errorf("Vision lists %q, which Pinky writes %q", l, tag)
+				t.Errorf("Vision lists %q, which AutoQVT writes %q", l, tag)
 			}
 		}
 		t.Logf("Vision on this Mac does not read %s", tag)

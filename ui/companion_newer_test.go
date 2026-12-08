@@ -41,7 +41,7 @@ func TestCompanionNewerElsewhereIsLeftToThePerson(t *testing.T) {
 		}
 	}
 	if !ut.phoneTasksFor(*ut.device("pixel-9")) {
-		t.Error("no tasks on the phone, where Pinky on the phone is installed")
+		t.Error("no tasks on the phone, where AutoQVT on the phone is installed")
 	}
 
 	for range 3 {
@@ -51,7 +51,7 @@ func TestCompanionNewerElsewhereIsLeftToThePerson(t *testing.T) {
 	ut.updateTick(time.Now().Add(7 * time.Hour))
 	ut.sync()
 	if ut.companionUpdating("pixel-9") || len(ut.api.CompanionUpdates()) != 0 || len(ut.api.Replaces()) != 0 || len(ut.api.Installs()) != 0 {
-		t.Fatalf("Pinky changed the app by itself: updates %v, reinstalls %v, installs %v", ut.api.CompanionUpdates(), ut.api.Replaces(), ut.api.Installs())
+		t.Fatalf("AutoQVT changed the app by itself: updates %v, reinstalls %v, installs %v", ut.api.CompanionUpdates(), ut.api.Replaces(), ut.api.Installs())
 	}
 
 	d := *ut.device("pixel-9")
@@ -117,7 +117,7 @@ func TestCompanionReinstallInPlaceSaysDataKept(t *testing.T) {
 // checkup say that the app is a newer build signed with another key, and the
 // checkup offers no button, as nothing Pinky does replaces it.
 func TestCompanionLineAndCheckupForNewerElsewhere(t *testing.T) {
-	const line = "Pinky on the phone is a newer version signed with another key"
+	const line = "AutoQVT on the phone is a newer version signed with another key"
 	if got := companionLine(driver.CompanionNewerElsewhere); got != line {
 		t.Errorf("companionLine = %q, want %q", got, line)
 	}

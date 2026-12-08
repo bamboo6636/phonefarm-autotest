@@ -67,7 +67,7 @@ const wdaPageUnderMenuTree = `{
    {"type": "Other", "isEnabled": "1", "isVisible": "0", "isAccessible": "0", "isNativeAccessibilityElement": "0", "rect": {"x": 0, "y": 0, "width": 390, "height": 844}, "children": [
     {"type": "ScrollView", "isEnabled": "1", "isVisible": "0", "isAccessible": "0", "isNativeAccessibilityElement": "0", "rect": {"x": 0, "y": 0, "width": 390, "height": 844}, "children": [
      {"type": "WebView", "isEnabled": "1", "isVisible": "0", "isAccessible": "0", "isNativeAccessibilityElement": "0", "rect": {"x": 0, "y": 0, "width": 390, "height": 844}, "children": [
-      {"type": "Other", "label": "Pinky test page", "isEnabled": "1", "isVisible": "1", "isAccessible": "0", "isNativeAccessibilityElement": "0", "rect": {"x": 0, "y": 47, "width": 390, "height": 699}, "children": [
+      {"type": "Other", "label": "AutoQVT test page", "isEnabled": "1", "isVisible": "1", "isAccessible": "0", "isNativeAccessibilityElement": "0", "rect": {"x": 0, "y": 47, "width": 390, "height": 699}, "children": [
        {"type": "Other", "label": "File input test", "value": "1", "traits": "Header", "isEnabled": "1", "isVisible": "1", "isAccessible": "0", "isNativeAccessibilityElement": "0", "rect": {"x": 8, "y": 68, "width": 374, "height": 39}, "children": [
         {"type": "StaticText", "label": "File input test", "value": "File input test", "traits": "Header, StaticText", "isEnabled": "1", "isVisible": "1", "isAccessible": "1", "isNativeAccessibilityElement": "1", "rect": {"x": 8, "y": 69, "width": 189, "height": 37}}
        ]},

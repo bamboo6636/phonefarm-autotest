@@ -152,7 +152,7 @@ func TestReconnectServerCutOffAgain(t *testing.T) {
 		t.Errorf("stops %d, starts %d, want one each", c.stops.Load(), c.starts.Load())
 	}
 	h := c.p.CheckHost()
-	if h.Missing != hostADBNoNetwork || !strings.Contains(h.Detail, "after Pinky restarted it") {
+	if h.Missing != hostADBNoNetwork || !strings.Contains(h.Detail, "after AutoQVT restarted it") {
 		t.Errorf("CheckHost = %+v", h)
 	}
 }
@@ -170,11 +170,11 @@ func TestReconnectOthersServerCutOff(t *testing.T) {
 	if c.stops.Load() != 1 || c.idleStops.Load() != 1 || c.starts.Load() != 0 || c.kills.Load() != 0 {
 		t.Errorf("stops %d, idle stops %d, starts %d, kills %d", c.stops.Load(), c.idleStops.Load(), c.starts.Load(), c.kills.Load())
 	}
-	if !c.logged("another program started it, and Pinky leaves it running") {
-		t.Error("the log does not say why Pinky leaves the server running")
+	if !c.logged("another program started it, and AutoQVT leaves it running") {
+		t.Error("the log does not say why AutoQVT leaves the server running")
 	}
 	h := c.p.CheckHost()
-	if h.Missing != hostADBNoNetwork || !strings.Contains(h.Detail, "Pinky did not start this one") || !strings.Contains(h.Detail, "192.168.1.42:41000") {
+	if h.Missing != hostADBNoNetwork || !strings.Contains(h.Detail, "AutoQVT did not start this one") || !strings.Contains(h.Detail, "192.168.1.42:41000") {
 		t.Errorf("CheckHost = %+v", h)
 	}
 	if c.p.wifi.holdBack(guidPixel, "192.168.1.42:41000") {
@@ -316,7 +316,7 @@ func TestNoHoldBackDuringRestart(t *testing.T) {
 	}
 	c.p.wifi.reconnect(context.Background(), entries(t, c.p))
 	if c.p.wifi.holdBack(guidPixel, "192.168.1.42:41000") {
-		t.Error("the phone is held back while Pinky restarts the server")
+		t.Error("the phone is held back while AutoQVT restarts the server")
 	}
 	c.p.server.restarted(time.Now(), true, true, nil)
 	if !c.p.server.justRestarted(time.Now()) || c.p.server.justRestarted(time.Now().Add(restartGrace)) {
@@ -340,7 +340,7 @@ func TestCutOffOnlyLocalMac(t *testing.T) {
 		t.Error("a server on another computer is taken for one cut off")
 	}
 	if _, ok := c.p.cfg.Client.OwnServer(); ok {
-		t.Error("a server on another computer is Pinky's")
+		t.Error("a server on another computer is AutoQVT's")
 	}
 	c.p.cfg.Client = local
 	cutOffChecks = false
@@ -348,7 +348,7 @@ func TestCutOffOnlyLocalMac(t *testing.T) {
 		t.Error("cut off with cutOffChecks off")
 	}
 	if c.dials.Load() != 1 {
-		t.Errorf("Pinky dialed %d times, want once", c.dials.Load())
+		t.Errorf("AutoQVT dialed %d times, want once", c.dials.Load())
 	}
 }
 
@@ -408,7 +408,7 @@ func TestConnectWiFiAfterRestart(t *testing.T) {
 	if _, err := c.p.ConnectWiFi(ctx, "192.168.1.42:41000"); !errors.Is(err, driver.ErrPairNoNetwork) {
 		t.Errorf("ConnectWiFi through a new server still cut off: %v", err)
 	}
-	if h := c.p.CheckHost(); h.Missing != hostADBNoNetwork || !strings.Contains(h.Detail, "after Pinky restarted it") {
+	if h := c.p.CheckHost(); h.Missing != hostADBNoNetwork || !strings.Contains(h.Detail, "after AutoQVT restarted it") {
 		t.Errorf("CheckHost = %+v", h)
 	}
 }
@@ -431,8 +431,8 @@ func TestReconnectOthersIdleServerCutOff(t *testing.T) {
 	if c.stops.Load() != 1 || c.idleStops.Load() != 1 || c.starts.Load() != 1 || c.kills.Load() != 0 {
 		t.Errorf("stops %d, idle stops %d, starts %d, kills %d", c.stops.Load(), c.idleStops.Load(), c.starts.Load(), c.kills.Load())
 	}
-	if !c.logged("another program started it, and no phone and no other program used it, so Pinky stopped it") {
-		t.Error("the log does not say Pinky stopped another program's server")
+	if !c.logged("another program started it, and no phone and no other program used it, so AutoQVT stopped it") {
+		t.Error("the log does not say AutoQVT stopped another program's server")
 	}
 	if h := c.p.CheckHost(); h.Missing != "" {
 		t.Errorf("CheckHost = %+v", h)
@@ -455,7 +455,7 @@ func TestReconnectOthersIdleServerCutOff(t *testing.T) {
 		t.Errorf("cut off again: stops %d, idle stops %d, starts %d", c.stops.Load(), c.idleStops.Load(), c.starts.Load())
 	}
 	// The server that runs now is the one Pinky started.
-	if h := c.p.CheckHost(); h.Missing != hostADBNoNetwork || !strings.Contains(h.Detail, "after Pinky restarted it") {
+	if h := c.p.CheckHost(); h.Missing != hostADBNoNetwork || !strings.Contains(h.Detail, "after AutoQVT restarted it") {
 		t.Errorf("CheckHost once cut off again = %+v", h)
 	}
 }
@@ -528,7 +528,7 @@ func TestListCutOffPhone(t *testing.T) {
 			t.Errorf("%s: %+v", what, infos)
 		}
 		if slices.ContainsFunc(infos, func(in driver.Info) bool { return in.ID == guidSerial(guidNew) }) {
-			t.Errorf("%s: a device Pinky never connected is listed: %+v", what, infos)
+			t.Errorf("%s: a device AutoQVT never connected is listed: %+v", what, infos)
 		}
 	}
 	infos, err := c.p.List(ctx)

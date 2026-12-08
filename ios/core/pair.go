@@ -54,7 +54,7 @@ func PinkyPairStart(js *C.char) *C.char {
 		return fail(err)
 	}
 	if p.Name == "" {
-		p.Name = "Pinky"
+		p.Name = "AutoQVT"
 	}
 	id, err := rppair.NewIdentity()
 	if err != nil {

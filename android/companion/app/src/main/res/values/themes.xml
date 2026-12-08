@@ -4,8 +4,8 @@
         <item name="android:colorAccent">#EE4D6C</item>
     </style>
 
-    <!-- Pinky's own screens on the phone (TaskActivity, SettingsActivity):
-         no action bar, desktop Pinky's accent, and the page's color behind
+    <!-- AutoQVT's own screens on the phone (TaskActivity, SettingsActivity):
+         no action bar, desktop AutoQVT's accent, and the page's color behind
          the bars where the window is not edge to edge. -->
     <style name="Theme.Pinky.Screen" parent="Theme.Pinky">
         <item name="android:windowActionBar">false</item>

@@ -52,7 +52,7 @@ final class PhonePairing: @unchecked Sendable {
 
     func start() {
         stop()
-        let out = PinkyCore.pairStart(name: "Pinky")
+        let out = PinkyCore.pairStart(name: "AutoQVT")
         guard out["ok"] as? Bool == true, let port = out["port"] as? Int, let name = out["identifier"] as? String,
               let txt = out["txt"] as? [String: String]
         else {

@@ -34,7 +34,7 @@ import (
 func TestUpdateEndToEnd(t *testing.T) {
 	sign := os.Getenv("PINKY_E2E_SIGN")
 	if sign == "" {
-		t.Skip("PINKY_E2E_SIGN (a Developer ID of Pinky's team) not set")
+		t.Skip("PINKY_E2E_SIGN (a Developer ID of AutoQVT's team) not set")
 	}
 	tmp, err := os.MkdirTemp("/tmp", "pku-")
 	if err != nil {
@@ -49,7 +49,7 @@ func TestUpdateEndToEnd(t *testing.T) {
 	buildBundle(t, installed, oldV, sign)
 	newApp := filepath.Join(tmp, "new", "Pinky.app")
 	buildBundle(t, newApp, newV, sign)
-	zip := filepath.Join(tmp, "srv", "Pinky-"+newV+"-arm64.zip")
+	zip := filepath.Join(tmp, "srv", "AutoQVT-"+newV+"-arm64.zip")
 	os.MkdirAll(filepath.Dir(zip), 0o755)
 	if out, err := exec.Command("/usr/bin/ditto", "-c", "-k", "--keepParent", newApp, zip).CombinedOutput(); err != nil {
 		t.Fatalf("zip: %v: %s", err, out)

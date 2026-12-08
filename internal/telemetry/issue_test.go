@@ -30,11 +30,11 @@ func diagnosticsWith(lines int) *Diagnostics {
 }
 
 func TestIssueURL(t *testing.T) {
-	u, cut := IssueURL(Feedback{Message: "The mirror froze.\nIt happened twice.", Version: "Pinky 1.2.3 · macOS 27.2 · arm64",
+	u, cut := IssueURL(Feedback{Message: "The mirror froze.\nIt happened twice.", Version: "AutoQVT 1.2.3 · macOS 27.2 · arm64",
 		Diagnostics: diagnosticsWith(5)})
 	q := issueQuery(t, u)
 	if cut || q.Get("template") != IssueTemplate || q.Get("title") != "The mirror froze." ||
-		q.Get("message") != "The mirror froze.\nIt happened twice." || q.Get("version") != "Pinky 1.2.3 · macOS 27.2 · arm64" {
+		q.Get("message") != "The mirror froze.\nIt happened twice." || q.Get("version") != "AutoQVT 1.2.3 · macOS 27.2 · arm64" {
 		t.Fatalf("cut %v, query %v", cut, q)
 	}
 	if d := q.Get("diagnostics"); !strings.Contains(d, "Phones (1):") || !strings.Contains(d, "line=4") {

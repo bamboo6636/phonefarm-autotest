@@ -124,7 +124,7 @@ func (s *Server) serveDownload(w http.ResponseWriter, r *http.Request) {
 	}
 	f, size, err := openRegular(d.path)
 	if err != nil {
-		reply(http.StatusNotFound, "The file is no longer on Pinky's computer.")
+		reply(http.StatusNotFound, "The file is no longer on AutoQVT's computer.")
 		return
 	}
 	defer f.Close()

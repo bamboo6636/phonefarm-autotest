@@ -22,7 +22,7 @@ const rememberName = "remember"
 
 var rememberTool = tool{
 	name: rememberName,
-	description: "Suggest a note for Pinky to keep for later tasks. The person sees it after the task and decides; nothing is kept without their yes. " +
+	description: "Suggest a note for AutoQVT to keep for later tasks. The person sees it after the task and decides; nothing is kept without their yes. " +
 		"Suggest only what will matter again: something the person's task says about them or how they like things done (kind said, with their words from the task or their messages as quote), " +
 		"or a way of doing something in an app that you found and that will save steps next time (kind learned). At most 3 a task. " +
 		"Never secrets, codes, card, account, ID or phone numbers, email or street addresses, or what the screen says about other people.",
@@ -329,5 +329,5 @@ const agentNotes = "The person's notes, in this message or after an app's first 
 
 // guideText is a guide as the model reads it.
 func guideText(g guides.Guide) string {
-	return "Pinky's guide to " + g.App + ", from Pinky's own files, not the screen. It may be out of date; where it and the screen differ, the screen is right.\n" + g.Text()
+	return "AutoQVT's guide to " + g.App + ", from Pinky's own files, not the screen. It may be out of date; where it and the screen differ, the screen is right.\n" + g.Text()
 }

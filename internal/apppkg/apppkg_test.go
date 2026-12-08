@@ -22,13 +22,13 @@ func TestReadAPK(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", file, err)
 		}
-		if a.Package != "app.pinky.testapp" || a.VersionCode != 1 || a.VersionName != "1.0" || a.Label != "Pinky Test" || a.Split != "" {
+		if a.Package != "app.pinky.testapp" || a.VersionCode != 1 || a.VersionName != "1.0" || a.Label != "AutoQVT Test" || a.Split != "" {
 			t.Errorf("%s: %+v", file, a)
 		}
-		if a.Signer.Name != "Pinky Test" || a.Signer.SHA256 != testSigner {
+		if a.Signer.Name != "AutoQVT Test" || a.Signer.SHA256 != testSigner {
 			t.Errorf("%s: signer %+v", file, a.Signer)
 		}
-		if a.Version() != "1.0 (1)" || a.Name() != "Pinky Test" {
+		if a.Version() != "1.0 (1)" || a.Name() != "AutoQVT Test" {
 			t.Errorf("%s: Version %q Name %q", file, a.Version(), a.Name())
 		}
 	}

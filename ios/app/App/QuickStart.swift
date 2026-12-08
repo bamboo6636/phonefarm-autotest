@@ -17,7 +17,7 @@ final class Drafts: ObservableObject {
     @Published var pending: Draft?
 }
 
-/// "New task in Pinky" for Shortcuts and Siri: opens Pinky with the task
+/// "New task in AutoQVT" for Shortcuts and Siri: opens Pinky with the task
 /// in its box, and with what the shortcut passed along (the share sheet's
 /// text or link, for one). The person reads it and starts it; a shortcut
 /// never starts a task on its own, as automations run without anyone
@@ -29,15 +29,15 @@ final class Drafts: ObservableObject {
 /// way to hand the app what was shared. A shortcut that receives the share
 /// sheet's input and runs this intent does the same through the app.
 struct NewTaskIntent: AppIntent {
-    static let title: LocalizedStringResource = "New Task in Pinky"
+    static let title: LocalizedStringResource = "New Task in AutoQVT"
     static let description = IntentDescription(
-        "Opens Pinky with a task in its box, and with text or a link to go with it. You start the task in Pinky.")
+        "Opens AutoQVT with a task in its box, and with text or a link to go with it. You start the task in AutoQVT.")
     static let openAppWhenRun = true
 
-    @Parameter(title: "Task", requestValueDialog: "What should Pinky do?")
+    @Parameter(title: "Task", requestValueDialog: "What should AutoQVT do?")
     var task: String?
 
-    @Parameter(title: "With", description: "Text or a link for Pinky to use in the task.", inputOptions: String.IntentInputOptions(multiline: true))
+    @Parameter(title: "With", description: "Text or a link for AutoQVT to use in the task.", inputOptions: String.IntentInputOptions(multiline: true))
     var shared: String?
 
     static var parameterSummary: some ParameterSummary {

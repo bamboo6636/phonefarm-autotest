@@ -6,7 +6,7 @@ package gateway
 // hidden from agents on the screen the person leaves it on: the notification
 // shade, Notification Center, recent apps, the app switcher, or an app with
 // a banner over it. The person makes something with a marker text that only
-// the app under test shows (a reminder or a shell notification "Pinky 7731",
+// the app under test shows (a reminder or a shell notification "AutoQVT 7731",
 // 7731 typed into the Calculator) and sets the screen; the test blocks that
 // app for the run only, reads the screen as an agent would, with a
 // screenshot, and says whether the marker reached the agent anywhere.
@@ -86,7 +86,7 @@ func TestDeviceBlockedHidden(t *testing.T) {
 		}
 	}
 	ctx := context.Background()
-	s := g.OpenSession(AgentInfo{Name: "Pinky blocked-app check"})
+	s := g.OpenSession(AgentInfo{Name: "AutoQVT blocked-app check"})
 	defer s.Close()
 	res := s.Connect(ctx, ConnectRequest{Call: Call{Device: id}, Task: "Check that a blocked app is hidden", ReadOnly: true})
 	if res.Status == StatusLocked || screenOf(res).Locked {

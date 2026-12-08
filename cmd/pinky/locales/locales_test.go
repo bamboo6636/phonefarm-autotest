@@ -93,12 +93,15 @@ func TestTranslations(t *testing.T) {
 // in simplified characters reads Chinese, Japanese reads Japanese, other
 // languages English.
 func TestLanguageMatch(t *testing.T) {
-	zh, ja, en := In("zh-Hans").SidebarStopAll(), In("ja").SidebarStopAll(), In("en").SidebarStopAll()
+	zh, ja, vi, en := In("zh-Hans").SidebarStopAll(), In("ja").SidebarStopAll(), In("vi").SidebarStopAll(), In("en").SidebarStopAll()
 	if zh == en {
 		t.Fatalf("the Chinese catalog says %q as English does", zh)
 	}
 	if ja == en {
 		t.Fatalf("the Japanese catalog says %q as English does", ja)
+	}
+	if vi == en {
+		t.Fatalf("the Vietnamese catalog says %q as English does", vi)
 	}
 	for _, tag := range []string{"zh-CN", "zh-Hans-SG", "zh"} {
 		if got := In(tag).SidebarStopAll(); got != zh {
@@ -108,6 +111,11 @@ func TestLanguageMatch(t *testing.T) {
 	for _, tag := range []string{"ja", "ja-JP"} {
 		if got := In(tag).SidebarStopAll(); got != ja {
 			t.Errorf("%s says %q, want the Japanese %q", tag, got, ja)
+		}
+	}
+	for _, tag := range []string{"vi", "vi-VN"} {
+		if got := In(tag).SidebarStopAll(); got != vi {
+			t.Errorf("%s says %q, want the Vietnamese %q", tag, got, vi)
 		}
 	}
 	for _, tag := range []string{"en-GB", "de", "zh-Hant"} {

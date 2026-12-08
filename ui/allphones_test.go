@@ -93,6 +93,54 @@ func TestAllPhonesGrid(t *testing.T) {
 	centered(t, 1700, rs[0], rs[2])
 }
 
+// TestAllPhonesZoom: the plus button makes All phones' tiles bigger, in
+// fewer columns, the minus button smaller, and the size between them puts
+// them back as they were; the buttons stop at the biggest and smallest.
+func TestAllPhonesZoom(t *testing.T) {
+	ta := newTestApp(t, fakeapi.ManyPhones)
+	ta.sync()
+	ta.selectPhone(allPhones)
+	tt := mg.NewTester(ta.view, 1920, 4000)
+	tt.Frame()
+	usual := tileRects(t, tt)[0]
+	if err := tt.Click(locales.PhoneZoomIn()); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if big := tileRects(t, tt)[0]; big.W <= usual.W || big.H <= usual.H || !hasText(tt, "125%") {
+		t.Errorf("zoomed in, the tile is %v, was %v: %q", big, usual, tt.Texts())
+	}
+	if err := tt.Click(locales.PhoneZoomReset()); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if r := tileRects(t, tt)[0]; !near(r.W, usual.W) || !near(r.H, usual.H) {
+		t.Errorf("back to the usual size, the tile is %v, was %v", r, usual)
+	}
+	if err := tt.Click(locales.PhoneZoomOut()); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if small := tileRects(t, tt)[0]; small.W >= usual.W || small.H >= usual.H {
+		t.Errorf("zoomed out, the tile is %v, was %v", small, usual)
+	}
+	tt.Click(locales.PhoneZoomOut()) // disabled at the smallest
+	tt.Frame()
+	if ta.zoom() != tileZooms[0] {
+		t.Errorf("zoom %v past the smallest", ta.zoom())
+	}
+	for range tileZooms {
+		tt.Click(locales.PhoneZoomIn())
+		tt.Frame()
+	}
+	if ta.zoom() != tileZooms[len(tileZooms)-1] {
+		t.Errorf("zoom %v, want the biggest", ta.zoom())
+	}
+	if r := tileRects(t, tt)[0]; r.W > 1920-sidebarWidth-rightPanelWidth {
+		t.Errorf("at the biggest zoom, the tile is %v, wider than the room", r)
+	}
+}
+
 // centered checks that the tiles from first to last, a row, are centered
 // between the sidebar and the right panel of a window w wide.
 func centered(t *testing.T, w int, first, last mg.Rect) {
@@ -159,7 +207,7 @@ func TestAllPhonesScrolls(t *testing.T) {
 }
 
 // TestSidebarScrolls: in a short window, the sidebar's phones scroll
-// between the brand and Activity, Settings and Stop all, which stay in
+// between the brand and Activity, Agents and Stop all, which stay in
 // view.
 func TestSidebarScrolls(t *testing.T) {
 	ta := newTestAppWith(t, fakeapi.Options{Scenario: fakeapi.ManyPhones, Speed: 50, HoldSetup: true})
@@ -172,7 +220,7 @@ func TestSidebarScrolls(t *testing.T) {
 	}
 	tt := mg.NewTester(ta.view, 960, 620)
 	tt.Frame()
-	for _, s := range []string{locales.SidebarAddPhone(), locales.SidebarActivity(), locales.SidebarSettings(), locales.SidebarStopAll()} {
+	for _, s := range []string{locales.SidebarAddPhone(), locales.SidebarActivity(), locales.SettingsSectionAgents(), locales.SidebarStopAll()} {
 		if r, ok := tt.Find(s); !ok || r.H == 0 || r.Y+r.H > 620 {
 			t.Errorf("%s at %v, out of the window", s, r)
 		}

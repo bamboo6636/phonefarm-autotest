@@ -442,7 +442,7 @@ func TestTouchesKeepOutOfAssistiveTouch(t *testing.T) {
 	}
 	refused := reads.Load() - r0
 	const closeIt = "a blank part of the screen outside it, which covers 94,400 to 686,992 (the tap may also reach what lies there)."
-	want := fmt.Sprintf("[%d] is AssistiveTouch's menu, whose items Pinky neither lists nor taps: some of them lock or restart the phone. Nothing was done. To close it, tap by x and y on %s", menu, closeIt)
+	want := fmt.Sprintf("[%d] is AssistiveTouch's menu, whose items AutoQVT neither lists nor taps: some of them lock or restart the phone. Nothing was done. To close it, tap by x and y on %s", menu, closeIt)
 	for _, a := range []Action{
 		{Tool: "tap", Ref: menu},
 		{Tool: "tap", Ref: menu, LongPress: true},
@@ -474,7 +474,7 @@ func TestTouchesKeepOutOfAssistiveTouch(t *testing.T) {
 			start = a.From
 		}
 		res := s.Act(ctx, Call{}, a)
-		if res.Error != ErrInvalidArgument || !strings.HasPrefix(res.Message, fmt.Sprintf("%d,%d lies on AssistiveTouch's menu, whose items Pinky neither lists nor taps", start.X, start.Y)) ||
+		if res.Error != ErrInvalidArgument || !strings.HasPrefix(res.Message, fmt.Sprintf("%d,%d lies on AssistiveTouch's menu, whose items AutoQVT neither lists nor taps", start.X, start.Y)) ||
 			!strings.HasSuffix(res.Message, "To close the menu, tap by x and y on "+closeIt) {
 			t.Errorf("a %s beginning at %v on the menu: %q %q", a.Tool, *start, res.Error, res.Message)
 		}

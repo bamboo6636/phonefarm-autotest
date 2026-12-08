@@ -18,8 +18,8 @@ import (
 // not dumpsys's word for it, makes a build signed with another key.
 
 var (
-	releaseCert = []byte("Pinky's release certificate")
-	sourceCert  = []byte("the key of someone who built Pinky from the source")
+	releaseCert = []byte("AutoQVT's release certificate")
+	sourceCert  = []byte("the key of someone who built AutoQVT from the source")
 )
 
 // dumpsysLine is the signatures= line the fake phone's dumpsys prints for

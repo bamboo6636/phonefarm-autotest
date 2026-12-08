@@ -58,7 +58,7 @@ var iphoneKitURL = func(version string) string {
 const iphoneKitMax = 256 << 20
 
 // errNoKit: this Pinky has no iPhone app kit to build from.
-var errNoKit = errors.New("this Pinky has no iPhone app kit")
+var errNoKit = errors.New("this AutoQVT has no iPhone app kit")
 
 // iphoneKit finds the kit and unpacks it into dir/kit, returning the
 // folder with Pinky.xcodeproj. The release's is downloaded into cache once.
@@ -92,7 +92,7 @@ func iphoneKit(ctx context.Context, client *http.Client, cache, dir string) (str
 		}
 		return "", fmt.Errorf("unpacking the iPhone app kit: %w", err)
 	}
-	if _, err := os.Stat(filepath.Join(kit, "Pinky.xcodeproj")); err != nil {
+	if _, err := os.Stat(filepath.Join(kit, "AutoQVT.xcodeproj")); err != nil {
 		return "", fmt.Errorf("the iPhone app kit has no Xcode project: %w", err)
 	}
 	return kit, nil
@@ -145,7 +145,7 @@ func fileSHA256(f *os.File) (string, error) {
 
 // errKitMismatch says a kit isn't the one this Pinky was released with.
 func errKitMismatch(sum string) error {
-	return fmt.Errorf("the iPhone app kit for Pinky %s is not the one it was released with (SHA-256 %s, want %s): try again later, or update Pinky",
+	return fmt.Errorf("the iPhone app kit for AutoQVT %s is not the one it was released with (SHA-256 %s, want %s): try again later, or update AutoQVT",
 		PinkyVersion, short(sum), short(strings.ToLower(PinkyKitSHA256)))
 }
 
@@ -225,7 +225,7 @@ const (
 // liteNextStep is what the person does on the phone after Pinky installed
 // the lite build, for the command line; clients say it in their words.
 func liteNextStep(phone string) string {
-	return fmt.Sprintf("This is Pinky's lite build: to run tasks on %s itself, it needs LocalDevVPN. "+
+	return fmt.Sprintf("This is AutoQVT's lite build: to run tasks on %s itself, it needs LocalDevVPN. "+
 		"On the phone, install LocalDevVPN from the App Store (%s), set Tunnel IP to %s and Device IP to %s "+
 		"in its Settings › Network Configuration, then tap Connect.\n", phone, LocalDevVPNStore, LocalDevVPNTunnelIP, LocalDevVPNDeviceIP)
 }
@@ -235,7 +235,7 @@ func liteNextStep(phone string) string {
 // capabilities) and register the phone.
 func appBuildArgs(kit, dd, udid, team, scheme string, updates bool) []string {
 	args := []string{"build",
-		"-project", filepath.Join(kit, "Pinky.xcodeproj"),
+		"-project", filepath.Join(kit, "AutoQVT.xcodeproj"),
 		"-scheme", scheme,
 		"-configuration", "Debug",
 		"-destination", "id=" + udid,
@@ -444,7 +444,7 @@ func installApp(ctx context.Context, a appInstall) (string, provisioningProfile,
 		fmt.Fprintf(a.out, "Xcode could not build %s: %s\n", s, xcodeErrors(tail))
 	}
 	if app == "" {
-		return "", provisioningProfile{}, errors.New("Xcode could not build Pinky's iPhone app")
+		return "", provisioningProfile{}, errors.New("Xcode could not build AutoQVT's iPhone app")
 	}
 	profile, err := embeddedProfile(app)
 	if err != nil {

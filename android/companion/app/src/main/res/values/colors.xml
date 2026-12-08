@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Desktop Pinky's palette (ui/style.go, lightPalette) for Pinky's own
+<!-- Desktop AutoQVT's palette (ui/style.go, lightPalette) for AutoQVT's own
      screens on the phone (Look); values-night holds the dark one. -->
 <resources>
     <color name="pinky_bg">#FFFFFF</color>

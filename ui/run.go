@@ -419,6 +419,7 @@ type app struct {
 	page      page
 	panelPage page   // the page syncPanel last saw, to sync again when it changes
 	sel       string // the selected phone, or allPhones
+	tileZoom  int    // All phones' tile size, as an index into tileZooms
 	selShown  string // the selection the sidebar last scrolled into view
 
 	// unseen is true while the window being built isn't visible
@@ -502,26 +503,28 @@ type app struct {
 	postWin *mygo.Window // the main window, once ready made it; post waits for it
 	early   []func()     // posts made before that
 
-	pin       pinState       // PINs for unlocking from this computer
-	uw        uwState        // unlock without asking, per phone (unlockwindow.go)
-	t         telState       // usage statistics, crash reports and feedback
-	comp      companionState // the Android companion app, per phone
-	bg        bgState        // background displays, per phone
-	traffic   trafficState   // Read network traffic, per phone (traffic.go)
-	conn      connState      // iPhones: how Pinky connects, per phone
-	helper    helperState    // iPhones: installing the helper from the window (helper.go)
-	tasksTip  tasksTipState  // the card about tasks on the phone itself (phonetasks.go)
-	rec       recState       // task recordings in Activity
-	remote    remoteState    // Settings › Agents › Remote agents
-	webMirror webMirrorState // Settings › Phones › Web mirror
-	setup     setupState     // Settings › Agents › Connect an agent, and the sidebar's card
-	upd       updateState    // new versions of Pinky and the companion app
-	tn        tailnetState   // phones away from this computer's network, through Tailscale
-	phoneWiFi phoneWiFiState // phones without Wireless debugging moved to Wi-Fi (wifiswitch.go)
-	ask       askState       // Ask Pinky: the box at the top of Tasks, and its settings (ask.go)
-	sched     schedState     // Ask Pinky's scheduled tasks (schedules.go)
-	mem       memState       // Ask Pinky's notes, after a task and in its settings (memory.go)
-	rotate    rotateState    // Rotate in ⋯ under the mirror (rotate.go)
+	pin        pinState       // PINs for unlocking from this computer
+	uw         uwState        // unlock without asking, per phone (unlockwindow.go)
+	t          telState       // usage statistics, crash reports and feedback
+	comp       companionState // the Android companion app, per phone
+	bg         bgState        // background displays, per phone
+	traffic    trafficState   // Read network traffic, per phone (traffic.go)
+	conn       connState      // iPhones: how Pinky connects, per phone
+	helper     helperState    // iPhones: installing the helper from the window (helper.go)
+	tasksTip   tasksTipState  // the card about tasks on the phone itself (phonetasks.go)
+	rec        recState       // task recordings in Activity
+	remote     remoteState    // Settings › Agents › Remote agents
+	showRemote bool           // tests draw that section; the Agents page hides it
+	webMirror  webMirrorState // Settings › Phones › Web mirror
+	setup      setupState     // Settings › Agents › Connect an agent, and the sidebar's card
+	upd        updateState    // new versions of Pinky and the companion app
+	tn         tailnetState   // phones away from this computer's network, through Tailscale
+	phoneWiFi  phoneWiFiState // phones without Wireless debugging moved to Wi-Fi (wifiswitch.go)
+	ask        askState       // Ask Pinky: the box at the top of Tasks, and its settings (ask.go)
+	showAsk    bool           // tests draw that box; the Tasks panel hides it
+	sched      schedState     // Ask Pinky's scheduled tasks (schedules.go)
+	mem        memState       // Ask Pinky's notes, after a task and in its settings (memory.go)
+	rotate     rotateState    // Rotate in ⋯ under the mirror (rotate.go)
 
 	vit phoneVitalsState // phones' battery and storage (vitals.go)
 
@@ -547,7 +550,7 @@ func Run(api gateway.API, opt Options) error {
 	}
 	if !mygo.App.IsPackaged() {
 		// A packaged app keeps the name its bundle was built with.
-		mygo.App.SetName("Pinky")
+		mygo.App.SetName("AutoQVT")
 	}
 	if opt.Version != "" {
 		mygo.App.SetVersion(opt.Version)
@@ -566,6 +569,7 @@ func Run(api gateway.API, opt Options) error {
 	mygo.App.OnWindowAllClosed(func() {}) // closing the window keeps the gateway in the menu bar
 	mygo.App.OnActivate(func(bool) { a.showMain() })
 	mygo.App.OnNotificationClick(func(id string) { a.openNeed(id) })
+	localePersist = true
 	mygo.App.WhenReady(a.ready)
 	err := mygo.App.Run()
 	a.shutdown()
@@ -614,6 +618,7 @@ func newApp(api gateway.API, opt Options) *app {
 }
 
 func (a *app) ready() {
+	applyDefaultLocale()
 	keepRunning()
 	// Load FFmpeg now, so a missing one is reported at start rather than
 	// as the first mirror opens.
@@ -633,7 +638,7 @@ func (a *app) ready() {
 	a.startSchedules()
 
 	a.main = mygo.NewWindow(mygo.WindowOptions{
-		Title: "Pinky", Width: 1280, Height: 820, MinWidth: 960, MinHeight: 620,
+		Title: "AutoQVT", Width: 1280, Height: 820, MinWidth: 960, MinHeight: 620,
 		StateKey: "main", TitleBarStyle: mygo.TitleBarHidden, Hidden: a.opt.Hidden,
 		TrafficLightPosition: &mygo.Point{X: 18, Y: 19},
 		BackgroundColor:      "light-dark(#f7f7f8, #212125)",
@@ -1308,7 +1313,10 @@ func (a *app) setMenu() {
 		&mygo.MenuItem{Role: mygo.RoleEditMenu},
 		&mygo.MenuItem{Label: locales.MenuPhones(), Submenu: []*mygo.MenuItem{
 			{Label: locales.MenuActivity(), Accelerator: "CmdOrCtrl+1", Click: func(*mygo.MenuItem, *mygo.Window) { a.goPage(pageActivity) }},
-			{Label: locales.MenuSettings(), Accelerator: "CmdOrCtrl+,", Click: func(*mygo.MenuItem, *mygo.Window) { a.goPage(pageSettings) }},
+			{Label: locales.SettingsSectionAgents(), Accelerator: "CmdOrCtrl+,", Click: func(*mygo.MenuItem, *mygo.Window) {
+				a.set.sec = secAgents
+				a.goPage(pageSettings)
+			}},
 			{Label: locales.MenuAddPhone(), Accelerator: "CmdOrCtrl+N", Click: func(*mygo.MenuItem, *mygo.Window) { a.goPage(pageAddPhone) }},
 			mygo.Separator(),
 			{Label: locales.MenuStopAll(), Click: func(*mygo.MenuItem, *mygo.Window) { a.stopAll() }},

@@ -137,7 +137,7 @@ func noteOrphan(udid string, pid int, why string, log *slog.Logger) {
 	}
 	log = logTo(log)
 	if pid <= 0 {
-		log.Info("iphone: remoteAXService session may be left on the phone; axauditd's pid is unknown, so Pinky leaves it", "device", udid, "why", why)
+		log.Info("iphone: remoteAXService session may be left on the phone; axauditd's pid is unknown, so AutoQVT leaves it", "device", udid, "why", why)
 		return
 	}
 	axState.Lock()
@@ -195,7 +195,7 @@ func endOrphan(ctx context.Context, e goios.DeviceEntry, log *slog.Logger) {
 	case err != nil:
 		log.Info("iphone: ended the axauditd holding a session left on the phone", append(attrs, "unchecked", err)...)
 	case isAXAuditd(after[uint64(o.pid)]):
-		log.Warn("iphone: the axauditd holding a session left on the phone still runs after Pinky ended it", attrs...)
+		log.Warn("iphone: the axauditd holding a session left on the phone still runs after AutoQVT ended it", attrs...)
 	default:
 		log.Info("iphone: ended the axauditd holding a session left on the phone", attrs...)
 	}

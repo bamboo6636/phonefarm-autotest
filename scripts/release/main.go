@@ -141,7 +141,7 @@ func sourceRoot() (string, error) {
 		}
 		parent := filepath.Dir(dir)
 		if parent == dir {
-			return "", errors.New("not in Pinky's source")
+			return "", errors.New("not in AutoQVT's source")
 		}
 		dir = parent
 	}
@@ -331,7 +331,7 @@ func runTag(args []string) error {
 		return undo(err)
 	}
 	committed = true
-	if _, err := gitInput(root, "Pinky "+v.String()+"\n\n"+notes+"\n", "tag", "--annotate", "--file=-", v.Tag()); err != nil {
+	if _, err := gitInput(root, "AutoQVT "+v.String()+"\n\n"+notes+"\n", "tag", "--annotate", "--file=-", v.Tag()); err != nil {
 		return undo(err)
 	}
 	pushArgs := []string{"push", "--atomic", *remote, "HEAD:refs/heads/" + *branch, "refs/tags/" + v.Tag()}

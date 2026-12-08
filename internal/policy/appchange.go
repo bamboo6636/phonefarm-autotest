@@ -27,7 +27,7 @@ const (
 	// RulePinkyApps refuses to touch Pinky on the phone and the iPhone's
 	// helper (an XCTest runner, see IsPinkyApp), which give Pinky its access
 	// to the phone.
-	RulePinkyApps = "Pinky's own apps"
+	RulePinkyApps = "AutoQVT's own apps"
 	// RuleSystemApps refuses to touch apps the phone ships with.
 	RuleSystemApps = "System apps"
 	// RuleFinance and RulePasswords name the bundled rules that block
@@ -112,6 +112,25 @@ func IsPinkyApp(app screen.App) bool {
 	return strings.HasSuffix(id, ".xctrunner") || IsPinkyScreen(app)
 }
 
+// appChangeOpenLocked is appChangeLocked while OpenAccess is on: finance
+// and password apps, installs and uninstalls go through. AutoQVT's own
+// apps and the phone's system apps stay refused.
+func (e *Engine) appChangeOpenLocked(in Input) Verdict {
+	app := in.Launch
+	cats := e.apps.Categories(app)
+	verb := map[Op]string{OpInstall: "install over", OpUninstall: "uninstall", OpStop: "stop"}[in.Op]
+	deny := func(rule, why string) Verdict {
+		return Verdict{Decision: Deny, Rule: rule, Reason: fmt.Sprintf("Agents cannot %s %s: %s", verb, appName(app), why)}
+	}
+	switch {
+	case IsPinkyApp(app):
+		return deny(RulePinkyApps, "it gives AutoQVT its access to the phone.")
+	case contains(cats, CatSystem):
+		return deny(RuleSystemApps, "it is part of the phone's system.")
+	}
+	return Verdict{Decision: Allow}
+}
+
 // appChangeLocked decides an install, uninstall or stop. Unlike the screen
 // steps, the agent cannot be watched doing them: the apps that hold money,
 // passwords or Pinky itself are refused outright, a task's unblock lifts
@@ -127,7 +146,7 @@ func (e *Engine) appChangeLocked(in Input) Verdict {
 	}
 	switch {
 	case IsPinkyApp(app):
-		return deny(RulePinkyApps, "it gives Pinky its access to the phone.")
+		return deny(RulePinkyApps, "it gives AutoQVT its access to the phone.")
 	case contains(cats, CatSystem):
 		return deny(RuleSystemApps, "it is part of the phone's system.")
 	case contains(cats, CatPasswords):

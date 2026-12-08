@@ -208,7 +208,7 @@ var corpus = []corpusSet{
 		"Siri 与搜索",
 		"打开 Safari 浏览器",
 		"Download 下载完成 100%",
-		"Hello 你好 Pinky",
+		"Hello 你好 AutoQVT",
 	}},
 	{"mix-ja", []corpusFont{fontHiraginoW3}, []string{
 		"¥1,280（税込）",

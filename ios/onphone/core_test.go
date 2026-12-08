@@ -211,7 +211,7 @@ func newHarness(t *testing.T, tune ...func(*Options)) *harness {
 func newHarnessLog(t *testing.T, log *slog.Logger, tune ...func(*Options)) *harness {
 	t.Helper()
 	dev := demo.NewDevice("iphone", "iPhone", driver.IOS)
-	dev.AddApp(policy.IPhoneApp, "Pinky")
+	dev.AddApp(policy.IPhoneApp, "AutoQVT")
 	h := &harness{dev: dev, api: &model{}}
 	srv := httptest.NewServer(h.api)
 	h.url = srv.URL
@@ -321,7 +321,7 @@ func TestApprovalInPinkysApp(t *testing.T) {
 			if !strings.HasPrefix(last, "settled") {
 				t.Errorf("after the approval:\n%s", last)
 			}
-			return call("t2", "phone_launch", map[string]any{"app": "Pinky"})
+			return call("t2", "phone_launch", map[string]any{"app": "AutoQVT"})
 		},
 		func(last string, _ *http.Request) map[string]any {
 			if !strings.HasPrefix(last, "blocked_by_policy") {
@@ -349,7 +349,7 @@ func TestApprovalInPinkysApp(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := dev.Tap(context.Background(), screen.Point{X: 10, Y: 10}, driver.TapOptions{}); !errors.Is(err, ErrOwnUI) {
-		t.Fatalf("a tap on Pinky's app: %v", err)
+		t.Fatalf("a tap on AutoQVT's app: %v", err)
 	}
 	if o := h.do(t, map[string]any{"cmd": "decide", "need": n.ID, "decision": "allow_once"}); !o.OK {
 		t.Fatalf("decide: %+v", o)
@@ -358,7 +358,7 @@ func TestApprovalInPinkysApp(t *testing.T) {
 	launched := slices.Clone(h.person.launched)
 	h.person.mu.Unlock()
 	if !slices.Equal(launched, []string{demo.Dinely}) || h.core.gate.uiActive() {
-		t.Fatalf("back to the shop: launched %v, Pinky in front %v", launched, h.core.gate.uiActive())
+		t.Fatalf("back to the shop: launched %v, AutoQVT in front %v", launched, h.core.gate.uiActive())
 	}
 
 	st = h.until(t, "the end", func(s standalone.State) bool { return s.Agent != nil && !s.Agent.Running })
@@ -410,7 +410,7 @@ func TestStartLeavesPinkysApp(t *testing.T) {
 	}
 	h.until(t, "the end", func(s standalone.State) bool { return s.Agent != nil && !s.Agent.Running })
 	if uiAtFirstCall {
-		t.Fatal("the agent started while Pinky's app was in front")
+		t.Fatal("the agent started while AutoQVT's app was in front")
 	}
 }
 
@@ -547,6 +547,6 @@ func TestSteerAndContinue(t *testing.T) {
 		t.Fatalf("agent: %+v", st.Agent)
 	}
 	if uiAtContinue {
-		t.Fatal("the agent went on while Pinky's app was in front")
+		t.Fatal("the agent went on while AutoQVT's app was in front")
 	}
 }

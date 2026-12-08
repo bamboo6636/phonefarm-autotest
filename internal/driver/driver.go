@@ -1120,7 +1120,7 @@ var ErrNeedsReplace = errors.New("the companion app on the phone is signed with 
 // nothing. Nothing was changed. It does not wrap ErrNeedsReplace: clients
 // offer no reinstall, and say that the person can uninstall the app on the
 // phone, which deletes its data, and then install the bundled one.
-var ErrNewerElsewhere = errors.New("the companion app on the phone is a newer build signed with another key, which Android does not replace with an older build, so Pinky removes nothing; uninstall it on the phone, which deletes its data, to install this one")
+var ErrNewerElsewhere = errors.New("the companion app on the phone is a newer build signed with another key, which Android does not replace with an older build, so AutoQVT removes nothing; uninstall it on the phone, which deletes its data, to install this one")
 
 // CompanionReplacer replaces an installed companion app signed with another
 // key (CompanionPublicKey, CompanionSignedElsewhere, ErrNeedsReplace) with
@@ -1792,9 +1792,9 @@ type BusyError struct {
 }
 
 func (e *BusyError) Error() string {
-	who := "Pinky on another computer is using the phone"
+	who := "AutoQVT on another computer is using the phone"
 	if e.By == "phone" {
-		who = "Pinky on the phone is running a task"
+		who = "AutoQVT on the phone is running a task"
 	}
 	if e.Task != "" {
 		who += fmt.Sprintf(" (%q)", e.Task)

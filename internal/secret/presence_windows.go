@@ -383,7 +383,7 @@ func passwordVerify(ctx context.Context, reason string) error {
 	if err != nil {
 		return err
 	}
-	caption, _ := windows.UTF16PtrFromString("Pinky")
+	caption, _ := windows.UTF16PtrFromString("AutoQVT")
 	info := &credUIInfoW{Parent: ownWindow(), MessageText: message, CaptionText: caption}
 	info.Size = uint32(unsafe.Sizeof(*info))
 	me := signedInUser()

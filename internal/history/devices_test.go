@@ -333,6 +333,6 @@ func TestOpenAddsDeviceColumns(t *testing.T) {
 	}
 	defer s.Close()
 	if got, want := virtual(), []string{"4F2A6C1E-9B3D-4E8A-A1C2-7D5E6F708192", "A1B2C3D4-0000-4000-8000-000000000001", "emulator-5554"}; !slices.Equal(got, want) {
-		t.Fatalf("virtual after an older Pinky: %q, want %q", got, want)
+		t.Fatalf("virtual after an older AutoQVT: %q, want %q", got, want)
 	}
 }

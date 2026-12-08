@@ -32,14 +32,14 @@ type Feedback struct {
 }
 
 // VersionLine names Pinky's version and the computer's system, such as
-// "Pinky 0.2.0 · macOS 27.2 · arm64".
+// "AutoQVT 0.2.0 · macOS 27.2 · arm64".
 func (c *Client) VersionLine() string {
 	version := DevVersion
 	if c != nil && c.opt.Version != "" {
 		version = c.opt.Version
 	}
 	sys := System()
-	return strings.TrimSpace(fmt.Sprintf("Pinky %s · %s %s · %s", version, OSName(sys.OS), sys.OSVersion, sys.Arch))
+	return strings.TrimSpace(fmt.Sprintf("AutoQVT %s · %s %s · %s", version, OSName(sys.OS), sys.OSVersion, sys.Arch))
 }
 
 // IssueURL returns the address of a new GitHub issue with the feedback

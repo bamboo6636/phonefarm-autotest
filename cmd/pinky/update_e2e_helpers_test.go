@@ -63,7 +63,7 @@ func waitFor(t *testing.T, what string, d time.Duration, cond func() bool) {
 // Pinky.app's defaults, and so the language picked in its Settings.
 func newsTexts(version string) [][]string {
 	var out [][]string
-	for _, l := range []string{"en", "zh-Hans", "ja"} {
+	for _, l := range []string{"en", "zh-Hans", "ja", "vi"} {
 		m := locales.In(l)
 		out = append(out, []string{m.UpdateNewsCardTitle(), m.UpdateNewsNow(version)})
 	}
@@ -174,7 +174,7 @@ func (c *automation) labels(t *testing.T) []string {
 	}
 	var out []string
 	for _, w := range ws.Windows {
-		if w.Title != "Pinky" {
+		if w.Title != "AutoQVT" {
 			continue
 		}
 		c.call("idle", map[string]any{"window": w.ID, "timeout": 5000}, nil)

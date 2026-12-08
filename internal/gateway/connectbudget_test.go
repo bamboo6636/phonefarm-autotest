@@ -75,7 +75,7 @@ func TestConnectOpenAnswersInTime(t *testing.T) {
 		g.Refresh(ctx)
 	}()
 	defer func() { <-refreshed }()
-	waitFor(t, "Pinky opening the iPhone", func() bool {
+	waitFor(t, "AutoQVT opening the iPhone", func() bool {
 		g.mu.Lock()
 		defer g.mu.Unlock()
 		return d.opening

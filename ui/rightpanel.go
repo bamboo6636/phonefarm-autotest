@@ -42,7 +42,9 @@ func (a *app) rightPanel(c *mg.Context) {
 		mg.Column(c.Key("tasks")).Label(locales.TasksSection()).Transition(slide()).Children(func() {
 			sectionLabel(c, locales.TasksSection())
 			mg.Column(c).Gap(8).Children(func() {
-				a.askBox(c)
+				if a.showAsk {
+					a.askBox(c)
+				}
 				a.taskList(c)
 			})
 		})

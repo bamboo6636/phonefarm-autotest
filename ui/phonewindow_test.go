@@ -117,7 +117,7 @@ func TestPhoneWindowKeepsTheStream(t *testing.T) {
 		t.Fatal("hiding the main window closed the window's mirror")
 	}
 	tt := mg.NewTester(ta.view, 1280, 820)
-	if err := tt.Click("Settings"); err != nil {
+	if err := tt.Click("Agents"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame() // sweeps the mirrors the page no longer shows
@@ -276,7 +276,7 @@ func TestPhoneWindowStates(t *testing.T) {
 		t.Fatal(err)
 	}
 	if ta.sel != "galaxy-s25" || ta.page != pagePhones {
-		t.Errorf("Show in Pinky chose %q on page %v", ta.sel, ta.page)
+		t.Errorf("Show in AutoQVT chose %q on page %v", ta.sel, ta.page)
 	}
 	if err := wt.Click(locales.PhoneWindowClose()); err != nil {
 		t.Fatal(err)

@@ -23,8 +23,8 @@ struct PinkyActivityAttributes: ActivityAttributes {
 /// starts in the background if needed; the core, wherever it runs, hears
 /// the Darwin notification at once.
 struct StopIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Stop Pinky"
-    static var description = IntentDescription("Stops the task Pinky is doing on this iPhone.")
+    static var title: LocalizedStringResource = "Stop AutoQVT"
+    static var description = IntentDescription("Stops the task AutoQVT is doing on this iPhone.")
 
     func perform() async throws -> some IntentResult {
         DarwinNote.post(Pinky.stopNote)

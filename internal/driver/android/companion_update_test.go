@@ -80,7 +80,7 @@ func TestUpdateCompanionLeavesOnWhatATaskLeavesOn(t *testing.T) {
 		others  int    // connections of other clients
 		why     string // why the service stays on; "" when it goes off
 	}{
-		{"on-phone mode", true, 0, "Pinky on the phone keeps the companion on (on-phone mode)"},
+		{"on-phone mode", true, 0, "AutoQVT on the phone keeps the companion on (on-phone mode)"},
 		{"nobody else", false, 0, ""},
 		{"another client", false, 1, "another client is using the companion"},
 	} {

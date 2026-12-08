@@ -43,14 +43,23 @@ type App struct {
 
 // The app's builds.
 var (
-	Release = App{Package: "app.pinky.companion", Socket: "pinky_companion", Label: "Pinky", OldLabel: "Pinky Companion"}
-	Dev     = App{Package: "app.pinky.companion.dev", Socket: "pinky_companion_dev", Label: "Pinky (dev)", OldLabel: "Pinky Companion (dev)"}
+	Release = App{Package: "app.pinky.companion", Socket: "pinky_companion", Label: "AutoQVT", OldLabel: "Pinky"}
+	Dev     = App{Package: "app.pinky.companion.dev", Socket: "pinky_companion_dev", Label: "AutoQVT (dev)", OldLabel: "Pinky (dev)"}
 )
 
 // labeled reports whether a service list from dumpsys accessibility, such
-// as "Bound services:{Service[label=Pinky, …]}", has this build's service.
+// as "Bound services:{Service[label=AutoQVT, …]}", has this build's service.
 func (a App) labeled(line string) bool {
-	for _, l := range []string{a.Label, a.OldLabel} {
+	// OldLabel is the name the service showed before it was renamed to
+	// AutoQVT. "Pinky Companion" is the name from before that.
+	names := []string{a.Label, a.OldLabel}
+	switch a.Package {
+	case Release.Package:
+		names = append(names, "Pinky Companion")
+	case Dev.Package:
+		names = append(names, "Pinky Companion (dev)")
+	}
+	for _, l := range names {
 		if l != "" && (strings.Contains(line, "label="+l+",") || strings.Contains(line, "label="+l+"]")) {
 			return true
 		}

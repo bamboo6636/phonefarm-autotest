@@ -68,7 +68,7 @@ func serve(argv []string) {
 	port := fs.Int("port", 7701, "local HTTP port")
 	pinky := fs.String("pinky", "pinky", "the Pinky binary (/Applications/Pinky.app/Contents/MacOS/Pinky where pinky on the PATH is another program)")
 	name := fs.String("name", "claude-field-test", "MCP client name")
-	title := fs.String("title", "", "MCP client title (shown by Pinky when the name is unknown)")
+	title := fs.String("title", "", "MCP client title (shown by AutoQVT when the name is unknown)")
 	dir := fs.String("dir", ".", "where to write the call log and screenshots")
 	fs.Parse(argv)
 

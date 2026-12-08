@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <title>{{index .Text "title"}}</title>
 <style>
-/* Pinky's own palette (ui/style.go), light and dark, as the web mirror's page. */
+/* AutoQVT's own palette (ui/style.go), light and dark, as the web mirror's page. */
 :root {
   --bg: #ffffff; --bg2: #f7f7f8; --bg3: #efeff2;
   --ink: #1d1d22; --ink2: #5b5b64; --ink3: #6c6c75;
@@ -127,7 +127,7 @@ function canPasskeys() {
 }
 
 // Adding this phone: the link's token, a passkey, the code, the person's
-// Allow in Pinky's window.
+// Allow in AutoQVT's window.
 async function pairFlow(link) {
   let begun;
   try { begun = await call("pair/begin", { link }); }
@@ -143,8 +143,8 @@ async function pairFlow(link) {
       // Called right in the click: Safari wants a user gesture.
       cred = await navigator.credentials.create({ publicKey: {
         challenge: b64.dec(begun.challenge),
-        rp: { id: begun.rpId, name: "Pinky" },
-        user: { id: b64.dec(begun.user), name: "Pinky · " + begun.rpId, displayName: "Pinky · " + begun.rpId },
+        rp: { id: begun.rpId, name: "AutoQVT" },
+        user: { id: b64.dec(begun.user), name: "AutoQVT · " + begun.rpId, displayName: "AutoQVT · " + begun.rpId },
         pubKeyCredParams: [{ type: "public-key", alg: -7 }],
         authenticatorSelection: { userVerification: "required", residentKey: "preferred" },
         attestation: "none", timeout: 120000,

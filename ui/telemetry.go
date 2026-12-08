@@ -19,7 +19,7 @@ const usageStatsByDefault = true
 // telState is the client's side of usage statistics, crash reports and
 // feedback.
 type telState struct {
-	sharedOpen bool // "What Pinky shares"
+	sharedOpen bool // "What AutoQVT shares"
 	sharedText string
 
 	fb feedbackState
@@ -45,7 +45,7 @@ func (a *app) openShared() {
 	a.t.sharedOpen, a.t.sharedText = true, text
 }
 
-// telemetryDialogs are "What Pinky shares" and Send Feedback.
+// telemetryDialogs are "What AutoQVT shares" and Send Feedback.
 func (a *app) telemetryDialogs(c *mg.Context) {
 	if a.tel() == nil {
 		return

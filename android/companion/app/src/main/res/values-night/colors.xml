@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Desktop Pinky's dark palette (ui/style.go, darkPalette). -->
+<!-- Desktop AutoQVT's dark palette (ui/style.go, darkPalette). -->
 <resources>
     <color name="pinky_bg">#1C1C1F</color>
     <color name="pinky_group">#232327</color>
